@@ -1,0 +1,96 @@
+\listnavodu{obrazky}{05\enspace / \enspace OBRAZOVÉ PŘÍLOHY}{Obrázky a popisky}
+Uložte svůj obrázek do složky \soubor{images/}. Pro vektorový plán nebo schéma se hodí PDF, pro snímek obrazovky například PNG. V~cestách dodržujte velikost písmen. Příklad předpokládá, že už máte soubor \soubor{images/mapa.pdf}.
+\begin{kod}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{images/mapa.pdf}
+  \caption[Čtyři cesty]{Čtyři cesty od vstupu k vratům.
+    Čísla na šipkách udávají délku úseků v metrech.}
+  \label{obr:mapa}
+\end{figure}
+\end{kod}
+\cast{Jak bude vypadat výsledek}
+\input{ukazka/obrazky/mapa}\par
+{\small\textbf{Obrázek 2.2.} Čtyři cesty od vstupu k~vratům. Čísla na šipkách udávají délku úseků v~metrech.\par}
+
+\cast{Proč záleží na pořadí}
+Do hranatých závorek za \verb|\caption| patří krátká verze pro seznam obrázků. Příkaz \verb|\label| následuje až za popiskem, aby zachytil správné číslo. Pro odkaz použijte \verb|obrázek~\ref{obr:mapa}|.
+
+Volby \soubor{htbp} dávají LaTeXu více možností, kam obrázek umístit. Pokud se nevejde hned za odstavec, může přejít na začátek či konec stránky nebo na samostatnou stránku.
+
+\vfill
+\tip{Jak vznikla tato mapa}{V~\balik{Atlas.zip}{ukázkové BP} je plán nakreslený přímo v~TikZu. Zdroj najdete v~\soubor{ukazka/obrazky/mapa.tex}. Dvojice obrázků vedle sebe je v~\soubor{ukazka/navrh.tex}. Vlastní snímky můžete vložit postupem nahoře.}
+
+\listnavodu{tabulky}{06\enspace / \enspace DATA}{Tabulky a rovnice}
+Šířku tabulky určete podle řádku, do kterého má zapadnout. V~prostředí \soubor{tabularx} nechá sloupec \soubor{X} místo pro číselné údaje a~dlouhý popis podle potřeby zalomí.
+
+\begin{kod}
+\begin{table}[htbp]
+  \centering
+  \caption{Předstih první stopy v metrech}
+  \label{tab:predstih}
+  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+    \toprule
+    Trasa & Varianta A & Varianta B\\
+    \midrule
+    Molo a lávka & 32 & 32\\
+    Dílna a rampa & 14 & 32\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\end{kod}
+
+{\small\textbf{Tabulka 1.} Předstih první stopy v~metrech\par}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Trasa & Varianta A & Varianta B\\
+\midrule
+Molo a~lávka & 32 & 32\\
+Dílna a~rampa & 14 & 32\\
+\bottomrule
+\end{tabularx}
+
+\cast{Rovnice s odkazem}
+U~číslované rovnice umístěte značku dovnitř prostředí. Pro odkaz s~číslem v~závorkách použijte \verb|\eqref{eq:prah}|.
+\begin{kod}
+\begin{equation}
+  T = v \cdot t
+  \label{eq:prah}
+\end{equation}
+\end{kod}
+V~textu vysvětlete každou veličinu. Při rychlosti $v=4\,\mathrm{m/s}$ a~čase $t=4\,\mathrm{s}$ vyjde požadovaná vzdálenost $T=16\,\mathrm{m}$.
+\vfill
+\tip{Kontrola výsledku}{Tabulka má být čitelná při běžné velikosti stránky. Když přetéká, zkraťte dlouhá záhlaví, uveďte jednotku ve společném popisku nebo rozdělte data do dvou tabulek.}
+
+\listnavodu{kod}{07\enspace / \enspace IMPLEMENTACE}{Zdrojový kód}
+Krátká jména funkcí mohou zůstat v~odstavci. Delší výpis získá popisek, označení a~vlastní položku v~seznamu výpisů.
+
+\cast{Název funkce uvnitř věty}
+Příkaz \verb|\fitcode| přijímá běžná podtržítka. Při zalomení řádku za tečkou nebo podtržítkem nevloží do názvu spojovník.
+\begin{kod}
+Výsledek vrací \fitcode{pristav.spocitej_delku_trasy()}.
+\end{kod}
+
+\cast{Krátký výpis přímo v dokumentu}
+\begin{kod}
+\begin{lstlisting}[language=Python,
+    caption={Doba chůze v sekundách},label={lst:cas}]
+def doba(delka, rychlost):
+    # Rychlost v metrech za sekundu
+    return delka / rychlost
+\end{lstlisting}
+\end{kod}
+Na výpis odkažte ve větě pomocí \verb|výpis~\ref{lst:cas}|. U~vlastních zdrojů uložte soubory v~UTF-8 a~po překladu zkontrolujte diakritiku v~komentářích.
+
+\cast{Úsek ze skutečného souboru}
+V~projektu \balik{Atlas.zip}{Atlas.zip} používá kapitola o~měření předstihu přímo skript s~výpočtem. Při změně programu se upraví také sazba. Pokud se funkce přesune, upravte čísla řádků.
+\begin{kod}
+\lstinputlisting[language=Python,firstline=31,lastline=36,
+  caption={Výpočet vzdálenosti od první stopy},
+  label={lst:predstih}]{ukazka/trasy.py}
+\end{kod}
+
+\cast{Ověření čísel bez LaTeXu}
+V~rozbalené ukázce spusťte \soubor{python ukazka/trasy.py}. Skript obnoví \soubor{ukazka/trasy.csv}. Na řádku \soubor{16 2 4} znamená první číslo práh v~metrech a~další dvě počet cest, které mu vyhověly ve variantách A~a~B.
+\vfill
+\tip{Překlad v Overleafu}{K~vysázení dokumentu stačí přiložený kód a~tabulka CSV. Python se při překladu nespouští.}

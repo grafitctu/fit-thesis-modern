@@ -22,3 +22,5 @@ __pycache__/
 /main.pdf
 /atlas.pdf
 /navod.pdf
+*.xmpi
+*-SAVE-ERROR

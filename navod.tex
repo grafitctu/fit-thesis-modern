@@ -1,0 +1,16 @@
+% Samostatný návod. Překlad z kořene repozitáře příkazem latexmk -xelatex navod.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,top=27mm,bottom=25mm,headheight=24pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{fontspec}
+\usepackage[czech]{babel}
+\usepackage{graphicx,xcolor,tikz,booktabs,tabularx,fancyhdr,fancyvrb}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\usepackage[unicode,pdfpagelayout=OneColumn]{hyperref}
+\input{ukazka/barvy}
+\input{prirucka/sazba}
+\begin{document}
+\raggedright
+\input{prirucka/start}
+\input{prirucka/priklady}
+\input{prirucka/kontrola}
+\end{document}

@@ -1,0 +1,23 @@
+# Verze šablony
+
+Číslo vydání GRAFIT je nezávislé na verzi fakultní třídy. Gitové značky v30 a v32 zachycují původní soubory stylů z vývojových projektů. Datum importu do Gitu se liší od data v hlavičce původního souboru.
+
+## [v33.0.0](https://github.com/grafitctu/fit-thesis-modern/releases/tag/v33.0.0) · 15. 12. 2026
+
+První kompletní vydání v tomto repozitáři. Styl má interní verzi v33.0. Základem je [FIT 1.8.1 z 27. 10. 2026](https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX/-/tree/9323c94d57f054bd23875d4f825c8573a763eeb1). Původní soubor třídy, fakultní příklad zadání a loga doplňují [dokumentace a licence FIT](fit/).
+
+- Základní profil používá oficiální titulní stranu, šedé nadpisy kapitol, černé odkazy a šířku sazby 150 mm při jednostranném tisku na A4.
+- Příkaz `\ctufitmodernprintlists` vytváří seznamy podle skutečných položek, včetně kapitol načtených přes `\include`.
+- Kód podporuje českou a slovenskou diakritiku. Příkaz `\fitcode` dovoluje zalomit dlouhý identifikátor. Nastavení mikrotypografie respektuje možnosti XeLaTeXu.
+- U oboustranného tisku odpovídají začátky kapitol lichým fyzickým stranám. V běžném textu se poznámky na stejném okraji řadí pod sebe. Uvnitř uzavřených rámečků mají pevnou polohu.
+- Součástí vydání jsou dva projekty pro Overleaf, návod v PDF, fiktivní ukázka s vektorovými kresbami a přepočitatelná data.
+
+**Přechod ze starší verze.** Začněte kopií práce. Zachovejte její texty, obrázky, bibliografii a zadání. Porovnejte hlavičku s aktuálním `main.tex`. Nahraďte odkaz na starý doplněk novým názvem `ctufit-thesis-modern`. Při změně fakultní třídy zkontrolujte také její ukázkový hlavní soubor, loga a úvodní strany. Ověřte překlad a stránkování.
+
+## [v32.0.0](https://github.com/grafitctu/fit-thesis-modern/tree/v32.0.0) · archiv
+
+Styl z vývojové sady pro kontrolu sazby. Původní soubor `ctufit-thesis-modern-clean-v32.sty` je zachovaný pro srovnání. S aktuálním prostředím XeLaTeXu může původní nastavení expanze písma vyvolat chybu.
+
+## [v30.0.0](https://github.com/grafitctu/fit-thesis-modern/tree/v30.0.0) · archiv
+
+Starší doplněk z ukázkového projektu s barevnými profily a dlouhým kódem. Je uložen pod názvem `ctufit-thesis-modern-clean-v30.sty` podle své hlavičky. Obě archivní značky obsahují pouze doplněk a popis jeho původu.

@@ -1,0 +1,20 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\fill[obloha] (0,0) rectangle (14.8,5.45);
+\node[anchor=west,text=inkoust,font=\sffamily\bfseries\small] at (.38,4.94) {Počet vyhovujících cest ze čtyř};
+\fill[zvonek] (9.65,4.8) rectangle ++(.29,.29);
+\node[anchor=west] at (10.05,4.94) {Varianta A};
+\fill[priliv] (12.1,4.8) rectangle ++(.29,.29);
+\node[anchor=west] at (12.5,4.94) {Varianta B};
+\foreach \j in {0,...,4} {
+ \draw[white,thick] (.83,1.02+\j*.75) -- (14.22,1.02+\j*.75);
+ \node[text=kamen] at (.54,1.02+\j*.75){\j};}
+\foreach \i/\p/\a/\b in {0/12/3/4,1/16/2/4,2/20/2/4,3/24/2/3,4/32/2/3,5/36/1/1}{
+ \begin{scope}[shift={(2+\i*2.21,1.02)}]
+ \fill[zvonek] (-.56,0) rectangle (-.06,\a*.75);
+ \fill[priliv] (.06,0) rectangle (.56,\b*.75);
+ \node[white,font=\sffamily\bfseries\small] at (-.31,\a*.75-.27){\a};
+ \node[white,font=\sffamily\bfseries\small] at (.31,\b*.75-.27){\b};
+ \node[text=inkoust] at (0,-.49){\p\,m};
+ \end{scope}}
+\end{tikzpicture}}

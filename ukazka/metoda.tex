@@ -1,0 +1,34 @@
+\chapter{Měření předstihu}
+\label{kap:metoda}
+\section{Od stopy k vratům}
+Uvažuji jednosměrnou cestu $P=(v_0,\dots,v_n)$ se začátkem ve vstupu~S a~koncem u~vrat~V. Množina $F$ obsahuje místa se stopou. Označme $j$ nejmenší index, pro který $v_j\in F$. Je-li takový index k~dispozici, počítám zbývající délku cesty
+\begin{equation}
+  d(P,F)=\sum_{i=j}^{n-1}\ell(v_i,v_{i+1}),
+  \label{eq:predstih}
+\end{equation}
+kde $\ell$ je délka příslušného úseku v~metrech. Při více setkáních použiji první z~nich. Cestě bez stopy ponechám hodnotu neurčenou. Tím ji odliším od případu, kdy by se první stopa nacházela přímo u~vrat a~předstih byl nulový.
+
+\section{Práh pro návrh}
+Pro prototyp volím rychlost pohybu $4\,\mathrm{m/s}$ a~čtyři sekundy mezi první dostupnou stopou a~příchodem k~vratům. Jejich součin určuje pracovní práh $T=\metry{16}$. Jde o~návrhovou volbu. Při rychlosti $6\,\mathrm{m/s}$ by stejný interval odpovídal \metry{24}. Citlivost na tuto změnu proto ověřím zvlášť.
+
+\begin{ctuexperiment}[Ruční kontrola jedné cesty]
+\experimentitem{Cesta}{Dílna a~rampa, tedy S--D--K--R--V.}
+\experimentitem{Varianta A}{První stopa čeká na rampě. K~vratům zbývá \metry{14}.}
+\experimentitem{Varianta B}{První stopa leží už na křižovatce. Zbývá $18+14=32$ metrů, tedy osm sekund při zvolené rychlosti.}
+\end{ctuexperiment}
+
+\clearpage
+\section{Výpočet nad grafem}
+Skript \fitcode{ukazka/trasy.py} prochází větve od vstupu k~vratům do hloubky. Graf na obrázku~\ref{obr:mapa} neobsahuje cyklus, takže se každý průchod po konečném počtu kroků zastaví. Dvě možnosti na prvním rozcestí lze kombinovat se dvěma možnostmi na druhém. Vzniknou právě čtyři cesty.
+
+\lstinputlisting[language=Python,firstline=31,lastline=36,caption={Výpočet vzdálenosti od první stopy},label={lst:predstih}]{ukazka/trasy.py}
+
+Funkce ve výpisu~\ref{lst:predstih} vrátí v~případě chybějící stopy hodnotu \fitcode{None}. Funkce \fitcode{delka} sečte délky sousedních dvojic ve zbytku cesty. Například pro větev přes molo a~lávku vynechá prvních \metry{18} od vstupu k~molu. Ačkoli tedy celá trasa měří \metry{50}, první stopa je od vrat vzdálena \metry{32}.
+
+\subsection{Rozhodovací pravidlo}
+Za vyhovující považuji cestu, která obsahuje alespoň jednu stopu a~splňuje $d(P,F)\geq T$. Rovnost se započítává. Počet takových cest lze získat přímo ze seznamu vzdáleností, bez dalšího průchodu herní scénou.
+
+\lstinputlisting[language=Python,firstline=39,lastline=41,caption={Počet cest, které splní zadaný práh},label={lst:pocet}]{ukazka/trasy.py}
+
+\subsection{Kde metoda přestává stačit}
+V~přístavu se dvěma rozcestími je výhodné vypsat každou cestu a~přepočítat ji ručně. Pokud by se hráč mohl vracet z~lávky do dílny, vznikl by cyklus. Před dalším použitím skriptu by pak bylo nutné rozhodnout, zda opakované návštěvy patří do zkoumané situace, a~omezit délku průchodu.

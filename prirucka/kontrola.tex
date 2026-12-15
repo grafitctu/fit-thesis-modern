@@ -1,0 +1,59 @@
+\listnavodu{zdroje}{08\enspace / \enspace ODKAZY}{Citace a přílohy}
+Čistá šablona má databázi v~souboru \soubor{text/literatura.bib}. Načítá ji balíček \soubor{biblatex} s~číselným stylem \soubor{iso-numeric} a~zpracovává ji Biber. V~ukázkové BP najdete druhý příklad v~souboru \soubor{ukazka/zdroje.bib}.
+
+\cast{Přidejte záznam do databáze}
+Zde je skutečný zdroj použitý ve fiktivní práci. Identifikátor \soubor{kompozice} musí být v~databázi jedinečný. Při vlastní citaci doplňte datum, kdy jste stránku navštívili.
+\begin{kod}
+@online{kompozice,
+  author  = {{The Level Design Book}},
+  title   = {Composition},
+  url = {https://book.leveldesignbook.com/process/blockout/massing/composition},
+  urldate = {2026-12-15}
+}
+\end{kod}
+\cast{Propojte tvrzení se zdrojem}
+V~textu použijte stejný identifikátor. Číslo v~hranatých závorkách doplní LaTeX podle pořadí bibliografických záznamů.
+\begin{kod}
+Při volném pohybu kamery nelze předpokládat jediný
+záběr~\cite{kompozice}.
+\end{kod}
+Otevřete \odkaz{https://book.leveldesignbook.com/process/blockout/massing/composition}{kapitolu Composition} a~porovnejte ji s~vlastním textem. U~převzatých obrázků doplňte zdroj také k~obrázku a~ověřte podmínky užití.
+
+\cast{Přidejte přílohu}
+Do souboru \soubor{text/priloha.tex} zapište název a~značku přílohy.
+\begin{kod}
+\chapter{Další výsledky}
+\label{pril:vysledky}
+\end{kod}
+V~\soubor{main.tex} odkomentujte za bibliografií řádek před \verb|\backmatter|.
+\begin{kod}
+\include{text/priloha}
+\end{kod}
+V~\soubor{text/medium.tex} popište skutečně odevzdávané soubory. V~textu odkažte na přílohu příkazem \verb|\ref{pril:vysledky}|.
+\vfill
+\tip{Když se místo čísla zobrazí klíč}{Porovnejte přesný zápis klíče v~textu a~v~databázi. Zkontrolujte cestu v~\texttt{\textbackslash addbibresource} a~protokol Biberu. Po opravě spusťte úplný překlad.}
+
+\listnavodu{kontrola}{09\enspace / \enspace DOKONČENÍ}{Kontrola před odevzdáním}
+\krok{1}{Zkontrolujte úvod a konec práce}{Vyhledejte v~projektu \soubor{DOPLNIT} a~v~PDF projděte titulní list, zadání, prohlášení, oba abstrakty a~klíčová slova. Odstraňte vzorový text, nepoužité soubory a~ukázkovou literaturu. Ověřte seznam příloh.}
+\krok{2}{Zvolte podobu PDF}{Pro elektronické čtení ponechte \soubor{oneside} a~\soubor{pdfpagelayout=OneColumn}. Pro oboustranný tisk použijte \soubor{twoside} a~\soubor{pdfpagelayout=TwoPageRight}. Zkontrolujte strany ve dvoustránkovém zobrazení s~titulním listem vpravo.}
+\krok{3}{Spusťte úplný překlad}{Před exportem ověřte, že se po opakovaném překladu ustálil obsah, zmizely otazníky a~odkazy míří na správná místa. U~každé chyby začněte prvním hlášením v~protokolu.}
+
+\cast{Co hledat v protokolu}
+\begingroup\small
+\begin{tabularx}{\linewidth}{@{}p{.345\linewidth}Y@{}}
+\toprule
+\textsf{\textbf{Hlášení}} & \textsf{\textbf{První krok}}\\\midrule
+\texttt{Overfull \textbackslash hbox} & Najděte přesahující kód, tabulku nebo odkaz. Zkontrolujte zalomení přímo ve výsledném PDF.\\
+\texttt{Underfull \textbackslash hbox} & Prohlédněte řádek s~volnými mezerami. Obvykle pomůže změna formulace.\\
+\texttt{Citation ... undefined} & Ověřte bibliografický klíč a~průběh zpracování Biberem.\\
+\texttt{Label ... multiply defined} & Každému cíli přiřaďte jedinečné jméno a~upravte příslušné odkazy.\\
+\bottomrule
+\end{tabularx}\endgroup
+
+\cast{Otevřete poslední export}
+V~PDF zkontrolujte záložky, číslování, čitelnost obrázků a~vyhledávání českého textu. Pokud ověřujete shodu s~PDF/A, spusťte \odkaz{https://verapdf.org/}{veraPDF} nad souborem obsahujícím skutečné zadání i~přílohy. Výsledek platí jen pro ověřený export.
+\vfill
+\cast{Uložte verzi pro případné opravy}
+Ponechte si poslední PDF i~ZIP s~odpovídajícími zdroji. V~Gitu lze stejný stav označit značkou, například \soubor{odevzdani-1}. Před sdílením archivu zkontrolujte, že neobsahuje soukromé poznámky, přístupové údaje ani osobní data účastníků.
+\vfill
+\tip{Kam pro aktuální pokyny}{Rozhodující informace zveřejňuje fakulta na stránkách \odkaz{https://courses.fit.cvut.cz/SZZ/prace/index.html}{Závěrečná práce} a~\odkaz{https://courses.fit.cvut.cz/SZZ/prace/licence.html}{Licence}. K~dispozici jsou i~\odkaz{https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX}{fakultní zdroje} a~\odkaz{https://github.com/grafitctu/fit-thesis-modern/releases}{vydání doplňku}.}

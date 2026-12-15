@@ -1,0 +1,44 @@
+\chapter{Jak prostor naznačí příliv}
+\label{kap:navrh}
+\section{Dvě různé otázky}
+Když z~uličky zahlédnu zvonici, dokážu ukázat k~přístavu. Když na ní rozeznám řasy až do výšky prvního patra, začnu přemýšlet, odkud se tam vzaly. První postřeh pomáhá s~orientací. Druhý může změnit můj odhad, co se stane za chvíli.
+
+Pojem \emph{foreshadowing} zde překládám jako předznamenání. Jde o~náznak budoucí události, jehož význam se může vyjasnit až později~\cite{predzvest}. Jenkins popisuje, jak lze informaci o~příběhu vložit přímo do herního prostředí~\cite{jenkins}. Solná čára v~přístavu má přitom dvojí časovou funkci. Je pozůstatkem předchozího přílivu a~zároveň dává důvod očekávat další.
+
+\begin{figure}[htbp]
+\centering
+\input{ukazka/obrazky/hladina}
+\begin{subfigure}[t]{.484\linewidth}
+\centering\resizebox{\linewidth}{!}{\hladina{.33}{01\enspace / \enspace Před zazvoněním}}
+\caption{Čára na zdi předbíhá hladinu.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.484\linewidth}
+\centering\resizebox{\linewidth}{!}{\hladina{2.19}{02\enspace / \enspace Po třetím úderu}}
+\caption{Voda zakryla schodiště.}
+\end{subfigure}
+\caption[Stopa před přílivem a po něm]{Stejné měřidlo i~pohled v~obou záběrech. Přerušovaná čára vyznačuje horní mez solné usazeniny.}
+\label{obr:hladina}
+\end{figure}
+
+\section{Jak poznat dobrou stopu}
+Čára musí mít vztah k~vodě a~musí se znovu objevit tam, kde hráč uvidí následek. Samotný bílý pruh na zábradlí může připomínat nový nátěr. Proto ho v~návrhu nechávám přecházet ze dřeva na kámen. Na hraně schodu pokračuje ve stejné výšce i~přes změnu materiálu.
+
+\clearpage
+\section{Dvě rozcestí}
+Před prvním rozcestím hráč slyší zvon. Může vyjít na \znak{molo} s~výhledem na zvonici, nebo projít \znak{dílnou} mezi opravovanými loděmi. Obě větve se setkají na křižovatce. K~vratům pak zbývá sejít po krátké \znak{lávce}, nebo obejít skladiště po delší \znak{rampě}. V~obou případech se hráč dostane ke stejnému ovládacímu kolu.
+
+\begin{figure}[htbp]
+\centering\input{ukazka/obrazky/mapa}
+\caption[Čtyři cesty přístavem]{Orientovaný graf přístavu. V~obou variantách je na mole první objekt. Druhý je buď na rampě (A), nebo na křižovatce (B). Rozhodují délky na hranách, kresba není v~měřítku.}
+\label{obr:mapa}
+\end{figure}
+
+\subsection{Varianta A. Stopa na vedlejší cestě}
+Na mole se za žebříkem zachytil chomáč řas. Na rampě protíná usazenina zábradlí a~zeď. Hráč přicházející z~dílny však může zahnout rovnou na lávku. Obě připravené scény v~takovém případě mine.
+
+\subsection{Varianta B. Stopa mezi rozcestími}
+Přemístím celé zábradlí se stopou z~rampy na křižovatku. Vložím ho mezi oba východy tak, aby k~němu hráč dorazil před druhou volbou. Tady je důležité odlišit polohu objektu od toho, co hráč uvidí. Kapitola o~kompozici v~\emph{The Level Design Book} upozorňuje, že při volném pohybu kamery nelze předpokládat jediný záběr~\cite{kompozice}.
+
+\begin{ctuexample}[Protipříklad]
+Z~dílny lze vyjít pozpátku a~dívat se na rozestavěnou loď. Takový průchod splní test v~grafu, i~když usazenina zůstane celou dobu za kamerou. Při stavbě scény bych proto prověřil oba směry příchodu zvlášť.
+\end{ctuexample}

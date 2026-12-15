@@ -1,0 +1,19 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily,
+misto/.style={draw=inkoust,fill=white,text=inkoust,very thick,circle,minimum size=9mm,font=\sffamily\bfseries},
+del/.style={fill=white,inner sep=2pt,font=\sffamily\small,text=inkoust},
+pop/.style={font=\sffamily\small,text=inkoust}]
+\fill[obloha] (-1,-2.76) rectangle (14,2.76);
+\fill[pena] (5.45,-2.76) rectangle (7.55,2.76);
+\foreach \id/\x/\y in {S/0/0,M/3.25/1.65,D/3.25/-1.65,K/6.5/0,L/9.75/1.65,R/9.75/-1.65,V/13/0}
+ \node[misto] (\id) at (\x,\y) {\id};
+\foreach \a/\b/\n in {S/M/18,S/D/14,M/K/12,D/K/10,K/L/8,K/R/18,L/V/12,R/V/14}{
+ \draw[kamen,line width=.95pt,-{Stealth[length=2.25mm]}] (\a) -- node[midway,del]{\n\,m} (\b);}
+\foreach \id/\nazev in {S/Vstup,M/Molo,K/Křižovatka,L/Lávka,V/Vrata}
+ \node[pop,above=1mm of \id]{\nazev};
+\foreach \id/\nazev in {D/Dílna,R/Rampa}
+ \node[pop,below=1mm of \id]{\nazev};
+\node[below=1.8mm of K,priliv,font=\sffamily\scriptsize\bfseries]{STOPA B};
+\node[below=1.8mm of M,priliv,font=\sffamily\scriptsize\bfseries]{STOPA A + B};
+\node[above=1.8mm of R,zvonek,font=\sffamily\scriptsize\bfseries]{STOPA A};
+\end{tikzpicture}}

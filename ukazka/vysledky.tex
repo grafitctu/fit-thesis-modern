@@ -1,0 +1,47 @@
+\chapter{Výsledky a jejich meze}
+\section{Které trasy se změnily}
+Tabulka~\ref{tab:pruchody} porovnává cestu vždy se stejnou cestou po přesunu objektu. Při průchodu molem už hráč měl k~dispozici řasy u~žebříku. Obě změny se proto soustředí na cesty dílnou.
+
+\begin{table}[htbp]
+\centering
+\caption[Předstih podle trasy]{Délky a~předstihy v~metrech. Pomlčka značí cestu bez stopy. Tučně jsou vyznačeny hodnoty splňující práh \metry{16}.}
+\label{tab:pruchody}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Zvolená místa & Celá cesta & Předstih A & Předstih B\\
+\midrule
+Molo a~lávka & 50 & \textbf{32} & \textbf{32}\\
+Molo a~rampa & 62 & \textbf{44} & \textbf{44}\\
+Dílna a~lávka & 44 & -- & \textbf{20}\\
+Dílna a~rampa & 56 & 14 & \textbf{32}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cturesult}[Výsledek pro čtyři modelové průchody]
+Ve variantě A~vyhovují dvě ze čtyř cest. Po přesunu objektu na křižovatku vyhovují všechny čtyři. Nejkratší předstih ve variantě B činí \metry{20}. Při návrhové rychlosti odpovídá pěti sekundám chůze.
+\end{cturesult}
+
+\section{Stačila by jediná stopa?}
+Odeberu-li z~varianty B také řasy na mole, zůstane všem čtyřem cestám stopa na křižovatce. Předstihy jsou pak postupně 20, 32, 20 a~32 metrů. Při prahu \metry{16} projdou všechny cesty i~s~jediným objektem. Druhá stopa na mole získá měřitelný význam až při přísnějším požadavku. Například s~prahem \metry{24} zachrání právě cestu z~mola přes lávku.
+
+\clearpage
+\section{Citlivost na změnu tempa}
+Při zvýšení prahu z~16 na \metry{20} se výsledek nemění. Cesta dílnou přes lávku leží přesně na hranici. Pokud hráč zrychlí a~chceme zachovat stejné čtyři sekundy, stane se tato větev první slabinou varianty B. Obrázek~\ref{obr:prahy} ukazuje výsledek pro šest různých prahů.
+
+\begin{figure}[htbp]
+\centering\input{ukazka/obrazky/citlivost}
+\caption[Citlivost na zvolený práh]{Pro každou požadovanou vzdálenost je vlevo varianta A a~vpravo B. Při \metry{36} zbývá v~obou případech jediná vyhovující cesta přes molo a~rampu.}
+\label{obr:prahy}
+\end{figure}
+
+\section{Jak ověřit čtení stopy}
+Graf zachytí dostupnost stopy podél cesty. Z~výsledku nepoznáme, jestli si jí hráč všiml, ani zda ji vztáhl k~přílivu. Tyto dvě otázky bych oddělil i~při budoucím testování.
+
+\begin{enumerate}
+\item Před otevřením vrat bych hráče požádal, aby popsal, co podle něj za okamžik nastane. V~otázce bych nezmiňoval vodu, zvon ani zábradlí.
+\item Po odpovědi bych se zeptal, co ho k~této předpovědi vedlo. Zmínku o~solné čáře bych zaznamenal odděleně od samotného odhadu přílivu.
+\item Až po zaplavení nádvoří bych ukázal oba záběry z~obrázku~\ref{obr:hladina} a~zeptal se, kdy si hráč poprvé všiml čáry na zdi.
+\end{enumerate}
+
+Takový postup by dovolil rozlišit předpověď učiněnou včas od vysvětlení, které hráče napadne až při zpětném pohledu. Už první otázka ale může sama vyvolat očekávání zvratu. Při interpretaci odpovědí by bylo třeba počítat i~s~tímto vlivem.

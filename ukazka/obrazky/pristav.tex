@@ -1,0 +1,47 @@
+% Pohled od suchého doku. Každý prvek je vektorová kresba v TikZu.
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\clip (0,0) rectangle (15,5.6);
+\fill[obloha] (0,0) rectangle (15,5.6);
+\fill[sul] (8.85,3.8) circle (1.25);
+\foreach \x/\y/\s in {0/3.3/1.1,2.1/4.85/1.65,7.15/4.25/1.25,8.4/4.72/.85,10.6/3.45/2.2,12.85/4.65/1.2}{
+  \draw[white,line width=2.4pt] (\x,\y) -- ++(\s,0);}
+\fill[kamen!20] (0,1.3) -- (0,2.38) -- (2.1,2.9) -- (3.4,2.47) --
+(4.5,2.55) -- (7.2,1.8) -- (8.45,2.04) -- (10.45,2.39) -- (11.4,2.18) -- (13.5,3.12) -- (15,2.78) -- (15,1.2) -- cycle;
+\foreach \x/\h in {0/2.78,1.23/2.16,2.45/2.52,6.45/2.21,7.65/1.97,10.9/2.6,12.13/2.45,13.36/2.72,14.58/2.72}{
+  \fill[kamen!65] (\x,1.2) -- ++(0,\h-1.2) -- ++(.6,.32) -- ++(.6,-.32) -- (\x+1.2,1.2) -- cycle;
+  \foreach \i in {.18,.48,.78}{\fill[obloha] (\x+\i,\h-.37) rectangle ++(.14,.22);}}
+\fill[more] (0,.1) rectangle (15,1.72);
+\foreach \x/\y/\s in {2/1.38/3,6.65/1.28/1.15,8.3/1.54/1.92,8.95/1.37/.55,7.5/1.02/2,4.2/.47/1.5,10/1.18/1.35,6/.69/2.1}
+  \draw[white,line width=1.1pt] (\x,\y) -- ++(\s,0);
+% Zvonice na konci hráze
+\fill[inkoust] (3.25,1.4) -- (3.6,3.83) -- (4.72,3.83) -- (5.05,1.4) -- cycle;
+\fill[white] (3.7,1.45) -- (3.84,3.91) -- (4.63,3.91) -- (4.9,1.45) -- cycle;
+\fill[zvonek] (3.748,2.33) -- (4.8,2.33) -- (4.757,2.68) -- (3.768,2.68) -- cycle;
+\fill[inkoust] (3.38,3.78) rectangle (4.93,3.93);
+\draw[inkoust,line width=1.8pt] (3.65,3.86) -- (3.65,4.65) -- (4.68,4.65) -- (4.68,3.86);
+\fill[inkoust] (3.35,4.6) -- (4.17,5.22) -- (4.99,4.6) -- cycle;
+\fill[zvonek] (3.855,4.03) .. controls (4.01,4.19) and (3.86,4.51) .. (4.165,4.51)
+.. controls (4.47,4.51) and (4.32,4.19) .. (4.475,4.03) -- cycle;
+\fill[zvonek] (4.165,4.01) circle (.065);
+\draw[inkoust,line width=2pt] (4.19,3.28) -- ++(0,-.28);
+% Hráz, naviják a sklopná lávka
+\fill[priliv] (0,.86) rectangle (6.6,1.48);
+\foreach \x in {0.25,0.95,...,6.45}{\draw[inkoust,line width=2pt] (\x,.56) -- ++(0,1.16);}
+\draw[inkoust,line width=1.5pt] (.25,1.71) -- (6.55,1.71);
+\fill[inkoust] (6.3,1.37) -- (8.05,2.75) -- (8.19,2.59) -- (6.5,1.18) -- cycle;
+\fill[kamen] (10.0,1.28) -- (12.2,1.28) -- (12.2,3.65) -- (11,4.15) -- (10,3.65) -- cycle;
+\fill[inkoust] (10.3,1.32) rectangle (11.47,3.32);
+\foreach \i in {0,...,5}{\draw[kamen] (10.3,1.52+\i*.3) -- ++(1.17,0);}
+\draw[inkoust,line width=2pt] (11,4.68) -- (11,4.08);
+\draw[inkoust,line width=1.6pt] (11,4.61) .. controls (12.2,3.4) and (13.75,4.32) .. (15.2,5.5);
+\draw[inkoust] (11,4.61) .. controls (10,3.85) and (9,3.14) .. (8.1,2.65);
+\fill[inkoust] (15,3) -- (13.9,3) -- ++(0,-.56) -- ++(-.63,0) -- ++(0,-.52)
+ -- ++(-.63,0) -- ++(0,-.52) -- ++(-.63,0) -- ++(0,-.52) -- ++(-1.9,0) -- (9.5,0) -- (15,0) -- cycle;
+\fill[inkoust] (0,1.24) -- (2.02,.86) -- (2.02,.62) -- (4,.48) -- (4.44,0) -- (0,0) -- cycle;
+\fill[priliv] (4.44,0) -- (10.1,.88) -- (9.5,0) -- cycle;
+\foreach \x/\y/\s in {5.87/3.92/.65,6.68/4.1/.38,9.95/4.92/.52}{
+ \begin{scope}[shift={(\x,\y)},scale=\s]
+ \draw[inkoust,line width=.85pt] (-.45,.12) .. controls (-.25,.13) and (-.15,.09) .. (0,0)
+ .. controls (.09,.16) and (.2,.23) .. (.41,.25);\end{scope}}
+\end{tikzpicture}}

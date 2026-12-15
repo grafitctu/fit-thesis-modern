@@ -1,0 +1,43 @@
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,
+  BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Regular,
+  BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmonofont{FiraMono}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+  Scale=.875,Ligatures=NoCommon]
+\hypersetup{colorlinks=true,urlcolor=priliv,linkcolor=priliv,
+  pdftitle={LaTeX pro BP a DP na FIT ČVUT • praktický návod v33},
+  pdfauthor={GRAFIT},pdfsubject={Příklady sazby a průvodce šablonou}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.26}
+\linespread{1.085}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\bfseries\color{priliv}GRAFIT\quad\textcolor{kamen}{/}\quad FIT ČVUT}
+\rhead{\sffamily\small\color{kamen}Sazba bakalářské a diplomové práce}
+\lfoot{\sffamily\small\hyperlink{prehled}{Zpět na obsah}\enspace\textcolor{kamen}{/}\enspace\href{https://github.com/grafitctu/fit-thesis-modern}{Zdrojové soubory}}
+\rfoot{\sffamily\small\bfseries\color{inkoust}v33\qquad \ifnum\value{page}<10 0\fi\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{more}\leaders\hrule height .55pt\hfill}}
+\newcommand{\odkaz}[2]{\href{#1}{\sffamily\bfseries #2}}
+\newcommand{\balik}[2]{\odkaz{https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.0.0/#1}{#2}}
+\newcommand{\soubor}[1]{{\ttfamily\color{priliv}\detokenize{#1}}}
+\newcommand{\stit}[1]{{\sffamily\bfseries\small\color{zvonek}#1\par}}
+\newcommand{\listnavodu}[3]{\clearpage\hypertarget{#1}{}\pdfbookmark[0]{#3}{toc-#1}%
+  \stit{#2}\vspace{2mm}
+  {\sffamily\bfseries\color{inkoust}\fontsize{25}{29}\selectfont #3\par}\vspace{3mm}}
+\newcommand{\cast}[1]{\par\vspace{2.8mm}%
+  {\sffamily\bfseries\color{priliv}\fontsize{14}{17}\selectfont#1\par}\nobreak}
+\newcommand{\tip}[2]{\par\vspace{3mm}\begingroup\setlength{\fboxsep}{4mm}%
+  \noindent\colorbox{pena}{\begin{minipage}{\dimexpr\linewidth-8mm\relax}
+  \raggedright\sffamily\color{inkoust}\small\textbf{#1}\quad #2\end{minipage}}\par\endgroup}
+\newcommand{\krok}[3]{\par\vspace{2mm}\noindent
+  \begin{minipage}[t]{.08\linewidth}\sffamily\bfseries\Large\color{zvonek}#1\end{minipage}%
+  \begin{minipage}[t]{.92\linewidth}\sffamily\bfseries\large\color{inkoust}#2\par
+     \raggedright\normalfont\normalsize #3\end{minipage}\par\vspace{1.3mm}}
+\newcommand{\obsahRadek}[3]{\hyperlink{#2}{\textcolor{zvonek}{\bfseries #1}\enspace\enspace #3}\par\vspace{1mm}}
+\newcommand{\mala}{\fontsize{10.2}{13.5}\selectfont}
+\DefineVerbatimEnvironment{kod}{Verbatim}{frame=leftline,framesep=3mm,
+  framerule=1.5pt,rulecolor=\color{more},fontsize=\mala,xleftmargin=4mm}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\color{inkoust}

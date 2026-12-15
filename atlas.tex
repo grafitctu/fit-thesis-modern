@@ -1,0 +1,55 @@
+% Samostatný fiktivní příklad. V ZIPu pro Overleaf se tento soubor jmenuje main.tex.
+\documentclass[czech,bachelor,oneside]{ctufit-thesis}
+\usepackage[
+  print,officialcover,cleantoc,tocsubsection,
+  originalchaptersgray,marginwidefigures,airy,
+  fontdefault,mutedbullets,codecolor
+]{ctufit-thesis-modern}
+\usepackage[style=iso-numeric,backend=biber]{biblatex}
+\addbibresource{ukazka/zdroje.bib}
+\usepackage{listings,tabularx,subcaption,tikz}
+\usetikzlibrary{calc,arrows.meta,positioning}
+\hypersetup{pdfpagelayout=OneColumn,hidelinks}
+\input{ukazka/barvy}
+\ctufittitle{Foreshadowing v level designu}
+\ctufitauthorfull{Atlas I. Náznak}
+\ctufitauthorsurnames{Náznak}
+\ctufitauthorgivennames{Atlas I.}
+\ctufitsupervisor{fiktivní vedoucí}
+\ctufitdepartment{Ukázková práce pro výuku sazby}
+\ctufitprogram{Informatika}
+\ctufitspecialisation{Počítačová grafika}
+\ctufityear{2026}
+\ctufitdeclarationplace{Praze}
+\ctufitdeclarationdate{\today}
+
+\ctufitabstractCZE{Když se v přístavu rozezní třetí zvon, voda zaplaví dolní nádvoří. Jak zajistit, aby každá cesta k vratům nabídla hráči včasnou stopu? Práce porovnává dvě rozmístění téže dvojice stop ve fiktivní úrovni Třetí zvon. Úroveň popisuje orientovaný graf se sedmi vrcholy. Pro každou ze čtyř cest počítám vzdálenost od první stopy k vratům. Přesun stopy z rampy ke křižovatce zvýší při zvoleném prahu 16 metrů počet vyhovujících cest ze dvou na čtyři. Výpočet popisuje příležitost stopu zahlédnout. Otázka, zda hráči správně předpovědí příliv, zůstává otevřená.}
+\ctufitkeywordsCZE{level design, předznamenání, herní prostor, orientovaný graf, návrh úrovně}
+\ctufitabstractENG{At the third bell, the lower courtyard of a harbour floods. Can each route to the gate offer an early clue? This example compares two placements of the same pair of cues in a fictional level called The Third Bell. A directed graph with seven vertices represents the level. For each of its four paths, I measure the remaining distance from the first cue to the gate. Moving a cue from the ramp to the junction increases the number of paths meeting a 16-metre threshold from two to four. This calculation establishes where a cue is available. Whether players anticipate the flood remains an open question.}
+\ctufitkeywordsENG{level design, foreshadowing, game space, directed graph, environmental storytelling}
+
+\begin{document}
+\frontmatter\frontmatterinit
+% Výuková značka pouze na titulní stránce této fiktivní práce.
+\AddToHookNext{shipout/foreground}{%
+  \put(0,-95){\makebox[\paperwidth][c]{\sffamily\small\bfseries\color{priliv}%
+    FIKTIVNÍ UKÁZKA \enspace / \enspace VÝUKA SAZBY \enspace / \enspace GRAFIT}}}
+\thispagestyle{empty}\maketitle
+\stopTOCentries
+\input{ukazka/zadani}
+\printonepageabstract[11mm]
+\tableofcontents
+\ctufitmodernprintlists
+\resumeTOCentries
+
+\mainmatter\mainmatterinit
+\include{ukazka/uvod}
+\include{ukazka/navrh}
+\include{ukazka/metoda}
+\include{ukazka/vysledky}
+\include{ukazka/zaver}
+\appendix\appendixinit
+\printbibliography[heading=bibintoc]
+\include{ukazka/priloha}
+\backmatter
+\end{document}

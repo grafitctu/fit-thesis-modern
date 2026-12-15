@@ -1,3 +1,50 @@
-# FIT • LaTeX pro bakalářské a diplomové práce
+# LaTeX pro bakalářské a diplomové práce na FIT ČVUT
 
-Doplněk v33.0 pro oficiální třídu FIT 1.8.1. Začněte souborem [START.md](START.md). Hlavní dokument `main.tex` přeložte pomocí XeLaTeXu a Biberu.
+**[Stáhnout čistou šablonu pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Sablona.zip)** · **[Český návod v PDF](pdf/Navod.pdf)** · **[Všechna vydání](https://github.com/grafitctu/fit-thesis-modern/releases)**
+
+GRAFIT v33 upravuje nadpisy, obsah, sazbu kódu a práci s obrázky. Vzhled je soustředěný v [jednom doplňku](ctufit-thesis-modern.sty). Oficiální [třída FIT 1.8.1](https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX/-/tree/9323c94d57f054bd23875d4f825c8573a763eeb1) zůstává beze změny.
+
+| Co potřebuji | Prohlédnout | Stáhnout |
+| --- | --- | --- |
+| Začít vlastní BP nebo DP | [Vzor sazby](pdf/Sablona.pdf) · [První úpravy](START.md) | [Sablona.zip](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Sablona.zip) |
+| Najít příkaz nebo opravit chybu | [Praktický návod](pdf/Navod.pdf) | [Navod.pdf](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Navod.pdf) |
+| Prozkoumat celou ukázkovou práci | [Foreshadowing v level designu](pdf/Atlas.pdf) | [Atlas.zip](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Atlas.zip) |
+
+## První překlad
+
+1. V Overleafu zvolte **New Project → Upload Project** a nahrajte **Sablona.zip**. Archiv je připravený přímo k importu. GitHub nabízí také archiv celého repozitáře, který navíc obsahuje příručku a vývojové soubory.
+2. Vyberte hlavní soubor `main.tex`, překladač **XeLaTeX** a **TeX Live 2026**. Spusťte překlad. Bibliografii zpracovává Biber.
+3. Projděte značky `DOPLNIT` a [návod k první úpravě](START.md). Pro diplomovou práci přepněte `bachelor` na `master`. Nahraďte ukázku zadáním z ProjectsFIT. Prohlášení o AI vyplňte podle skutečného použití nástrojů.
+4. Zdrojové soubory vlastní práce ukládejte do svého projektu. Před odevzdáním si projděte [pokyny FIT](https://courses.fit.cvut.cz/SZZ/prace/index.html) a [požadavky na prohlášení](https://courses.fit.cvut.cz/SZZ/prace/licence.html).
+
+## Atlas I. Náznak · Foreshadowing v level designu
+
+[![Přístav Třetí zvon s měřidlem přílivu, zvonicí a vraty](prirucka/pristav.png)](pdf/Atlas.pdf)
+
+Při třetím úderu zvonu zaplaví voda nádvoří. Může každá cesta k vratům nabídnout hráči stopu aspoň šestnáct metrů předem? Fiktivní bakalářská práce porovnává dvě rozmístění stop na čtyřech trasách. Najdete v ní původní ilustrace v TikZu, schéma přístavu, rovnici, tabulku, odkazy i přílohu s výpočtem.
+
+| Příklad | Zdroj v LaTeXu | Strana PDF |
+| --- | --- | ---: |
+| Dva záběry vedle sebe | [Podobrázky](ukazka/navrh.tex) a [kresba hladiny](ukazka/obrazky/hladina.tex) | 9 |
+| Orientovaný graf | [Mapa v TikZu](ukazka/obrazky/mapa.tex) | 10 |
+| Rovnice a načtení výpisu z Pythonu | [Metoda](ukazka/metoda.tex) | 11–12 |
+| Tabulka a graf výsledků | [Výsledky](ukazka/vysledky.tex) a [sloupcový graf](ukazka/obrazky/citlivost.tex) | 13–14 |
+| Citace a příloha | [Bibliografie](ukazka/zdroje.bib) a [načtení CSV](ukazka/priloha.tex) | 16–17 |
+
+Atlas je smyšlený autor. Text a ilustrace vznikly pro výuku pomocí AI. Vstupy jsou modelové, výsledky lze [přepočítat](ukazka/README.md) a žádné testování s lidmi neproběhlo. Pro formální části vlastní práce vycházejte z čisté šablony.
+
+## Vlastní překlad a verze
+
+V úplné instalaci TeX Live spusťte z kořene repozitáře vybraný příkaz. Pro samotný překlad stačí LaTeX, Biber a přiložené podklady.
+
+```sh
+latexmk -xelatex -halt-on-error main.tex
+latexmk -xelatex -halt-on-error atlas.tex
+latexmk -xelatex -halt-on-error navod.tex
+```
+
+Pro přípravu obou samostatných ZIPů a kontrolu modelových dat slouží `python nastroje/vydani.py --jen zip`. Úplný postup popisuje [příprava vydání](nastroje/README.md).
+
+- [Historie doplňku a archivní značky](HISTORIE.md)
+- [Fakultní dokumentace](fit/README.md), [změny třídy](fit/changelog.md) a [původní licence LPPL](fit/LICENSE)
+- [Nahlásit problém s doplňkem](https://github.com/grafitctu/fit-thesis-modern/issues) · Do veřejného hlášení vložte malý anonymní příklad a část protokolu.

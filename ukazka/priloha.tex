@@ -1,0 +1,19 @@
+\chapter{Kontrola výpočtu}
+\label{pril:kontrola}
+V~adresáři s~ukázkou spusťte v~Pythonu~3 příkaz uvedený ve výpisu~\ref{lst:prikaz}. Skript používá standardní knihovnu. Znovu vytvoří soubor \fitcode{ukazka/trasy.csv}. Pokud jste jej ručně upravili, uložte si své změny předem jinam.
+
+\begin{lstlisting}[language={},caption={Příkaz spuštěný z kořene projektu},label={lst:prikaz}]
+python ukazka/trasy.py
+\end{lstlisting}
+
+\section{Co se vypíše}
+Terminál zobrazí šest řádků. První sloupec znamená práh v~metrech, druhý počet vyhovujících cest ve variantě A~a~třetí počet ve variantě B. Na druhém řádku proto očekávejte hodnoty \texttt{16 2 4}.
+
+\lstinputlisting[language={},caption={Přímý výpis dat ze souboru trasy.csv},label={lst:csv}]{ukazka/trasy.csv}
+
+\section{Jak číst soubor}
+V~prvním poli je posloupnost navštívených míst podle obrázku~\ref{obr:mapa}. Další tři sloupce odpovídají tabulce~\ref{tab:pruchody}. Dvě sousední čárky na řádku trasy S--D--K--L--V označují chybějící stopu ve variantě~A.
+
+\begin{ctunote}[Cvičení]
+Přidejte na začátek každé cesty stopu ve vstupu~S. Předstih se potom rovná délce celé trasy. Ověřte tuto vlastnost ručně na nejkratší cestě a~porovnejte ji s~rovnicí~\eqref{eq:predstih}.
+\end{ctunote}
