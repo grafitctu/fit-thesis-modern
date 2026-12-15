@@ -1,0 +1,77 @@
+% Šablona pro BP a DP na FIT ČVUT | sazba v33 pro ctufit-thesis 1.8.1
+% Překlad v Overleafu pomocí XeLaTeXu a Biberu. Návod je v souboru START.md.
+% Před odevzdáním vyhledejte DOPLNIT a odstraňte ukázky v adresáři text.
+% Pro DP změňte bachelor na master. Pro oboustranný tisk použijte twoside.
+\documentclass[czech,bachelor,oneside]{ctufit-thesis}
+
+% Vzhled je soustředěný na tomto místě. Oficiální třída FIT je původní.
+\usepackage[
+  print,officialcover,cleantoc,tocsubsection,
+  originalchaptersgray,marginwidefigures,airy,
+  fontdefault,mutedbullets,codecolor
+]{ctufit-thesis-modern}
+\usepackage[style=iso-numeric,backend=biber]{biblatex}
+\addbibresource{text/literatura.bib}
+\usepackage{listings}
+\usepackage{tabularx,subcaption}
+\hypersetup{pdfpagelayout=OneColumn,hidelinks}
+
+% DOPLNIT podle zadání. Tituly patří pouze k plnému jménu.
+\ctufittitle{Název závěrečné práce}
+\ctufitauthorfull{Jméno Příjmení}
+\ctufitauthorsurnames{Příjmení}
+\ctufitauthorgivennames{Jméno}
+\ctufitsupervisor{Jméno a příjmení vedoucího s tituly}
+\ctufitdepartment{Název katedry}
+\ctufitprogram{Informatika}
+\ctufitspecialisation{Název specializace}
+\ctufityear{2027}
+\ctufitdeclarationplace{Praze}
+\ctufitdeclarationdate{\today}
+
+% DOPLNIT oba abstrakty a seznamy klíčových slov.
+\ctufitabstractCZE{Uveďte cíl práce, zvolený postup, nejdůležitější výsledek a jeho význam.}
+\ctufitkeywordsCZE{první termín, druhý termín}
+\ctufitabstractENG{State the objective, method, main result and its significance.}
+\ctufitkeywordsENG{first term, second term}
+
+\begin{document}
+\frontmatter\frontmatterinit
+\thispagestyle{empty}\maketitle
+% DOPLNIT skutečné zadání z ProjectsFIT. Nahraďte ukázkové PDF.
+\ctufitincludeassignment[pages={1-}]{example-assignment-include.pdf}
+\imprintpage
+\stopTOCentries
+
+% Volitelné poděkování
+% \begin{acknowledgmentpage}
+% Děkuji ...
+% \end{acknowledgmentpage}
+
+\begin{declarationpage}
+  % DOPLNIT schválenou variantu podle https://courses.fit.cvut.cz/SZZ/prace/licence.html
+  \textit{Sem vložte příslušné fakultní prohlášení.}
+  \vskip 2em
+  % DOPLNIT odkomentováním právě jedné odpovídající varianty a dle pokynů FIT.
+  % \printdeclarationAIused
+  % \printdeclarationAInotused
+  \textit{Doplňte odpovídající prohlášení o užití nástrojů AI.}
+\end{declarationpage}
+
+\printtwopageabstract
+\tableofcontents
+\ctufitmodernprintlists
+% Sem lze zařadit seznam zkratek.
+\resumeTOCentries
+
+\mainmatter\mainmatterinit
+\include{text/text}
+
+\appendix\appendixinit
+\begin{sloppypar}
+  \printbibliography[heading=bibintoc]
+\end{sloppypar}
+% \include{text/priloha}
+\backmatter
+\include{text/medium}
+\end{document}

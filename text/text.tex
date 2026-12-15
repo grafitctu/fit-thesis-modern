@@ -1,0 +1,52 @@
+% DOPLNIT vlastní text místo následující ukázky.
+\chapter{Rozlišení obrazu}
+\label{kap:obraz}
+Když zdvojnásobíme šířku i výšku obrazu, počet pixelů se zvětší čtyřikrát.
+Každému původnímu pixelu pak na jemnější mřížce odpovídá čtveřice pixelů
+(obrázek~\ref{obr:rastr}).
+
+\begin{figure}[htbp]
+  \centering
+  \newcommand{\mrizka}[2]{%
+    \begingroup\setlength{\unitlength}{#1}%
+    \begin{picture}(#2,#2)
+      \color{ctufitModernGray}\linethickness{0.45pt}
+      \multiput(0,0)(1,0){\number\numexpr#2+1\relax}{\line(0,1){#2}}
+      \multiput(0,0)(0,1){\number\numexpr#2+1\relax}{\line(1,0){#2}}
+    \end{picture}\endgroup}
+  \mrizka{7mm}{4}\qquad\raisebox{12mm}{$\longrightarrow$}\qquad\mrizka{3.5mm}{8}
+  \caption[Zdvojnásobení rozlišení]{Dvě mřížky o stejné ploše. Vlevo je 16 pixelů, vpravo 64.}
+  \label{obr:rastr}
+\end{figure}
+
+\section{Velikost dat}
+Pro jeden pixel barvy RGB potřebujeme při osmi bitech na kanál tři bajty.
+Tabulka~\ref{tab:data} udává velikost samotných obrazových dat bez komprese,
+hlaviček a výplně řádků.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Objem dat pro dva čtvercové obrazy RGB}
+  \label{tab:data}
+  \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+    \toprule
+    Rozměry & Počet pixelů & Objem dat v bajtech\\
+    \midrule
+    $4\times4$ & 16 & 48\\
+    $8\times8$ & 64 & 192\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Výpočet}
+Funkce \fitcode{rgb_bytes} vrací velikost dat v bajtech.
+\begin{lstlisting}[language=Python,caption={Výpočet velikosti obrazu RGB},label={kod:rgb}]
+def rgb_bytes(width, height):
+    # Tři barevné kanály po jednom bajtu
+    return width * height * 3
+\end{lstlisting}
+
+% Ukázka bibliografického odkazu. Odstraňte spolu s ukázkovou literaturou.
+\chapter{Poznámka k sazbě}
+Příklady práce s odkazy a plovoucími objekty v systému \LaTeX{}
+uvádějí Kopka a Daly~\cite{Kopka2004}.

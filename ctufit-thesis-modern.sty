@@ -1,4 +1,6 @@
-%% ctufit-thesis-modern-clean-v32.sty
+%% ctufit-thesis-modern.sty
+%% v33.0 -- FIT BP/DP revision of the v32 project (2026-05-02).
+%% The faculty class stays separate and unmodified. Use XeLaTeX or LuaLaTeX.
 %% Clean modern visual overlay for the official ctufit-thesis class.
 %%
 %% Main options:
@@ -29,10 +31,10 @@
 %%     marginnotes,
 %%     sidenotes,
 %%     codecolor
-%%   ]{ctufit-thesis-modern-clean-v32}
+%%   ]{ctufit-thesis-modern}
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ctufit-thesis-modern-clean-v32}[2026/05/02 v32.0 clean modern visual overlay for ctufit-thesis]
+\ProvidesPackage{ctufit-thesis-modern}[2026/12/15 v33.0 clean modern visual overlay for ctufit-thesis]
 
 % ------------------------------------------------------------
 % Options
@@ -264,17 +266,17 @@
   \RequirePackage[T1]{fontenc}%
   \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}%
   \ifctufitModernFontLibertinus
-    \PackageWarning{ctufit-thesis-modern-clean-v32}
+    \PackageWarning{ctufit-thesis-modern}
       {fontlibertinus works best with XeLaTeX/LuaLaTeX. Using pdfLaTeX fallback if available}%
     \IfFileExists{tgtermes.sty}{\RequirePackage{tgtermes}}{}%
     \IfFileExists{newtxmath.sty}{\RequirePackage{newtxmath}}{}%
   \fi
   \ifctufitModernFontFira
-    \PackageWarning{ctufit-thesis-modern-clean-v32}
+    \PackageWarning{ctufit-thesis-modern}
       {fontfira requested under pdfLaTeX. System font selection is available only with XeLaTeX/LuaLaTeX}%
   \fi
   \ifctufitModernFontBarlowTitles
-    \PackageWarning{ctufit-thesis-modern-clean-v32}
+    \PackageWarning{ctufit-thesis-modern}
       {fontbarlowtitles requested under pdfLaTeX. System font selection is available only with XeLaTeX/LuaLaTeX}%
   \fi
 \else
@@ -282,31 +284,40 @@
   \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
 
   \ifctufitModernFontLibertinus
-    \IfFontExistsTF{Libertinus Serif}{\setmainfont{Libertinus Serif}}{%
-      \IfFontExistsTF{Linux Libertine O}{\setmainfont{Linux Libertine O}}{%
-        \PackageWarning{ctufit-thesis-modern-clean-v32}{No Libertinus/Linux Libertine font found. Keeping current main font}%
+    \IfFontExistsTF{LibertinusSerif-Regular.otf}{%
+      \setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,
+        BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]%
+    }{%
+      \IfFontExistsTF{Libertinus Serif}{\setmainfont{Libertinus Serif}}{%
+        \IfFontExistsTF{Linux Libertine O}{\setmainfont{Linux Libertine O}}{%
+          \PackageWarning{ctufit-thesis-modern}{No Libertinus serif found. Retaining default}%
+        }%
       }%
     }%
-    \IfFontExistsTF{Libertinus Sans}{\setsansfont{Libertinus Sans}}{\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}}%
-    \IfFontExistsTF{Libertinus Mono}{\setmonofont{Libertinus Mono}}{\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}}{}}%
+    \IfFontExistsTF{LibertinusSans-Regular.otf}{%
+      \setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,
+        BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-Bold,BoldItalicFeatures={FakeSlant=.2}]%
+    }{\IfFontExistsTF{Libertinus Sans}{\setsansfont{Libertinus Sans}}{}}%
+    \IfFontExistsTF{LibertinusMono-Regular.otf}{%
+      \setmonofont{LibertinusMono-Regular.otf}[AutoFakeBold,AutoFakeSlant]%
+    }{\IfFontExistsTF{Libertinus Mono}{\setmonofont{Libertinus Mono}}{}}%
   \fi
-
   \ifctufitModernFontFira
-    \IfFontExistsTF{Fira Sans}{%
-      \setsansfont{Fira Sans}%
-      \newfontfamily\ctufitModernFiraHeadingFont{Fira Sans}[Ligatures=TeX,Scale=MatchLowercase]%
-      \renewcommand{\ctufitModernHeadingFont}{\ctufitModernFiraHeadingFont}%
-      \renewcommand{\ctufitModernTitleFont}{\ctufitModernFiraHeadingFont}%
+    \IfFontExistsTF{FiraSans-Regular.otf}{%
+      \setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Regular,
+        BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]%
     }{%
-      \IfFontExistsTF{TeX Gyre Heros}{%
-        \setsansfont{TeX Gyre Heros}%
-        \newfontfamily\ctufitModernFallbackHeadingFont{TeX Gyre Heros}[Ligatures=TeX,Scale=MatchLowercase]%
-        \renewcommand{\ctufitModernHeadingFont}{\ctufitModernFallbackHeadingFont}%
-        \renewcommand{\ctufitModernTitleFont}{\ctufitModernFallbackHeadingFont}%
-        \PackageWarning{ctufit-thesis-modern-clean-v32}{Fira Sans not found. Falling back to TeX Gyre Heros}%
-      }{\PackageWarning{ctufit-thesis-modern-clean-v32}{Fira Sans not found. Keeping current heading font}}%
+      \IfFontExistsTF{Fira Sans}{\setsansfont{Fira Sans}}{%
+        \PackageWarning{ctufit-thesis-modern}{No Fira Sans found. Retaining default sans serif}%
+      }%
     }%
-    \IfFontExistsTF{Fira Mono}{\setmonofont{Fira Mono}[Scale=MatchLowercase]}{\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}{}}%
+    \renewcommand{\ctufitModernHeadingFont}{\sffamily}%
+    \renewcommand{\ctufitModernTitleFont}{\sffamily}%
+    \IfFontExistsTF{FiraMono-Regular.otf}{%
+      \setmonofont{FiraMono}[Extension=.otf,UprightFont=*-Regular,
+        BoldFont=*-Bold,ItalicFont=*-Regular,ItalicFeatures={FakeSlant=.2},
+        BoldItalicFont=*-Bold,BoldItalicFeatures={FakeSlant=.2}]%
+    }{\IfFontExistsTF{Fira Mono}{\setmonofont{Fira Mono}}{}}%
   \fi
 
   \ifctufitModernFontBarlowTitles
@@ -324,8 +335,8 @@
           \newfontfamily\ctufitModernBarlowTitleFont{Fira Sans Condensed}[Ligatures=TeX,Scale=MatchLowercase]%
           \renewcommand{\ctufitModernHeadingFont}{\ctufitModernBarlowTitleFont}%
           \renewcommand{\ctufitModernTitleFont}{\ctufitModernBarlowTitleFont}%
-          \PackageWarning{ctufit-thesis-modern-clean-v32}{Barlow not found. Falling back to Fira Sans Condensed}%
-        }{\PackageWarning{ctufit-thesis-modern-clean-v32}{Barlow/Fira Sans Condensed not found. Keeping current title font}}%
+          \PackageInfo{ctufit-thesis-modern}{Barlow not found. Falling back to Fira Sans Condensed}%
+        }{\PackageInfo{ctufit-thesis-modern}{Barlow unavailable. Keeping selected heading font}}%
       }%
     }%
   \fi
@@ -424,6 +435,17 @@
 \fi
 
 
+\ifctufitModernCodeColor\else
+  \colorlet{ctufitModernFancyCodeKeyword}{ctufitModernBlack}
+  \colorlet{ctufitModernFancyCodeEntity}{ctufitModernBlack}
+  \colorlet{ctufitModernFancyCodeType}{ctufitModernBlack}
+  \colorlet{ctufitModernFancyCodeString}{ctufitModernBlack}
+  \colorlet{ctufitModernFancyCodeComment}{ctufitModernGray}
+  \colorlet{ctufitModernFancyCodeBg}{ctufitModernVeryLightGray}
+  \colorlet{keywordbg}{ctufitModernVeryLightGray}
+  \colorlet{keywordfg}{ctufitModernBlack}
+\fi
+
 \colorlet{heading}{ctufitModernBlack}
 \colorlet{headgray}{ctufitModernGray}
 \colorlet{decoration}{ctufitModernBlack}
@@ -496,9 +518,13 @@
 \displaywidowpenalty=10000
 \brokenpenalty=10000
 
-\microtypesetup{protrusion=true,expansion=true}
+% XeTeX supports protrusion but not font expansion.
+\ifXeTeX
+  \microtypesetup{protrusion=true,expansion=false}%
+\else
+  \microtypesetup{protrusion=true,expansion=true}%
+\fi
 \emergencystretch=2em
-\hfuzz=2pt
 \raggedbottom
 
 % Draft diagnostics.
@@ -728,13 +754,17 @@
 % Modern cover
 % ------------------------------------------------------------
 
-\newcommand{\ctufitModernLogoPath}{images/logoCVUT.pdf}
+\newcommand{\ctufitModernLogoPath}{%
+  \ifcsname @ctufitlogopath\endcsname\@ctufitlogopath\else images/logoCVUT.pdf\fi}
 \NewDocumentCommand{\ctufitmodernlogopath}{m}{%
   \renewcommand{\ctufitModernLogoPath}{#1}%
 }
 
+% A doctorate requires additional front matter in class 1.8+.
+\@ifundefined{ifctufitthesisdoctorate}{}{\ifctufitthesisdoctorate\ctufitModernCoverfalse\fi}
 \ifctufitModernCover
   \renewcommand{\maketitle}{%
+    \pagenumbering{Alph}%
     \begin{titlepage}%
     \newgeometry{left=32mm,right=32mm,top=28mm,bottom=30mm}%
     \thispagestyle{empty}%
@@ -774,7 +804,23 @@
     \endgroup
     \end{titlepage}%
     \restoregeometry
+    \pagenumbering{roman}\thispagestyle{empty}\cleardoublepage
   }%
+\fi
+
+% ------------------------------------------------------------
+% The official title resets the folio to i. Finish the title spread
+% before that reset, so logical and physical rectos agree in print.
+% Blank versos should have neither a folio nor a running header.
+% ------------------------------------------------------------
+\if@twoside
+  \let\ctufitModernClearDoublePage\cleardoublepage
+  \renewcommand*{\cleardoublepage}{%
+    \clearpage{\pagestyle{empty}\ctufitModernClearDoublePage}%
+  }
+  \AddToHook{cmd/maketitle/before}{%
+    \AddToHookNext{env/titlepage/after}{\cleardoublepage}%
+  }
 \fi
 
 % ------------------------------------------------------------
@@ -797,6 +843,10 @@
   \titlespacing*{\section}{0pt}{2.0ex plus .4ex minus .2ex}{0.8ex}
 }
 
+% Check page room before titlesec constructs the title box.
+\AddToHook{cmd/section/before}{\par\Needspace{7\baselineskip}}
+\AddToHook{cmd/subsection/before}{\par\Needspace{4\baselineskip}}
+\AddToHook{cmd/subsubsection/before}{\par\Needspace{3\baselineskip}}
 \providecommand{\mainmatterinit}{}
 \renewcommand{\mainmatterinit}{%
   \@openrighttrue
@@ -848,21 +898,21 @@
   \fi
 
   \titleformat{\section}
-    {\Needspace{4\baselineskip}\normalfont\ctufitModernHeadingFont\large\bfseries\color{ctufitModernBlack}}
+    {\normalfont\ctufitModernHeadingFont\large\bfseries\color{ctufitModernBlack}}
     {\normalfont\sffamily\bfseries\color{ctufitModernBlack}\thesection}
     {0.75em}
     {}
   \titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{0.75ex plus .1ex}
 
   \titleformat{\subsection}
-    {\Needspace{3\baselineskip}\normalfont\ctufitModernHeadingFont\normalsize\bfseries\color{ctufitModernBlack}}
+    {\normalfont\ctufitModernHeadingFont\normalsize\bfseries\color{ctufitModernBlack}}
     {\normalfont\sffamily\bfseries\color{ctufitModernBlack}\thesubsection}
     {0.75em}
     {}
   \titlespacing*{\subsection}{0pt}{1.8ex plus .35ex minus .2ex}{0.55ex plus .1ex}
 
   \titleformat{\subsubsection}
-    {\Needspace{3\baselineskip}\normalfont\ctufitModernHeadingFont\normalsize\itshape\color{ctufitModernBlack}}
+    {\normalfont\ctufitModernHeadingFont\normalsize\itshape\color{ctufitModernBlack}}
     {\normalfont\sffamily\bfseries\color{ctufitModernBlack}\thesubsubsection}
     {0.75em}
     {}
@@ -949,39 +999,50 @@
 \newcommand{\ctufitModernMarkListingUsed}{\gdef\ctufitModernHasListing{}}
 \newcommand{\ctufitModernMarkAlgorithmUsed}{\gdef\ctufitModernHasAlgorithm{}}
 
-\AtEndEnvironment{figure}{\ctufitModernMarkFigureUsed}
-\AtEndEnvironment{table}{\ctufitModernMarkTableUsed}
-
-\AtBeginDocument{%
-  \@ifpackageloaded{listings}{%
-    \AtEndEnvironment{lstlisting}{\ctufitModernMarkListingUsed}%
-  }{}%
-  \@ifpackageloaded{minted}{%
-    \AtEndEnvironment{listing}{\ctufitModernMarkListingUsed}%
-  }{}%
-  \@ifpackageloaded{algorithm}{%
-    \AtEndEnvironment{algorithm}{\ctufitModernMarkAlgorithmUsed}%
-  }{}%
+% Record actual list entries, not the mere presence of environments.
+% This also works for captionof, longtable, lstinputlisting and include.
+\NewCommandCopy{\ctufitModernAddContentsLine}{\addcontentsline}
+\AddToHook{begindocument/end}{%
+  \RenewCommandCopy{\ctufitModernAddContentsLine}{\addcontentsline}%
+  \renewcommand{\addcontentsline}[3]{%
+    \ifcsname ctufitModernList@#1\endcsname
+      \csname ctufitModernList@#1\endcsname
+    \fi
+    \ctufitModernAddContentsLine{#1}{#2}{#3}%
+  }%
 }
-
+\def\ctufitModernList@lof{\ctufitModernMarkFigureUsed}
+\def\ctufitModernList@lot{\ctufitModernMarkTableUsed}
+\def\ctufitModernList@lol{\ctufitModernMarkListingUsed}
+\def\ctufitModernList@loa{\ctufitModernMarkAlgorithmUsed}
+% Write immediately, even when the last included chapter has already shipped.
+\newcommand{\ctufitModernRemember}[1]{%
+  \immediate\write\@auxout{\string\csname\space ctufitModernPrevious#1\string\endcsname}%
+}
+\def\ctufitModernPreviousFigure{\global\let\ctufitModernPrintFigure\@empty}
+\def\ctufitModernPreviousTable{\global\let\ctufitModernPrintTable\@empty}
+\def\ctufitModernPreviousListing{\global\let\ctufitModernPrintListing\@empty}
+\def\ctufitModernPreviousAlgorithm{\global\let\ctufitModernPrintAlgorithm\@empty}
 \AtEndDocument{%
-  \ifdefined\ctufitModernHasFigure \label{ctufitmodern:figure-used}\fi
-  \ifdefined\ctufitModernHasTable \label{ctufitmodern:table-used}\fi
-  \ifdefined\ctufitModernHasListing \label{ctufitmodern:listing-used}\fi
-  \ifdefined\ctufitModernHasAlgorithm \label{ctufitmodern:algorithm-used}\fi
+  \if@filesw
+    \ifdefined\ctufitModernHasFigure \ctufitModernRemember{Figure}\fi
+    \ifdefined\ctufitModernHasTable \ctufitModernRemember{Table}\fi
+    \ifdefined\ctufitModernHasListing \ctufitModernRemember{Listing}\fi
+    \ifdefined\ctufitModernHasAlgorithm \ctufitModernRemember{Algorithm}\fi
+  \fi
 }
 
 \NewDocumentCommand{\ctufitmodernlistoffigures}{}{%
-  \@ifundefined{r@ctufitmodern:figure-used}{}{\clearpage\listoffigures}%
+  \@ifundefined{ctufitModernPrintFigure}{}{\clearpage\listoffigures}%
 }
 \NewDocumentCommand{\ctufitmodernlistoftables}{}{%
-  \@ifundefined{r@ctufitmodern:table-used}{}{\clearpage\listoftables}%
+  \@ifundefined{ctufitModernPrintTable}{}{\clearpage\listoftables}%
 }
 \NewDocumentCommand{\ctufitmodernlistoflistings}{}{%
-  \@ifundefined{r@ctufitmodern:listing-used}{}{\clearpage\@ifundefined{thectufitlistingscommand}{}{\thectufitlistingscommand{}}}%
+  \@ifundefined{ctufitModernPrintListing}{}{\clearpage\@ifundefined{thectufitlistingscommand}{}{\thectufitlistingscommand{}}}%
 }
 \NewDocumentCommand{\ctufitmodernlistofalgorithms}{}{%
-  \@ifundefined{r@ctufitmodern:algorithm-used}{}{\clearpage\@ifundefined{thectufitlistofalgorithmscommand}{}{\thectufitlistofalgorithmscommand{}}}%
+  \@ifundefined{ctufitModernPrintAlgorithm}{}{\clearpage\@ifundefined{thectufitlistofalgorithmscommand}{}{\thectufitlistofalgorithmscommand{}}}%
 }
 \NewDocumentCommand{\ctufitmodernprintlists}{}{%
   \ctufitmodernlistoffigures
@@ -1097,10 +1158,14 @@
   \noindent{\sffamily\bfseries\color{ctufitModernBlack}#1}\quad #2\par
 }
 
-\NewDocumentEnvironment{metricstable}{O{\textwidth}}{%
+\newlength{\ctufitModernMetricWidth}
+\NewDocumentEnvironment{metricstable}{O{\linewidth}}{%
   \par\vspace{0.6em}%
   \small
-  \begin{tabular}{@{}p{0.22\textwidth}p{0.16\textwidth}p{0.54\textwidth}@{}}%
+  \setlength{\ctufitModernMetricWidth}{\dimexpr#1-4\tabcolsep\relax}%
+  \noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\ctufitModernMetricWidth}%
+    >{\raggedright\arraybackslash}p{.17\ctufitModernMetricWidth}%
+    >{\raggedright\arraybackslash}p{.58\ctufitModernMetricWidth}@{}}%
     \toprule
     \ctufitModernLabelMetric & \ctufitModernLabelValue & \ctufitModernLabelInterpretation\\
     \midrule
@@ -1155,6 +1220,23 @@
 %
 % With option codechips the macros use a soft background.
 % With option plaincodechips they degrade to quieter text-only formatting.
+
+% Literal identifiers in running text. Break only at semantic boundaries.
+% Input: \fitcode{AudioServer.get_time_since_last_mix()} (raw underscores).
+\ExplSyntaxOn
+\tl_new:N \l__fitmodern_identifier_tl
+\NewDocumentCommand{\fitcode}{m}
+ {
+   \group_begin:
+   \ttfamily
+   \tl_set:Nx \l__fitmodern_identifier_tl { \tl_to_str:n {#1} }
+   \regex_replace_all:nnN { ([._/]) } { \1\c{allowbreak} } \l__fitmodern_identifier_tl
+   \regex_replace_all:nnN { ([a-z])([A-Z]) } { \1\c{allowbreak}\2 } \l__fitmodern_identifier_tl
+   \tl_use:N \l__fitmodern_identifier_tl
+   \group_end:
+ }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\fitcode#1{\detokenize{#1}}}
 
 \DeclareRobustCommand{\ctufitModernDetok}[1]{\detokenize{#1}}
 
@@ -1233,14 +1315,13 @@
       breaklines=true,
       showstringspaces=false,
       columns=fullflexible,
-      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
+    }%
     \lstnewenvironment{ctuterminal}[1][]{%
-      \ctufitModernMarkListingUsed
       \lstset{style=ctufitModernTerminal,#1}%
     }{}%
   }{%
     \NewDocumentEnvironment{ctuterminal}{O{}}{%
-      \PackageError{ctufit-thesis-modern-clean-v32}
+      \PackageError{ctufit-thesis-modern}
         {Environment ctuterminal requires package listings}
         {Add \string\usepackage{listings} before \string\begin{document}.}%
     }{}%
@@ -1327,7 +1408,7 @@
       stringstyle=\color{ctufitModernFancyCodeString},
       emphstyle=\color{ctufitModernFancyCodeEntity},
       emphstyle=[2]\bfseries\color{ctufitModernFancyCodeEntity},
-      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
+    }%
 
     \lstdefinestyle{ctufitModernPlainCodeBlock}{%
       style=ctufitModernListing,
@@ -1337,10 +1418,9 @@
       captionpos=t,
       xleftmargin=2.9em,
       framexleftmargin=2.35em,
-      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
+    }%
 
     \lstnewenvironment{ctucodeblock}[3][]{%
-      \ctufitModernMarkListingUsed
       \ifctufitModernFancyCodeBlocks
         \lstset{style=ctufitModernFancyCode,caption={#2},label={#3},#1}%
       \else
@@ -1349,7 +1429,7 @@
     }{}%
 
     \ifcsname codeblock\endcsname
-      \PackageWarning{ctufit-thesis-modern-clean-v32}
+      \PackageWarning{ctufit-thesis-modern}
         {Environment codeblock is already defined. Keeping the existing definition; use ctucodeblock for the modern version}%
     \else
       % Do NOT alias codeblock to ctucodeblock with \let. Listings remembers
@@ -1357,7 +1437,6 @@
       % even inside \begin{codeblock}, swallowing text until the next
       % ctucodeblock and eventually causing "no legal \end found".
       \lstnewenvironment{codeblock}[3][]{%
-        \ctufitModernMarkListingUsed
         \ifctufitModernFancyCodeBlocks
           \lstset{style=ctufitModernFancyCode,caption={#2},label={#3},#1}%
         \else
@@ -1366,7 +1445,7 @@
       }{}%
     \fi
   }{%
-    \PackageWarning{ctufit-thesis-modern-clean-v32}
+    \PackageWarning{ctufit-thesis-modern}
       {Fancy code blocks require listings. Add \string\usepackage{listings} before \string\begin{document}}%
   }%
 }
@@ -1374,6 +1453,26 @@
 
 % ------------------------------------------------------------
 % Listings / minted
+% Characters above U+00FF must be processed as part of the current
+% token. Otherwise listings can print them BEFORE the preceding letters.
+% Work in a local group to preserve the catcode of the sentinel.
+\begingroup
+\catcode0=12\relax
+\gdef\ctufitModernExtendedLetters{%
+  \lst@CCECUse\lst@ProcessLetter ČčĎďĚěĹĺĽľŇňŔŕŘřŠšŤťŮůŽž^^00}
+\endgroup
+\AtBeginDocument{%
+  \@ifpackageloaded{listings}{%
+    \ifPDFTeX\else
+      \@ifundefined{lst@DefEC}{%
+        \PackageWarning{ctufit-thesis-modern}{Review Central European letters in listings}%
+      }{\appto\lst@DefEC{\ctufitModernExtendedLetters}}%
+    \fi
+    \BeforeBeginEnvironment{lstlisting}{\par\Needspace{6\baselineskip}}%
+    \BeforeBeginEnvironment{ctucodeblock}{\par\Needspace{6\baselineskip}}%
+    \BeforeBeginEnvironment{codeblock}{\par\Needspace{6\baselineskip}}%
+  }{}%
+}
 % ------------------------------------------------------------
 
 \AtBeginDocument{%
@@ -1394,7 +1493,7 @@
         breaklines=true,
         showstringspaces=false,
         tabsize=2,
-      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
+    }%
     \else
       \lstdefinestyle{ctufitModernListing}{%
         basicstyle=\small\ttfamily,
@@ -1413,14 +1512,14 @@
         tabsize=2
       }%
     \fi
-    \lstset{style=ctufitModernListing}%
+    \lstset{style=ctufitModernListing,extendedchars=true,columns=fullflexible,keepspaces=true,
+      breakatwhitespace=false,breakindent=1.5em,breakautoindent=false}%
     \lstnewenvironment{ctucode}[1][]{%
-      \ctufitModernMarkListingUsed
       \lstset{style=ctufitModernListing,#1}%
     }{}%
   }{%
     \NewDocumentEnvironment{ctucode}{O{}}{%
-      \PackageError{ctufit-thesis-modern-clean-v32}
+      \PackageError{ctufit-thesis-modern}
         {Environment ctucode requires package listings}
         {Add \string\usepackage{listings} before \string\begin{document}.}%
     }{}%
@@ -1530,7 +1629,7 @@
     \fancyfoot[C]{\small\sffamily\color{ctufitModernGray}\thepage}%
   \fi
   \ifctufitModernDraft
-    \fancyfoot[C]{\scriptsize\sffamily\color{ctufitModernGray}DRAFT -- \today}%
+    \fancyfoot[L]{\scriptsize\sffamily\color{ctufitModernGray}DRAFT -- \today}%
   \fi
 }
 
@@ -1573,14 +1672,23 @@
 % Without marginnotes, the commands degrade safely.
 
 \newcommand{\ctufitModernMarginWarning}{%
-  \PackageWarning{ctufit-thesis-modern-clean-v32}
+  \PackageWarning{ctufit-thesis-modern}
     {Margin note command used without marginnotes layout. Falling back to inline/footnote output}%
 }
 
+% Use LaTeX's queue for consecutive margin items. Inside a box,
+% floating is impossible so retain the fixed position as a fallback.
+\newcommand{\ctufitModernMarginItem}[1]{%
+  \ifinner\marginnote{#1}\else\marginpar{#1}\fi
+}
+\newcounter{ctufitModernNote}
 \NewDocumentCommand{\sidenote}{m}{%
   \ifctufitModernSideNotes
     \ifctufitModernMarginNotes
-      \marginnote{\raggedright\footnotesize\color{ctufitModernGray}#1}%
+      \refstepcounter{ctufitModernNote}%
+      \textsuperscript{\thectufitModernNote}%
+      \ctufitModernMarginItem{\raggedright\footnotesize\color{ctufitModernGray}%
+        \textsuperscript{\thectufitModernNote}\,#1\par}%
     \else
       \ctufitModernMarginWarning
       \footnote{#1}%
@@ -1593,7 +1701,7 @@
 \NewDocumentCommand{\marginnoteplain}{m}{%
   \ifctufitModernSideNotes
     \ifctufitModernMarginNotes
-      \marginnote{\raggedright\footnotesize\color{ctufitModernGray}#1}%
+      \ctufitModernMarginItem{\raggedright\footnotesize\color{ctufitModernGray}#1\par}%
     \else
       \ctufitModernMarginWarning
       {\footnotesize\color{ctufitModernGray}#1}%
@@ -1606,9 +1714,8 @@
 \NewDocumentCommand{\marginfigure}{O{\marginparwidth} m m o}{%
   \ifctufitModernSideNotes
     \ifctufitModernMarginNotes
-      \ctufitModernMarkFigureUsed
-      \marginnote{%
-        \begin{minipage}{\marginparwidth}
+      \ctufitModernMarginItem{%
+        \begin{minipage}[t]{\marginparwidth}\vspace{0pt}%
           \centering
           \includegraphics[width=#1]{#2}%
           \par\vspace{0.35em}%
@@ -1724,7 +1831,6 @@
 \NewDocumentCommand{\fullbleedfigure}{m m o}{%
     \clearpage
     \thispagestyle{empty}%
-    \ctufitModernMarkFigureUsed
     \AddToShipoutPictureBG*{%
       \AtPageLowerLeft{%
         \includegraphics[width=\paperwidth,height=\paperheight]{#1}%
@@ -1752,7 +1858,6 @@
   \RenewDocumentCommand{\fullbleedfigure}{m m o}{%
     \clearpage
     \thispagestyle{empty}%
-    \ctufitModernMarkFigureUsed
     \AddToShipoutPictureBG*{%
       \AtPageCenter{%
         \makebox[0pt][c]{%
@@ -1846,7 +1951,6 @@
 % ------------------------------------------------------------
 
 \NewDocumentCommand{\chapteropeningimage}{O{\textwidth} O{0.32\textheight} m m o}{%
-  \ctufitModernMarkFigureUsed
   \par\nobreak
   \begin{center}
     \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
@@ -1879,7 +1983,6 @@
 }
 
 \NewDocumentCommand{\chapteropener}{O{\textwidth} O{0.32\textheight} m m m o}{%
-  \ctufitModernMarkFigureUsed
   \par\nobreak
   \begin{center}
     \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
