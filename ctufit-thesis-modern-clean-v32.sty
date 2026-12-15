@@ -1,4 +1,4 @@
-%% ctufit-thesis-modern-clean-v30.sty
+%% ctufit-thesis-modern-clean-v32.sty
 %% Clean modern visual overlay for the official ctufit-thesis class.
 %%
 %% Main options:
@@ -29,10 +29,10 @@
 %%     marginnotes,
 %%     sidenotes,
 %%     codecolor
-%%   ]{ctufit-thesis-modern-clean-v30}
+%%   ]{ctufit-thesis-modern-clean-v32}
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ctufit-thesis-modern-clean-v30}[2026/05/02 v30.0 clean modern visual overlay for ctufit-thesis]
+\ProvidesPackage{ctufit-thesis-modern-clean-v32}[2026/05/02 v32.0 clean modern visual overlay for ctufit-thesis]
 
 % ------------------------------------------------------------
 % Options
@@ -264,17 +264,17 @@
   \RequirePackage[T1]{fontenc}%
   \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}%
   \ifctufitModernFontLibertinus
-    \PackageWarning{ctufit-thesis-modern-clean-v30}
+    \PackageWarning{ctufit-thesis-modern-clean-v32}
       {fontlibertinus works best with XeLaTeX/LuaLaTeX. Using pdfLaTeX fallback if available}%
     \IfFileExists{tgtermes.sty}{\RequirePackage{tgtermes}}{}%
     \IfFileExists{newtxmath.sty}{\RequirePackage{newtxmath}}{}%
   \fi
   \ifctufitModernFontFira
-    \PackageWarning{ctufit-thesis-modern-clean-v30}
+    \PackageWarning{ctufit-thesis-modern-clean-v32}
       {fontfira requested under pdfLaTeX. System font selection is available only with XeLaTeX/LuaLaTeX}%
   \fi
   \ifctufitModernFontBarlowTitles
-    \PackageWarning{ctufit-thesis-modern-clean-v30}
+    \PackageWarning{ctufit-thesis-modern-clean-v32}
       {fontbarlowtitles requested under pdfLaTeX. System font selection is available only with XeLaTeX/LuaLaTeX}%
   \fi
 \else
@@ -284,7 +284,7 @@
   \ifctufitModernFontLibertinus
     \IfFontExistsTF{Libertinus Serif}{\setmainfont{Libertinus Serif}}{%
       \IfFontExistsTF{Linux Libertine O}{\setmainfont{Linux Libertine O}}{%
-        \PackageWarning{ctufit-thesis-modern-clean-v30}{No Libertinus/Linux Libertine font found. Keeping current main font}%
+        \PackageWarning{ctufit-thesis-modern-clean-v32}{No Libertinus/Linux Libertine font found. Keeping current main font}%
       }%
     }%
     \IfFontExistsTF{Libertinus Sans}{\setsansfont{Libertinus Sans}}{\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}}%
@@ -303,8 +303,8 @@
         \newfontfamily\ctufitModernFallbackHeadingFont{TeX Gyre Heros}[Ligatures=TeX,Scale=MatchLowercase]%
         \renewcommand{\ctufitModernHeadingFont}{\ctufitModernFallbackHeadingFont}%
         \renewcommand{\ctufitModernTitleFont}{\ctufitModernFallbackHeadingFont}%
-        \PackageWarning{ctufit-thesis-modern-clean-v30}{Fira Sans not found. Falling back to TeX Gyre Heros}%
-      }{\PackageWarning{ctufit-thesis-modern-clean-v30}{Fira Sans not found. Keeping current heading font}}%
+        \PackageWarning{ctufit-thesis-modern-clean-v32}{Fira Sans not found. Falling back to TeX Gyre Heros}%
+      }{\PackageWarning{ctufit-thesis-modern-clean-v32}{Fira Sans not found. Keeping current heading font}}%
     }%
     \IfFontExistsTF{Fira Mono}{\setmonofont{Fira Mono}[Scale=MatchLowercase]}{\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}{}}%
   \fi
@@ -324,8 +324,8 @@
           \newfontfamily\ctufitModernBarlowTitleFont{Fira Sans Condensed}[Ligatures=TeX,Scale=MatchLowercase]%
           \renewcommand{\ctufitModernHeadingFont}{\ctufitModernBarlowTitleFont}%
           \renewcommand{\ctufitModernTitleFont}{\ctufitModernBarlowTitleFont}%
-          \PackageWarning{ctufit-thesis-modern-clean-v30}{Barlow not found. Falling back to Fira Sans Condensed}%
-        }{\PackageWarning{ctufit-thesis-modern-clean-v30}{Barlow/Fira Sans Condensed not found. Keeping current title font}}%
+          \PackageWarning{ctufit-thesis-modern-clean-v32}{Barlow not found. Falling back to Fira Sans Condensed}%
+        }{\PackageWarning{ctufit-thesis-modern-clean-v32}{Barlow/Fira Sans Condensed not found. Keeping current title font}}%
       }%
     }%
   \fi
@@ -1232,15 +1232,15 @@
       framesep=0.65em,
       breaklines=true,
       showstringspaces=false,
-      columns=fullflexible
-    }%
+      columns=fullflexible,
+      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
     \lstnewenvironment{ctuterminal}[1][]{%
       \ctufitModernMarkListingUsed
       \lstset{style=ctufitModernTerminal,#1}%
     }{}%
   }{%
     \NewDocumentEnvironment{ctuterminal}{O{}}{%
-      \PackageError{ctufit-thesis-modern-clean-v30}
+      \PackageError{ctufit-thesis-modern-clean-v32}
         {Environment ctuterminal requires package listings}
         {Add \string\usepackage{listings} before \string\begin{document}.}%
     }{}%
@@ -1326,8 +1326,8 @@
       commentstyle=\itshape\color{ctufitModernFancyCodeComment},
       stringstyle=\color{ctufitModernFancyCodeString},
       emphstyle=\color{ctufitModernFancyCodeEntity},
-      emphstyle=[2]\bfseries\color{ctufitModernFancyCodeEntity}
-    }%
+      emphstyle=[2]\bfseries\color{ctufitModernFancyCodeEntity},
+      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
 
     \lstdefinestyle{ctufitModernPlainCodeBlock}{%
       style=ctufitModernListing,
@@ -1336,27 +1336,37 @@
       numbersep=0.8em,
       captionpos=t,
       xleftmargin=2.9em,
-      framexleftmargin=2.35em
-    }%
+      framexleftmargin=2.35em,
+      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
 
     \lstnewenvironment{ctucodeblock}[3][]{%
       \ctufitModernMarkListingUsed
       \ifctufitModernFancyCodeBlocks
-        \lstset{style=ctufitModernFancyCode,caption={##2},label={##3},##1}%
+        \lstset{style=ctufitModernFancyCode,caption={#2},label={#3},#1}%
       \else
-        \lstset{style=ctufitModernPlainCodeBlock,caption={##2},label={##3},##1}%
+        \lstset{style=ctufitModernPlainCodeBlock,caption={#2},label={#3},#1}%
       \fi
     }{}%
 
     \ifcsname codeblock\endcsname
-      \PackageWarning{ctufit-thesis-modern-clean-v30}
+      \PackageWarning{ctufit-thesis-modern-clean-v32}
         {Environment codeblock is already defined. Keeping the existing definition; use ctucodeblock for the modern version}%
     \else
-      \let\codeblock\ctucodeblock
-      \let\endcodeblock\endctucodeblock
+      % Do NOT alias codeblock to ctucodeblock with \let. Listings remembers
+      % the environment name and would then search for \end{ctucodeblock}
+      % even inside \begin{codeblock}, swallowing text until the next
+      % ctucodeblock and eventually causing "no legal \end found".
+      \lstnewenvironment{codeblock}[3][]{%
+        \ctufitModernMarkListingUsed
+        \ifctufitModernFancyCodeBlocks
+          \lstset{style=ctufitModernFancyCode,caption={#2},label={#3},#1}%
+        \else
+          \lstset{style=ctufitModernPlainCodeBlock,caption={#2},label={#3},#1}%
+        \fi
+      }{}%
     \fi
   }{%
-    \PackageWarning{ctufit-thesis-modern-clean-v30}
+    \PackageWarning{ctufit-thesis-modern-clean-v32}
       {Fancy code blocks require listings. Add \string\usepackage{listings} before \string\begin{document}}%
   }%
 }
@@ -1383,8 +1393,8 @@
         framesep=0.65em,
         breaklines=true,
         showstringspaces=false,
-        tabsize=2
-      }%
+        tabsize=2,
+      literate={á}{{\'a}}1 {Á}{{\'A}}1 {č}{{\v c}}1 {Č}{{\v C}}1 {ď}{{\v d}}1 {Ď}{{\v D}}1 {é}{{\'e}}1 {É}{{\'E}}1 {ě}{{\v e}}1 {Ě}{{\v E}}1 {í}{{\'i}}1 {Í}{{\'I}}1 {ň}{{\v n}}1 {Ň}{{\v N}}1 {ó}{{\'o}}1 {Ó}{{\'O}}1 {ř}{{\v r}}1 {Ř}{{\v R}}1 {š}{{\v s}}1 {Š}{{\v S}}1 {ť}{{\v t}}1 {Ť}{{\v T}}1 {ú}{{\'u}}1 {Ú}{{\'U}}1 {ů}{{\r u}}1 {Ů}{{\r U}}1 {ý}{{\'y}}1 {Ý}{{\'Y}}1 {ž}{{\v z}}1 {Ž}{{\v Z}}1 {ä}{{\"a}}1 {Ä}{{\"A}}1 {ĺ}{{\'l}}1 {Ĺ}{{\'L}}1 {ľ}{{\v l}}1 {Ľ}{{\v L}}1 {ô}{{\^o}}1 {Ô}{{\^O}}1 {ŕ}{{\'r}}1 {Ŕ}{{\'R}}1}%
     \else
       \lstdefinestyle{ctufitModernListing}{%
         basicstyle=\small\ttfamily,
@@ -1410,7 +1420,7 @@
     }{}%
   }{%
     \NewDocumentEnvironment{ctucode}{O{}}{%
-      \PackageError{ctufit-thesis-modern-clean-v30}
+      \PackageError{ctufit-thesis-modern-clean-v32}
         {Environment ctucode requires package listings}
         {Add \string\usepackage{listings} before \string\begin{document}.}%
     }{}%
@@ -1563,7 +1573,7 @@
 % Without marginnotes, the commands degrade safely.
 
 \newcommand{\ctufitModernMarginWarning}{%
-  \PackageWarning{ctufit-thesis-modern-clean-v30}
+  \PackageWarning{ctufit-thesis-modern-clean-v32}
     {Margin note command used without marginnotes layout. Falling back to inline/footnote output}%
 }
 
