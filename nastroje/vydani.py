@@ -83,6 +83,10 @@ def priprava(priznak):
         prilohy += [PDF / (s[0] + ".pdf") for s in SADY]
     if priznak == "vse":
         prilohy.append(PDF / "Navod.pdf")
+    otisky_vydani(prilohy)
+
+
+def otisky_vydani(prilohy):
     for p in prilohy:
         print(p.relative_to(ROOT))
     otisky = [hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name for p in prilohy]

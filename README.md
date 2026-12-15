@@ -1,6 +1,6 @@
 # LaTeX pro bakalářské a diplomové práce na FIT ČVUT
 
-**[Stáhnout čistou šablonu pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Sablona.zip)** · **[Český návod v PDF](pdf/Navod.pdf)** · **[Všechna vydání](https://github.com/grafitctu/fit-thesis-modern/releases)**
+**[Stáhnout čistou šablonu pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Sablona.zip)** · **[Český návod v PDF](pdf/Navod.pdf)** · **[Galerie osmi variant](galerie/README.md)** · **[Všechna vydání](https://github.com/grafitctu/fit-thesis-modern/releases)**
 
 GRAFIT v33 upravuje nadpisy, obsah, sazbu kódu a práci s obrázky. Vzhled je soustředěný v [jednom doplňku](ctufit-thesis-modern.sty). Oficiální [třída FIT 1.8.1](https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX/-/tree/9323c94d57f054bd23875d4f825c8573a763eeb1) zůstává beze změny.
 
@@ -9,6 +9,14 @@ GRAFIT v33 upravuje nadpisy, obsah, sazbu kódu a práci s obrázky. Vzhled je s
 | Začít vlastní BP nebo DP | [Vzor sazby](pdf/Sablona.pdf) · [První úpravy](START.md) | [Sablona.zip](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Sablona.zip) |
 | Najít příkaz nebo opravit chybu | [Praktický návod](pdf/Navod.pdf) | [Navod.pdf](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Navod.pdf) |
 | Prozkoumat celou ukázkovou práci | [Foreshadowing v level designu](pdf/Atlas.pdf) | [Atlas.zip](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Atlas.zip) |
+
+## [Galerie sazby na Atlasově práci](galerie/README.md)
+
+[![Osm variant stejné kapitoly od šedých nadpisů přes číslování se čtvercem po okrajové poznámky a oboustranný tisk](galerie/nahledy/prehled.png)](galerie/README.md)
+
+**[Porovnat ukázky a zkopírovat nastavení](galerie/README.md)** · **[Galerie v PDF](pdf/Galerie.pdf)** · **[Vyzkoušet všech osm variant v Overleafu](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Atlas-galerie.zip)**
+
+V galerijním ZIPu změňte v souboru `main.tex` číslo v `\def\varianta{1}` na číslici od 1 do 8. Třeba **3** zarovná nadpisy vlevo a **7** uvolní místo pro poznámky na okraji. V galerii najdete kompletní PDF každé varianty i postup pro přenesení vzhledu do vlastní práce.
 
 ## První překlad
 
