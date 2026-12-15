@@ -1,0 +1,31 @@
+\chapter{Čas od první stopy}
+\label{pril:rychlosti}
+Z~dílny přes lávku mi ve variantě B při rychlosti $5\,\mathrm{m/s}$ zbývají od křižovatky čtyři sekundy. Zrychlím-li o~půl metru za sekundu, zbude jen $3{,}64$ sekundy.
+
+Pro každou rychlost $v$ uvádím čtyři trasy z~obrázku~\ref{obr:mapa} přes molo (M) či dílnu (D) a~lávku (L) či rampu (R). Práh $T$ je dráha za čtyři sekundy. Pomlčka značí chybějící stopu. Skript \fitcode{ukazka/rychlosti.py} zaokrouhluje časy až po porovnání vzdáleností.
+
+% Překlad v Overleafu používá přiložené řádky, Python se nespouští.
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.05}
+\setlength{\LTcapwidth}{.96\linewidth}
+\newcommand{\hlavickaCasu}{%
+  \toprule
+  \znak{$v$ (m/s)} & \znak{Přes} & \znak{$T$ (m)} & \znak{A (s)} & \znak{B (s)} & \znak{Vyhoví}\\
+  \midrule}
+\begin{longtable}{@{\extracolsep{\fill}}rcrrrl@{}}
+\caption[Časy při třinácti rychlostech]{Čas od první dostupné stopy k~vratům při stálé rychlosti.}
+\label{tab:rychlosti}\\
+\hlavickaCasu
+\endfirsthead
+\multicolumn{6}{@{}l}{\sffamily\bfseries Tabulka \thetable\enspace / \enspace Čas od první stopy\enspace (pokračování)}\\[.6ex]
+\hlavickaCasu
+\endhead
+\midrule
+\multicolumn{6}{r@{}}{\sffamily\footnotesize Pokračování na další straně}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\input{ukazka/casy}
+\end{longtable}
+\endgroup

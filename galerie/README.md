@@ -1,14 +1,14 @@
 # Osm podob jedné práce
 
-**[Prolistovat galerii v PDF](../pdf/Galerie.pdf)** · **[Stáhnout projekt s přepínačem pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.1.0/Atlas-galerie.zip)** · [Čistá šablona](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.1.0/Sablona.zip)
+**[Prolistovat galerii v PDF](../pdf/Galerie.pdf)** · **[Stáhnout projekt s přepínačem pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Atlas-galerie.zip)** · [Čistá šablona](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Sablona.zip)
 
 Jak vypadá stejná kapitola s jinými nadpisy? Kolik místa získá mapa? Všechny ukázky vycházejí z fiktivní bakalářské práce *Foreshadowing v level designu* od Atlase I. Náznaka. Obrázky níže jsou výřezy ze skutečného překladu.
 
 ## Jak vyzkoušet všech osm variant
 
-1. Nahrajte [Atlas-galerie.zip](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.1.0/Atlas-galerie.zip) do nového projektu v Overleafu. Nastavte XeLaTeX, TeX Live 2026 a hlavní dokument `main.tex`.
+1. Nahrajte [Atlas-galerie.zip](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Atlas-galerie.zip) do nového projektu v Overleafu. Nastavte XeLaTeX, TeX Live 2026 a hlavní dokument `main.tex`.
 2. Na začátku `main.tex` změňte číslo v `\def\varianta{1}`. Například `\def\varianta{7}` zapne poznámky na okraji. Zadejte jedinou číslici od 1 do 8 a spusťte překlad.
-3. Pro vlastní práci otevřete [čistou šablonu](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.1.0/Sablona.zip). Pod vybranou variantou rozbalte nastavení a **nahraďte** jím stávající blok `\usepackage[...]{ctufit-thesis-modern}`. U variant 6 až 8 si přečtěte i kroky pod blokem.
+3. Pro vlastní práci otevřete [čistou šablonu](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Sablona.zip). Pod vybranou variantou rozbalte nastavení a **nahraďte** jím stávající blok `\usepackage[...]{ctufit-thesis-modern}`. U variant 6 až 8 si přečtěte i kroky pod blokem.
 
 Při výběru pomůže [srovnání po jednotlivých prvcích](#detaily). Pro odevzdání si ponechte vlastní údaje, skutečné zadání a oficiální titulní list. Před exportem vždy zkontrolujte stránky, na kterých se změnilo zalomení.
 
@@ -21,7 +21,7 @@ Při výběru pomůže [srovnání po jednotlivých prvcích](#detaily). Pro ode
 
 Výchozí sazba. Šedá řada čtverečků vede k číslu kapitoly. Text písmem Latin Modern a obrázky mají na šířku 150 mm.
 
-[Celá ukázková práce v PDF · 17 stran](pdf/01-seda.pdf)
+[Celá ukázková práce v PDF · 25 stran](pdf/01-seda.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 01</summary>
@@ -40,7 +40,7 @@ Výchozí sazba. Šedá řada čtverečků vede k číslu kapitoly. Text písmem
 
 Modré nadpisy a původní okraje FIT. Řádek má 130,5 mm. Stručný obsah vynechá pododdíly a výpisy používají odstíny šedi.
 
-[Celá ukázková práce v PDF · 18 stran](pdf/02-modra.pdf)
+[Celá ukázková práce v PDF · 26 stran](pdf/02-modra.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 02</summary>
@@ -63,7 +63,7 @@ Modré nadpisy a původní okraje FIT. Řádek má 130,5 mm. Stručný obsah vyn
 
 Pod číslem kapitoly se táhne tenká linka. Nadpis ve Fira Sans začíná vlevo. Odstavce jsou vysázené písmem Libertinus Serif a kód písmem Fira Mono.
 
-[Celá ukázková práce v PDF · 17 stran](pdf/03-vlevo.pdf)
+[Celá ukázková práce v PDF · 25 stran](pdf/03-vlevo.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 03</summary>
@@ -82,7 +82,7 @@ Pod číslem kapitoly se táhne tenká linka. Nadpis ve Fira Sans začíná vlev
 
 Větší odstupy kolem čísla a názvu zpomalí začátek kapitoly. Nadpis i text používají patkové písmo Libertinus Serif.
 
-[Celá ukázková práce v PDF · 18 stran](pdf/04-stred.pdf)
+[Celá ukázková práce v PDF · 26 stran](pdf/04-stred.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 04</summary>
@@ -105,7 +105,7 @@ Větší odstupy kolem čísla a názvu zpomalí začátek kapitoly. Nadpis i te
 
 Výrazný čtverec sousedí s číslem kapitoly. Pod vystředěným nadpisem je krátká linka. Fira Sans doplňuje základní patkové písmo Latin Modern.
 
-[Celá ukázková práce v PDF · 17 stran](pdf/05-ctverec.pdf)
+[Celá ukázková práce v PDF · 25 stran](pdf/05-ctverec.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 05</summary>
@@ -124,7 +124,7 @@ Výrazný čtverec sousedí s číslem kapitoly. Pod vystředěným nadpisem je 
 
 Alternativní titulní list, nadpisy vpravo a 156 mm pro obrázky. Webové adresy v bibliografii jsou modré. Pro vlastní odevzdání ponechte oficiální titulní list.
 
-[Celá ukázková práce v PDF · 17 stran](pdf/06-obrazovka.pdf)
+[Celá ukázková práce v PDF · 25 stran](pdf/06-obrazovka.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 06</summary>
@@ -153,7 +153,7 @@ V existujícím příkazu `\hypersetup` nahraďte `hidelinks` za `colorlinks=tru
 
 Vpravo je 31 mm pro poznámky. Porovnejte první kapitolu s variantou 3. Text i obrázky se zúží na 133 mm a do okraje přibude krátká vysvětlivka.
 
-[Celá ukázková práce v PDF · 17 stran](pdf/07-poznamky.pdf)
+[Celá ukázková práce v PDF · 25 stran](pdf/07-poznamky.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 07</summary>
@@ -178,7 +178,7 @@ Do odstavce přidejte vysvětlivku za větu, ke které patří. Pro nečíslovan
 
 Vnitřní okraj je 36 mm, vnější 24 mm. V záhlaví se střídají čísla stran vlevo a vpravo. Před kapitolou se může objevit prázdná sudá strana.
 
-[Celá ukázková práce v PDF · 22 stran](pdf/08-vazba.pdf)
+[Celá ukázková práce v PDF · 34 stran](pdf/08-vazba.pdf)
 
 <details>
 <summary>Zobrazit a zkopírovat nastavení 08</summary>
@@ -202,7 +202,9 @@ Změňte také dvě existující nastavení. V příkazu `\documentclass` zachov
 
 ## Detaily
 
-Rozbalte dvojici, kterou chcete porovnat. V [PDF s aktivními odkazy](../pdf/Galerie.pdf) jsou tyto detaily na stranách 6 až 11.
+Rozbalte dvojici, kterou chcete porovnat. V [PDF s aktivními odkazy](../pdf/Galerie.pdf) jsou tyto detaily na stranách 6 až 14.
+
+Prohlédněte si také zdroje pro [předěly částí](../ukazka/casti.tex), [obě celostránkové ilustrace](../ukazka/obrazy.tex), [tabulku s popisy](../ukazka/zabery.tex) a [tabulku se skupinami čtyř tras](../ukazka/rychlosti.tex).
 
 <details>
 <summary>Titulní list</summary>
@@ -243,6 +245,27 @@ Rozbalte dvojici, kterou chcete porovnat. V [PDF s aktivními odkazy](../pdf/Gal
 <summary>Oboustranná sazba</summary>
 
 ![Vnitřní a vnější okraj otevřené knihy](nahledy/vazba.png)
+
+</details>
+
+<details>
+<summary>Předěly částí</summary>
+
+![Zvon a graf tras na úvodních listech dvou částí práce](nahledy/casti.png)
+
+</details>
+
+<details>
+<summary>Celostránkové obrázky</summary>
+
+![Příliv až k okrajům a diagram se zachovaným poměrem stran](nahledy/listy.png)
+
+</details>
+
+<details>
+<summary>Vícestránkové tabulky</summary>
+
+![Konec první a začátek druhé strany tabulek B.1 a C.1](nahledy/tabulky.png)
 
 </details>
 

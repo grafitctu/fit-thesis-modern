@@ -10,6 +10,10 @@ Spouštějte v čisté pracovní kopii z kořene repozitáře. Skript používá
 
 Balíčky a protokoly se zapisují do `build/`, výstupní PDF do `pdf/`. Skript při dalším spuštění tyto výstupy přepíše. Uvnitř každého ZIPu se hlavní dokument jmenuje `main.tex`. Překlad nespouští příkazy z dokumentu pomocí shell escape.
 
+## Podklady Atlasovy práce
+
+Při změně tras přepočítejte `python ukazka/trasy.py` a `python ukazka/rychlosti.py`. Skript pro vydání ověřuje výsledky obou výpočtů v rozbaleném archivu. Při úpravě samostatných ilustrací spusťte ve složce `ukazka/obrazky/` příkazy `xelatex priliv.tex` a `xelatex profily.tex`. Uložte zdroje i obě PDF. Třídu `standalone` potřebujete jen k jejich samostatnému překladu.
+
 ## Galerie Atlasovy práce
 
 Po přípravě základních pěti souborů spusťte oba další příkazy z kořene repozitáře. Předpokládají Python 3.10 nebo novější. Pro druhý příkaz potřebujete také PyMuPDF (balíček `pymupdf`).
@@ -20,7 +24,7 @@ python nastroje/prehled.py
 ```
 
 1. `galerie.py` načte `atlas.tex`, sestaví `build/Atlas-galerie.zip` a přeloží ho osmkrát v oddělených složkách. V každé mění jen číslo v `main.tex`. Hotové varianty se uloží do `galerie/pdf/`. Pouhý ZIP připraví volba `--zip`. Pro rychlý test variant 3 a 7 slouží `--jen 3 7`. Pro celé vydání přeložte všechny varianty.
-2. `prehled.py` hledá ve vysázené práci začátek kapitoly, výpis programu a mapu. Z výsledných PDF sestaví `pdf/Galerie.pdf`, přehled v `galerie/README.md` a obrázky v `galerie/nahledy/`. Používá písma dostupná přes `kpsewhich`. Pokud jsou přítomny oba původní ZIPy, tři původní PDF a ZIP galerie, obnoví i součty všech sedmi příloh.
+2. `prehled.py` hledá ve vysázené práci začátek kapitoly, mapu, výpis programu, předěly částí, celostránkové ilustrace i pokračování tabulek. Z výsledných PDF sestaví `pdf/Galerie.pdf`, přehled v `galerie/README.md` a obrázky v `galerie/nahledy/`. Používá písma dostupná přes `kpsewhich`. Pokud jsou přítomny oba původní ZIPy, tři původní PDF a ZIP galerie, obnoví i součty všech sedmi příloh.
 3. Po změně textu zkontrolujte výřezy jednotlivých stran v katalogu. Po změně voleb aktualizujte popisy v `VARIANTY`. Generované soubory v adresáři `galerie/` upravujte přes zdrojové skripty.
 
 ## Před označením verze

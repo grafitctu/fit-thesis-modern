@@ -11,6 +11,9 @@
 \usetikzlibrary{calc,arrows.meta,positioning}
 \hypersetup{pdfpagelayout=OneColumn,hidelinks}
 \input{ukazka/barvy}
+\input{ukazka/casti}
+\input{ukazka/obrazy}
+\setlength{\headwidth}{\textwidth}
 \ctufittitle{Foreshadowing v level designu}
 \ctufitauthorfull{Atlas I. Náznak}
 \ctufitauthorsurnames{Náznak}
@@ -38,18 +41,25 @@
 \stopTOCentries
 \input{ukazka/zadani}
 \printonepageabstract[11mm]
-\tableofcontents
+% Menší písmo se vztahuje jen na položky obsahu.
+\begingroup\linespread{.96}\small\tableofcontents\clearpage\endgroup
 \ctufitmodernprintlists
 \resumeTOCentries
 
 \mainmatter\mainmatterinit
+\part{Přístav před přílivem}
 \include{ukazka/uvod}
 \include{ukazka/navrh}
+\prilivNaSpad
+\part{Čtyři cesty k vratům}
 \include{ukazka/metoda}
 \include{ukazka/vysledky}
+\profilyCelostranove
 \include{ukazka/zaver}
 \appendix\appendixinit
 \printbibliography[heading=bibintoc]
 \include{ukazka/priloha}
+\include{ukazka/zabery}
+\include{ukazka/rychlosti}
 \backmatter
 \end{document}

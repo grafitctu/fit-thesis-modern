@@ -27,6 +27,10 @@ ATLAS = [
     "ukazka/metoda.tex", "ukazka/vysledky.tex", "ukazka/zaver.tex", "ukazka/priloha.tex",
     "ukazka/obrazky/pristav.tex", "ukazka/obrazky/mapa.tex",
     "ukazka/obrazky/hladina.tex", "ukazka/obrazky/citlivost.tex",
+    "ukazka/casti.tex", "ukazka/obrazy.tex", "ukazka/zabery.tex",
+    "ukazka/rychlosti.tex", "ukazka/rychlosti.py", "ukazka/casy.tex",
+    "ukazka/obrazky/priliv.tex", "ukazka/obrazky/priliv.pdf",
+    "ukazka/obrazky/profily.tex", "ukazka/obrazky/profily.pdf",
 ]
 SADY = [
     ("Sablona", "main.tex", CISTE),
@@ -74,6 +78,11 @@ def priprava(priznak):
                 if obsah != csv.read_text(encoding="utf-8") or vysledky.splitlines() != [
                         "12 3 4", "16 2 4", "20 2 4", "24 2 3", "32 2 3", "36 1 1"]:
                     raise ValueError("Čísla se liší od publikované ukázky.")
+                casy = d / "ukazka/casy.tex"
+                puvodni = casy.read_text(encoding="utf-8")
+                subprocess.run([sys.executable, "ukazka/rychlosti.py"], cwd=d, check=True)
+                if puvodni != casy.read_text(encoding="utf-8"):
+                    raise ValueError("Přepočítejte tabulku skriptem ukazka/rychlosti.py.")
             if priznak != "zip":
                 preklad(d, "main", nazev)
     if priznak == "vse":

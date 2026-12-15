@@ -5,7 +5,7 @@ import pymupdf as fitz
 from galerie import VARIANTY, GAL, ROOT, ODKAZ, POZNAMKA, ZIP
 from vydani import otisky_vydani
 
-VERZE = "v33.1.0"
+VERZE = "v33.2.0"
 RELEASE = f"{ODKAZ}/releases/download/{VERZE}"
 PROJECT = f"{RELEASE}/Atlas-galerie.zip"
 V = {v.id: v for v in VARIANTY}
@@ -73,8 +73,8 @@ def code_clip(d):
 def toc_clip(d):
     p = d[3]
     assert p.search_for("Obsah")
-    bottom = max(b[3] for b in p.get_text("blocks") if b[1] < 735)
-    return 3, R(60, p.search_for("Obsah")[0].y0 - 8, 535, bottom + 12)
+    bottom = p.search_for("Čtyři cesty k vratům")[0].y0 - 5
+    return 3, R(60, p.search_for("Obsah")[0].y0 - 8, 535, bottom)
 
 
 def source(v):
@@ -151,9 +151,9 @@ class Katalog:
         k = self.p.number
         if k:
             self.nav(W-322, H-25, "Předchozí", k-1)
-        if k < 10:
+        if k < 13:
             self.nav(W-208, H-25, "Další", k+1)
-        self.label(W-M, H-25, f"{k+1:02}  /  11", 14, "bold", INK, "right")
+        self.label(W-M, H-25, f"{k+1:02}  /  14", 14, "bold", INK, "right")
 
     def draw(self, num, k, dest, cut=None):
         d = self.docs[num]
@@ -161,8 +161,8 @@ class Katalog:
 
     def spread(self, dest):
         d = self.docs[8]
-        k = find(d, "Dvě rozcestí", 7)
-        assert k % 2 == 1 and d[k+1].search_for("Měření předstihu")
+        k = find(d, "Výpočet nad grafem", 7)
+        assert k % 2 == 1 and d[k+1].search_for("Výsledky a jejich meze")
         w = min((dest.width-4)/2, dest.height/d[k].rect.height*d[k].rect.width)
         h = w * d[k].rect.height/d[k].rect.width
         x, y = (dest.x0+dest.x1)/2, (dest.y0+dest.y1-h)/2
@@ -198,12 +198,13 @@ class Katalog:
                 self.draw(i, k, dest, clip)
             self.link(R(x, y, x+261, y+205), (i-1)//2+1)
         self.label(M, 642, "PROHLÉDNOUT DETAIL", 13, "bold", ORANGE)
-        for j, s in enumerate(("Titulní list", "Obsah", "Šířka ilustrací", "Výpisy kódu", "Poznámky", "Vazba")):
-            x = M+j*186
-            self.box(x, 661, 174, 42, SEA)
-            self.label(x+15, 689, "›", 22, "bold", TEAL)
-            self.label(x+36, 688, s, 14.5, "bold", INK)
-            self.link(R(x, 661, x+174, 703), j+5)
+        for j, s in enumerate(("Titulní list", "Obsah", "Šířka mapy", "Kód", "Poznámky",
+                               "Vazba", "Části", "Celý list", "Tabulky")):
+            x = M+j*124
+            self.box(x, 661, 112, 42, SEA)
+            self.label(x+10, 689, "›", 22, "bold", TEAL)
+            self.label(x+25, 688, s, 14, "bold", INK, limit=81)
+            self.link(R(x, 661, x+112, 703), j+5)
         self.text(M, 739, "Všechny náhledy pocházejí z překladu stejné fiktivní bakalářské práce pomocí XeLaTeXu. Pro vlastní práci přeneste vybrané volby do čisté šablony. Ponechte v ní své údaje a zkontrolujte zalomení v celém dokumentu.", W-2*M-25, 15, 20)
 
     def pair(self, first, title, sub):
@@ -304,6 +305,50 @@ class Katalog:
         self.nav(890, 695, "Otevřít oboustranné PDF", source(V[8]))
         self.label(445, 754, "vnější 24 mm      /      vnitřní 36 mm      +      vnitřní 36 mm      /      vnější 24 mm", 14, "bold", TEAL, "center")
 
+    def listy(self, title, sub, soubor, dvojice):
+        self.start(title, sub, "UKÁZKY")
+        for col, (phrase, label, cmd) in enumerate(dvojice):
+            k = find(self.docs[1], phrase, 7)
+            x = M + col * (CW+G)
+            self.box(x, 157, CW, 603, PAPER)
+            self.label(x+22, 189, label, 18, "bold", limit=355)
+            self.nav(x+CW-20, 188, f"PDF  /  str. {k+1}", source(V[1]), "right")
+            self.box(x+104, 206, CW-208, 470, PAPER, LINE)
+            self.draw(1, k, R(x+105, 207, x+CW-105, 675))
+            self.label(x+CW/2, 710, cmd, 15, "mono", INK, "center", CW-30)
+            self.nav(x+CW/2, 739, "Zdroj v LaTeXu  /  "+soubor,
+                     f"{ODKAZ}/blob/{VERZE}/ukazka/{soubor}", "center")
+
+    def tabulky(self):
+        self.start("Co přenést na další stránku",
+                   "Nahoře končí první strana tabulky. Pod předělem pokračuje stejná tabulka s číslem a záhlavím. V seznamu má jediný záznam.",
+                   "UKÁZKY")
+        d = self.docs[1]
+        for col, (ozn, popis, soubor, info) in enumerate([
+            ("B.1", "24 záběrů přístavu", "zabery.tex",
+             "Každý řádek obsahuje místo, záběr a otázku ke kontrole. Dlouhý text se ve sloupci zalomí, celý řádek zůstane pohromadě."),
+            ("C.1", "Časy na čtyřech trasách", "rychlosti.tex",
+             r"Rychlost platí vždy pro čtyři řádky. Zápis \\* za prvními třemi dovolí přejít na další stranu až po čtvrté trase."),
+        ]):
+            x = M + col * (CW+G)
+            k = next(i for i, p in enumerate(d) if p.search_for("Tabulka " + ozn)
+                     and p.search_for("Pokračování na další straně"))
+            assert d[k+1].search_for("(pokračování)")
+            self.box(x, 157, CW, 603, PAPER)
+            self.label(x+20, 188, ozn + "   /   " + popis, 18, "bold", limit=CW-180)
+            self.nav(x+CW-20, 188, f"PDF  /  str. {k+1}–{k+2}", source(V[1]), "right")
+            self.box(x+20, 205, CW-40, .9, LINE)
+            # Vlevo jsou poslední tři záběry, vpravo poslední dvě celé čtveřice tras.
+            konec = d[k].search_for("Rozcestí" if not col else "M–L")[-3 if not col else -2].y0
+            zacatek = d[k+1].search_for("Rampa" if not col else "M–L")[0 if not col else 2].y0
+            self.draw(1, k, R(x+20, 222, x+CW-20, 380), R(80, konec-2, 515, 765))
+            self.box(x, 389, CW, 29, SEA)
+            self.label(x+CW/2, 409, "ZLOM STRÁNKY", 12, "bold", TEAL, "center")
+            self.draw(1, k+1, R(x+20, 425, x+CW-20, 610), R(80, 90, 515, zacatek-2))
+            self.box(x+20, 618, CW-40, .9, LINE)
+            self.text(x+22, 648, info, CW-44, 16, 22)
+            self.nav(x+22, 736, "Zdroj v LaTeXu  /  "+soubor, f"{ODKAZ}/blob/{VERZE}/ukazka/{soubor}")
+
     def build(self):
         self.home()
         self.pair(1, "Šedé a modré nadpisy", "Obě varianty zachovávají tečkovanou linku. Změna okrajů ovlivní i délku řádku a počet stran.")
@@ -316,7 +361,18 @@ class Katalog:
         self.code()
         self.compare("Kam patří krátká vysvětlivka", "Stejný úvod ve variantách 3 a 7. Při užší sazbě se odstavec zalomí jinak a v pravém okraji vznikne prostor pro poznámku.", (3, 7), "notes")
         self.binding()
-        assert len(self.pdf) == 11
+        self.listy("Dvě části jedné práce",
+                   r"Příkaz \part rozdělí práci nad úrovní kapitol. Každou část uvádí kresba a otázka. Číslování kapitol pokračuje přes předěl.",
+                   "casti.tex", [
+                       ("ČÁST I", "I   /   Návrh přístavu", r"\part{Přístav před přílivem}"),
+                       ("ČÁST II", "II   /   Měření předstihu", r"\part{Čtyři cesty k vratům}")])
+        self.listy("Dva způsoby sazby na celou stránku",
+                   "Vlevo má kresba stejný poměr stran jako papír. Vpravo určují šířka řádku a 86 % výšky sazby největší přípustné rozměry grafu.",
+                   "obrazy.tex", [
+                       ("Z dolních schodů", "Ilustrace až k okraji A4", r"\fullbleedfigure"),
+                       ("Vzdálenost k vratům", "Graf s popiskem pod obrázkem", r"\fullpagefigure[\linewidth][.86\textheight]")])
+        self.tabulky()
+        assert len(self.pdf) == 14
         for n, rect, target in self.pending:
             attrs = (dict(kind=fitz.LINK_GOTO, page=target, to=fitz.Point(0, 0))
                      if isinstance(target, int) else dict(kind=fitz.LINK_URI, uri=target))
@@ -342,7 +398,8 @@ def web_images(catalog):
         export_png(d[0], "prehled", R(33, 146, 1167, 608), 1.65)
         for k in range(1, 5):
             export_png(d[k], f"dvojice-{k}", R(33, 145, 1167, 500), 1.65)
-        for k, name in enumerate(("titul", "obsah", "mapa", "kod", "poznamky", "vazba"), 5):
+        for k, name in enumerate(("titul", "obsah", "mapa", "kod", "poznamky", "vazba",
+                                  "casti", "listy", "tabulky"), 5):
             export_png(d[k], name, R(34, 144, 1166, 770), 1.5)
         for p in d:
             for a in p.get_links():
@@ -350,7 +407,7 @@ def web_images(catalog):
                     assert 0 <= a["page"] < len(d)
                 else:
                     assert a["uri"].startswith(ODKAZ + "/")
-        assert len(d[0].get_links()) == 18
+        assert len(d[0].get_links()) == 21
 
 
 def varianta_md(v, d):
@@ -406,7 +463,9 @@ Při výběru pomůže [srovnání po jednotlivých prvcích](#detaily). Pro ode
         text.extend(varianta_md(V[i], docs[i]) for i in (a, b))
     text.append("""## Detaily
 
-Rozbalte dvojici, kterou chcete porovnat. V [PDF s aktivními odkazy](../pdf/Galerie.pdf) jsou tyto detaily na stranách 6 až 11.
+Rozbalte dvojici, kterou chcete porovnat. V [PDF s aktivními odkazy](../pdf/Galerie.pdf) jsou tyto detaily na stranách 6 až 14.
+
+Prohlédněte si také zdroje pro [předěly částí](../ukazka/casti.tex), [obě celostránkové ilustrace](../ukazka/obrazy.tex), [tabulku s popisy](../ukazka/zabery.tex) a [tabulku se skupinami čtyř tras](../ukazka/rychlosti.tex).
 """)
     for title, name, desc in [
         ("Titulní list", "titul", "Oficiální a alternativní titulní list"),
@@ -415,6 +474,9 @@ Rozbalte dvojici, kterou chcete porovnat. V [PDF s aktivními odkazy](../pdf/Gal
         ("Písmo a barvy kódu", "kod", "Python ve Fira Mono a Libertinus Mono"),
         ("Poznámky na okraji", "poznamky", "První kapitola s vysvětlivkou a bez ní"),
         ("Oboustranná sazba", "vazba", "Vnitřní a vnější okraj otevřené knihy"),
+        ("Předěly částí", "casti", "Zvon a graf tras na úvodních listech dvou částí práce"),
+        ("Celostránkové obrázky", "listy", "Příliv až k okrajům a diagram se zachovaným poměrem stran"),
+        ("Vícestránkové tabulky", "tabulky", "Konec první a začátek druhé strany tabulek B.1 a C.1"),
     ]:
         text.append(f"<details>\n<summary>{title}</summary>\n\n![{desc}](nahledy/{name}.png)\n\n</details>\n")
     text.append("""## Co při porovnání sledovat

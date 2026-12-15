@@ -29,15 +29,26 @@ V galerijním ZIPu změňte v souboru `main.tex` číslo v `\def\varianta{1}` na
 
 [![Přístav Třetí zvon s měřidlem přílivu, zvonicí a vraty](prirucka/pristav.png)](pdf/Atlas.pdf)
 
-Při třetím úderu zvonu zaplaví voda nádvoří. Může každá cesta k vratům nabídnout hráči stopu aspoň šestnáct metrů předem? Fiktivní bakalářská práce porovnává dvě rozmístění stop na čtyřech trasách. Najdete v ní původní ilustrace v TikZu, schéma přístavu, rovnici, tabulku, odkazy i přílohu s výpočtem.
+Při třetím úderu zvonu zaplaví voda nádvoří. Může každá cesta k vratům nabídnout hráči stopu aspoň šestnáct metrů předem? Fiktivní bakalářská práce porovnává dvě rozmístění stop na čtyřech trasách. Práci dělí dvě ilustrované části. Přístav zabírá celý list A4, graf tras zachovává okraje. V přílohách jsou dvě tabulky přes více stran.
+
+[![Celostránkový výjev přílivu a srovnání čtyř tras přístavem](galerie/nahledy/listy.png)](pdf/Atlas.pdf)
+
+Čísla v posledním sloupci odpovídají pořadí stránek ve [výchozím PDF](pdf/Atlas.pdf) včetně titulního listu. Při změně sazby se mohou posunout.
 
 | Příklad | Zdroj v LaTeXu | Strana PDF |
 | --- | --- | ---: |
-| Dva záběry vedle sebe | [Podobrázky](ukazka/navrh.tex) a [kresba hladiny](ukazka/obrazky/hladina.tex) | 9 |
-| Orientovaný graf | [Mapa v TikZu](ukazka/obrazky/mapa.tex) | 10 |
-| Rovnice a načtení výpisu z Pythonu | [Metoda](ukazka/metoda.tex) | 11–12 |
-| Tabulka a graf výsledků | [Výsledky](ukazka/vysledky.tex) a [sloupcový graf](ukazka/obrazky/citlivost.tex) | 13–14 |
-| Citace a příloha | [Bibliografie](ukazka/zdroje.bib) a [načtení CSV](ukazka/priloha.tex) | 16–17 |
+| Předěly obou částí pomocí `\part` | [Vložení částí](atlas.tex) a [sazba s kresbami](ukazka/casti.tex) | 8 a 13 |
+| Dva záběry vedle sebe | [Podobrázky](ukazka/navrh.tex) a [kresba hladiny](ukazka/obrazky/hladina.tex) | 10 |
+| Orientovaný graf | [Mapa v TikZu](ukazka/obrazky/mapa.tex) | 11 |
+| Přístav až k okraji A4 | [`\fullbleedfigure`](ukazka/obrazy.tex) a [kresba přílivu](ukazka/obrazky/priliv.tex) | 12 |
+| Rovnice a načtení výpisu z Pythonu | [Metoda](ukazka/metoda.tex) | 14–15 |
+| Tabulka a graf výsledků | [Výsledky](ukazka/vysledky.tex) a [sloupcový graf](ukazka/obrazky/citlivost.tex) | 16–17 |
+| Celostránkový graf s mezí šířky i výšky | [`\fullpagefigure`](ukazka/obrazy.tex) a [profily tras](ukazka/obrazky/profily.tex) | 18 |
+| Citace a příloha | [Bibliografie](ukazka/zdroje.bib) a [načtení CSV](ukazka/priloha.tex) | 20–21 |
+| Vícestránková tabulka s dlouhými popisy | [24 kontrolních záběrů](ukazka/zabery.tex) | 22–23 |
+| Vícestránková tabulka se skupinami řádků | [52 časů průchodu](ukazka/rychlosti.tex) a [jejich výpočet](ukazka/rychlosti.py) | 24–25 |
+
+Na stranách 10 a 11 [návodu](pdf/Navod.pdf) najdete krátké příklady. [Galerie](galerie/README.md#detaily) ukazuje podobu předělů, obou ilustrací a zalomení tabulek.
 
 Atlas je smyšlený autor. Text a ilustrace vznikly pro výuku pomocí AI. Vstupy jsou modelové, výsledky lze [přepočítat](ukazka/README.md) a žádné testování s lidmi neproběhlo. Pro formální části vlastní práce vycházejte z čisté šablony.
 

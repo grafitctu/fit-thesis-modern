@@ -2,6 +2,14 @@
 
 Číslo vydání GRAFIT je nezávislé na verzi fakultní třídy. Gitové značky v30 a v32 zachycují původní soubory stylů z vývojových projektů. Datum importu do Gitu se liší od data v hlavičce původního souboru.
 
+## [v33.2.0](https://github.com/grafitctu/fit-thesis-modern/releases/tag/v33.2.0) · 15. 12. 2026
+
+[Atlasova práce](pdf/Atlas.pdf) má dvě ilustrované části. Příliv zaplní celou stránku A4, graf čtyř cest zachovává poměr stran i místo pro popisek. Zdrojové kresby v TikZu i hotová PDF jsou v obou projektech pro Overleaf.
+
+Přílohy B a C ukazují, jak se sází 24 popisů záběrů a 52 řádků s časy průchodu. Tabulky opakují záhlaví. Čtyři trasy pro stejnou rychlost zůstávají na jedné straně. Při přípravě vydání se časy znovu přepočítají z grafu přístavu.
+
+Aktualizováno je všech osm variant, [galerie](pdf/Galerie.pdf) i [návod](pdf/Navod.pdf). Čistá šablona, doplněk v33.0 a třída FIT 1.8.1 zůstávají stejné.
+
 ## [v33.1.0](https://github.com/grafitctu/fit-thesis-modern/releases/tag/v33.1.0) · 15. 12. 2026
 
 [Galerie sazby](galerie/README.md) ukazuje osm zpracování stejné práce. U každé varianty je k dispozici celé PDF a nastavení doplňku. [Katalog s aktivními odkazy](pdf/Galerie.pdf) navíc porovnává titulní listy, hloubku obsahu, velikost ilustrací, výpisy kódu, poznámky a knižní vazbu.

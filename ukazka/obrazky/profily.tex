@@ -1,0 +1,66 @@
+% Zdroj samostatné vektorové přílohy. Přeložte XeLaTeXem v této složce.
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setsansfont{FiraSans}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold]
+\input{../barvy}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sffamily,text=inkoust,
+    lab/.style={anchor=west,inner sep=0pt},
+    zprava/.style={anchor=east,inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (150,200);
+\clip (0,0) rectangle (150,200);
+\fill[obloha] (0,0) rectangle (150,200);
+\fill[inkoust] (0,176) rectangle (150,200);
+\node[lab,font=\sffamily\bfseries\Large,text=white] at (7,190.5) {Vzdálenost k vratům};
+\node[lab,text=white] at (7,182.5) {Pohyb zleva doprava \enspace / \enspace délky v metrech};
+% Symbol vrat vyznačuje společný cíl.
+\draw[white,line width=1.2pt] (128,182) -- (128,192) -- (135,196) -- (142,192) -- (142,182);
+\foreach \y in {182,185,188,191}{\draw[more,line width=.7pt] (130,\y) -- (140,\y);}
+\foreach \v in {60,50,40,30,20,10,0}{
+  \node[font=\sffamily\bfseries] at (140-1.92*\v,170) {\v};
+  \draw[kamen,thin] (140-1.92*\v,167.3) -- ++(0,-1.7);}
+% Každý řádek začíná ve vzdálenosti celé trasy od cíle.
+\newcommand{\pruh}[5]{%
+  \node[lab,font=\sffamily\bfseries,text=#5] at (7,#1) {#2};
+  \draw[kamen!35,line width=1.55pt] (140-1.92*#3,#1) -- (140,#1);
+  \draw[inkoust,line width=.7pt] (140-1.92*#3,#1-1.35) -- ++(0,2.7);
+  \ifnum#4<0
+    \node[fill=white,inner sep=1mm,font=\sffamily\small,text=kamen] at (79,#1) {bez stopy};
+  \else
+    \draw[#5,line width=2.15pt] (140-1.92*#4,#1) -- (140,#1);
+    \ifnum#4=14
+      \node[zprava,text=#5,font=\sffamily\bfseries,fill=white,inner sep=.65mm] at (140-1.92*#4-5.8,#1) {#4};
+    \else
+      \node[zprava,text=#5,font=\sffamily\bfseries,fill=white,inner sep=.65mm] at (140-1.92*#4-2.7,#1) {#4};
+    \fi
+    \ifx#2A
+      \fill[#5] (140-1.92*#4,#1) circle(1.45mm);
+    \else
+      \fill[#5] (140-1.92*#4-1.35,#1-1.35) rectangle ++(2.7,2.7);
+    \fi
+  \fi
+  \draw[inkoust,line width=.75pt] (140,#1-1.55) -- ++(0,3.1);}
+\newcommand{\dvojice}[6]{%
+  \begin{scope}[shift={(0,#1)}]
+  \fill[white] (2,0) rectangle (148,34.5);
+  \node[lab,font=\sffamily\bfseries,text=kamen] at (7,28.5) {#2};
+  \node[lab,font=\sffamily\bfseries\large] at (18,28.5) {#3};
+  \node[zprava,text=kamen] at (140,28.5) {celkem #4\,m};
+  \foreach \v in {60,50,40,30,20,10,0}{
+    \draw[obloha,line width=.7pt] (140-1.92*\v,3) -- ++(0,19);}
+  \draw[inkoust,dash pattern=on 1.65pt off 1.5pt,line width=.7pt] (109.28,2.3) -- (109.28,22.3);
+  \pruh{17}{A}{#4}{#5}{zvonek}
+  \pruh{7}{B}{#4}{#6}{priliv}
+  \end{scope}}
+\dvojice{130}{01}{Molo a lávka}{50}{32}{32}
+\dvojice{93}{02}{Molo a rampa}{62}{44}{44}
+\dvojice{56}{03}{Dílna a lávka}{44}{-1}{20}
+\dvojice{19}{04}{Dílna a rampa}{56}{14}{32}
+\fill[zvonek] (8,9.5) circle (1.45mm);
+\node[lab] at (12,9.5) {První stopa A};
+\fill[priliv] (51.65,8.15) rectangle ++(2.7,2.7);
+\node[lab] at (57,9.5) {První stopa B};
+\draw[inkoust,dashed,thick] (100,6) -- (100,13);
+\node[lab] at (104,9.5) {Práh 16\,m};
+\end{tikzpicture}
+\end{document}

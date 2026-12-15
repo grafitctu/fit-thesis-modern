@@ -1,0 +1,14 @@
+% U obou příkazů stojí krátký název pro seznam před popiskem.
+% Značka \label je uvnitř dlouhého popisku, až za jeho textem.
+\newcommand{\prilivNaSpad}{%
+  % Barevná plocha má už ve zdroji poměr stran A4.
+  \ctufitmodernfullbleedcaptionwidth{.81\textwidth}%
+  \fullbleedfigure{ukazka/obrazky/priliv.pdf}{Třetí úder u zvonice}%
+    [Z~dolních schodů už vyčnívá jen madlo. Na schodišti vpravo
+    je ještě vidět světlý pruh po minulém přílivu.\label{obr:priliv}]}
+\newcommand{\profilyCelostranove}{%
+  % Oba rozměry jsou horní meze. Poměr stran zůstává stejný.
+  \fullpagefigure[\linewidth][.86\textheight]{ukazka/obrazky/profily.pdf}%
+    {Předstih na čtyřech cestách}%
+    [Všechny cesty končí u~stejných vrat. Délka barevné úsečky
+    udává vzdálenost od první stopy. Svislice označuje práh \metry{16}.\label{obr:profily}]}

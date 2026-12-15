@@ -1,0 +1,79 @@
+\chapter{Zkoušky čitelnosti stop}
+\label{pril:zabery}
+Na papíře je křižovatka jediný bod. Při hře se na ni dívám z~několika výšek a~směrů. Pro další prototyp proto navrhuji dvojice záběrů. Vždy změním jednu věc a~zapíšu, která část stopy zůstala v~obraze. Jde o~plán kontroly scény. Zkoušky s~hráči zatím neproběhly.
+
+% Dlouhá tabulka stojí samostatně. Okraje i mezery sloupců patří do rozpočtu šířky.
+\begingroup
+\small
+\setlength{\tabcolsep}{2mm}
+\setlength{\LTcapwidth}{.96\linewidth}
+\newcommand{\hlavickaZaberu}{%
+  \toprule
+  \znak{Místo} & \znak{Záběr} & \znak{Co v~něm prověřit}\\
+  \midrule}
+\newcommand{\zaber}[3]{\textsf{\textbf{#1}} & #2 & #3\\[.58ex]}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}
+  >{\raggedright\arraybackslash}p{.33\linewidth}
+  >{\raggedright\arraybackslash}p{\dimexpr.50\linewidth-4\tabcolsep\relax}@{}}
+\caption[Kontrolní záběry přístavu]{Návrh záběrů pro kontrolu stop před přílivem a~po něm.}
+\label{tab:zabery}\\
+\hlavickaZaberu
+\endfirsthead
+\multicolumn{3}{@{}l}{\sffamily\bfseries Tabulka \thetable\enspace / \enspace Kontrolní záběry\enspace (pokračování)}\\[.6ex]
+\hlavickaZaberu
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\sffamily\footnotesize Pokračování na další straně}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\zaber{Vstup}{Pohled přes zavřený stánek k~věži.}
+  {Zůstane mezi střechami vidět zvon, když obchodník sklopí plátěnou stříšku?}
+\zaber{Vstup}{Otočení od věže k~prvnímu rozcestí.}
+  {Jsou v~jediném záběru vidět prkna mola i~dveře dílny?}
+\zaber{Vstup}{Pohled z~výšky očí podél nábřeží.}
+  {Nekryje se světlá hrana střechy se solnou čárou na vzdálené zdi?}
+\zaber{Molo}{Příchod k~žebříku po levém kraji.}
+  {Ještě před odbočkou by měly být čitelné příčky i~řasy mezi nimi.}
+\zaber{Molo}{Tentýž žebřík z~pravé strany.}
+  {Pootočit přivázanou loď a~zjistit, kdy její příď zakryje řasy.}
+\zaber{Molo}{Pohled dolů mezerou mezi prkny.}
+  {Je ve stejném záběru vidět dnešní hladina pod řasami?}
+\zaber{Molo}{Odchod se zvonicí za zády.}
+  {Sleduje stín sloupku tutéž hranu jako usazenina? Zopakovat při jiném osvětlení.}
+\zaber{Dílna}{První průhled mezi rozestavěnými čluny.}
+  {Zkontrolovat, jestli skrz dveře není předčasně vidět stopa z~rampy.}
+\zaber{Dílna}{Pohled do dvora přes prosklené dveře.}
+  {Zhasnout světlo nad ponkem. Zůstane na skle odraz připomínající vodorovný pruh?}
+\zaber{Dílna}{Couvání ze dveří s~pohledem na loď.}
+  {Zapsat, kdy se v~záběru poprvé objeví madlo na křižovatce.}
+\zaber{Rozcestí}{Přímý příchod od mola.}
+  {Porovnat výšku řas na žebříku s~výškou čáry na madle. Mají patřit témuž přílivu.}
+\zaber{Rozcestí}{Příchod ze stínu dílny do světla.}
+  {Zachová se kontrast světlé stopy po změně jasu při průchodu dveřmi?}
+\zaber{Rozcestí}{Rychlý obrat vlevo k~lávce.}
+  {Změřit dobu, po kterou zůstává značka v~záběru ještě před otočením.}
+\zaber{Rozcestí}{Obcházení vrátku zprava.}
+  {Je pruh vidět mezi sloupky i~při těsném průchodu kolem zdi?}
+\zaber{Lávka}{Výhled od prvního závěsného lana.}
+  {Překrývá napnuté lano spáru ve zdi, kterou pokračuje solná čára?}
+\zaber{Lávka}{Pohled zpět od posledního prkna.}
+  {Odlišit první zahlédnutí stopy při odchodu od zahlédnutí před volbou směru.}
+\zaber{Lávka}{Chůze těsně podél zábradlí.}
+  {Při sklopení kamery sledovat, zda se stopa nepřeruší v~místě spoje dvou madel.}
+\zaber{Rampa}{První zatáčka kolem skladu.}
+  {Ve variantě A sledovat okraj zdi. Kdy přesně se vynoří značka zpoza nároží?}
+\zaber{Rampa}{Tentýž záběr po přesunu madla.}
+  {Ve variantě B nesmí na původním místě zůstat stín odstraněného zábradlí.}
+\zaber{Rampa}{Pohled z~horní podesty šikmo dolů.}
+  {Jsou vedle sebe vidět suché schody a~čára na zdivu, která udává budoucí hladinu?}
+\zaber{Vrata}{Kolo vrat uprostřed obrazu.}
+  {Ověřit, že při přiblížení ke kolu nezmizí dolní schody za okrajem záběru.}
+\zaber{Vrata}{Stejné místo těsně po třetím úderu.}
+  {Zmizí spodní stupně dříve, než se voda dotkne prvního světlého pruhu?}
+\zaber{Vrata}{Pohled podél zdi při nejvyšší hladině.}
+  {Zastavit vlny a~porovnat přesnou výšku hladiny s~hranou usazeniny.}
+\zaber{Vrata}{Odchod po horním schodišti.}
+  {Zůstane z~bezpečného místa vidět stará cesta pod vodou i~zvon v~pozadí?}
+\end{longtable}
+\endgroup

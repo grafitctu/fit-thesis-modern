@@ -1,0 +1,204 @@
+% Samostatný list A4 v milimetrech. Překlad v této složce pomocí XeLaTeXu.
+% Kompozice má dole klidnou plochu pro živý popisek přes \fullbleedfigure.
+\documentclass[tikz,border=0pt]{standalone}
+\input{../barvy}
+\definecolor{noc}{HTML}{0D293E}
+\definecolor{modr}{HTML}{225368}
+\definecolor{perska}{HTML}{327F83}
+\definecolor{studen}{HTML}{578E98}
+\definecolor{vlny}{HTML}{97D2C6}
+\definecolor{med}{HTML}{DB6643}
+\definecolor{skridla}{HTML}{AD4733}
+\definecolor{plech}{HTML}{F4A05D}
+\definecolor{smalt}{HTML}{FFDC99}
+\definecolor{lip}{HTML}{FFF1D1}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,line cap=round,line join=round]
+\path[use as bounding box] (0,0) rectangle (210,297);
+\clip (0,0) rectangle (210,297);
+% Záliv za úsvitu. Pásy oblohy a zubaté obrysy dvou hřebenů.
+\fill[lip] (0,0) rectangle (210,297);
+\foreach \i in {0,...,100}{
+ \fill[studen!\i!sul] (0,147+\i*1.5) rectangle (210,149+\i*1.5);}
+\fill[lip] (141,222) circle (41);
+\foreach \x/\y/\s/\c in {2/256/21/obloha,34/279/49/obloha,52/276/18/obloha,121/241/20/white,
+  170/253/45/lip,89/235/39/lip,165/217/39/lip,5/224/47/lip,159/214/17/lip,0/259/10/obloha}{
+  \fill[\c] (\x,\y) -- ++(\s,0) -- ++(-.27*\s,1.4) -- ++(-.35*\s,.23) -- cycle;}
+\fill[kamen!26!sul] (-3,174) -- (16,186) -- (39,176) -- (62,185) -- (85,172)
+ -- (113,189) -- (120,188) -- (143,177) -- (166,184) -- (177,183)
+ -- (207,201) -- (219,199) -- (219,119) -- (-3,119) -- cycle;
+\fill[studen!58!obloha] (-5,175) -- (19,173) -- (42,160) -- (69,174)
+ -- (89,170) -- (122,159) -- (144,163) -- (170,177) -- (184,175)
+ -- (205,184) -- (216,186) -- (216,115) -- (0,115) -- cycle;
+% Okenice a střechy za přístavní zdí.
+\foreach \x/\y/\w in {-4/159/18,9/170/16,25/162/15,38/158/17,55/168/14,71/159/13,
+  84/166/14,98/159/12,110/161/13,123/156/14,137/161/16,153/169/13,
+  166/159/10,176/163/12,188/171/14,202/161/18}{
+  \begin{scope}[shift={(\x,\y)}]
+    \fill[obloha!70!more] (0,-23) rectangle (\w,0);
+    \fill[kamen] (0,-23) -- (0,0) -- (.34*\w,4.8) -- (.56*\w,0) -- (.56*\w,-23) -- cycle;
+    \fill[modr] (-.7,-.3) -- (.34*\w,5.1) -- (.75*\w,5.1) -- (1.05*\w,-.3)
+      -- (.55*\w,-.3) -- (.34*\w,4.1) -- cycle;
+    \fill[modr] (.6*\w,2) rectangle ++(1.7,5.2);
+    \foreach \h in {-4,-10}{
+      \fill[smalt] (2,\h) rectangle ++(1.45,2.4);
+      \fill[noc] (.67*\w,\h) rectangle ++(1.6,2.5);}
+  \end{scope}}
+\fill[modr] (0,132) rectangle (210,149);
+\foreach \i in {0,6,...,210}{\fill[noc] (\i,134) rectangle ++(2,12);}
+\fill[perska] (0,0) rectangle (210,139);
+\fill[more] (0,139) -- (210,139) -- (190,133) -- (156,135) -- (126,130)
+  -- (74,132) -- (34,126) -- (0,130) -- cycle;
+\foreach \x/\y/\w in {126/137/26,112/134/47,134/131/38,131/128/23,122/126/40,137/124/14,
+  124/121/23,149/119/22,110/116/43,131/113/29,112/109/34,132/105/46,145/101/30,93/96/39}{
+  \fill[smalt] (\x,\y) -- ++(\w,.4) -- ++(-.28*\w,-1.7) -- ++(-.4*\w,-.45) -- cycle;}
+% Dvě plachty s posunutou hranou světla.
+\begin{scope}[shift={(120,130)}]
+  \draw[inkoust,line width=.8pt] (0,0) -- (0,48);
+  \fill[lip] (-1.1,43) -- (-1.1,6) -- (-20,6) .. controls (-17,19) and (-8,30) .. (-1.1,43);
+  \fill[sul] (1.4,39) -- (14,6) -- (1.4,6) -- cycle;
+  \fill[med] (0,47) -- (-8,45.8) -- (0,44.2) -- cycle;
+  \fill[inkoust] (-22,4) -- (18,4) -- (14,0) -- (-17,0) -- cycle;
+  \draw[lip,line width=1.2pt] (-24,-.6) -- (21,-.6);
+\end{scope}
+% Loděnice a lana za zvonicí.
+\fill[modr] (-4,133) rectangle (42,185);
+\fill[inkoust] (-5,183) -- (11,197) -- (33,197) -- (47,183) -- cycle;
+\foreach \x in {2,14,26}{\fill[smalt] (\x,171) rectangle ++(6,7);
+  \draw[modr,line width=1pt] (\x+3,171)--++(0,7);}
+\draw[inkoust,line width=1.8pt] (-5,226) .. controls (10,204) and (33,201) .. (57,224);
+\draw[inkoust,line width=.8pt] (-4,216) .. controls (18,199) and (39,210) .. (57,224);
+\draw[inkoust,line width=1pt] (74,223) .. controls (108,173) and (172,176) .. (215,249);
+\path (74,223) .. controls (108,173) and (172,176) .. (215,249)
+  foreach \t in {.14,.24,.34,.44,.54,.64,.74,.84,.94}
+    {node[pos=\t,draw=inkoust,fill=smalt,circle,inner sep=.78mm] {}};
+% Těleso zvonice, měděná střecha a ochoz.
+\fill[inkoust] (28,128) -- (38,224) -- (76,224) -- (84,128) -- cycle;
+\fill[studen] (32,129) -- (41,222) -- (56,222) -- (54,129) -- cycle;
+\fill[lip] (54,129) -- (56,222) -- (74.4,222) -- (82,129) -- cycle;
+\fill[skridla] (34,166) -- (78.9,166) -- (78,178) -- (35,178) -- cycle;
+\fill[med] (54.8,166) -- (79.9,166) -- (78.9,178) -- (55.2,178) -- cycle;
+\fill[inkoust] (62,187) -- (62,200) arc (180:0:2.7mm) -- (67.4,187) -- cycle;
+\fill[inkoust] (42,146) -- (42,157) arc (180:0:2mm) -- (46,146) -- cycle;
+\fill[modr] (54,205) -- (56,221) -- (74,221) -- (75,215) -- cycle;
+\fill[noc] (32,221) rectangle (82,225);
+\fill[med] (32,224.2) rectangle (82,226);
+\fill[noc] (36,226) rectangle (41,249);
+\fill[noc] (73,226) rectangle (78,249);
+\fill[noc] (44,226) rectangle (45.2,249);
+\fill[noc] (69,226) rectangle (70.2,249);
+\fill[noc] (30,248) -- (57,267.5) -- (84,248) -- (80,246) -- (34,246) -- cycle;
+\fill[priliv] (57,266.7) -- (81.5,248.5) -- (64,248.5) -- cycle;
+\draw[noc,line width=2.2pt] (57,266) -- (57,277);
+\fill[med] (57,276.6) -- (73,274.2) -- (57,271.3) -- cycle;
+\fill[noc] (55.7,242) rectangle (58.3,247);
+\fill[skridla] (47,231) .. controls (53,234) and (49,243) .. (57,243)
+  .. controls (65,243) and (61,234) .. (67,231) -- cycle;
+\fill[plech] (57,242.5) .. controls (64,242.5) and (61,234) .. (66,231.7)
+   -- (57,231.7) -- cycle;
+\fill[noc] (57,229.9) circle (1.55);
+\fill[skridla] (46.7,230) rectangle (67.3,231.3);
+\draw[noc,line width=1pt] (33,224) -- (33,232) -- (81,232) -- (81,224);
+\foreach \x in {39,45,...,78}{\draw[noc,line width=.82pt] (\x,224) -- ++(0,8);}
+% Hráz, naviják, značka na pilíři a ptáci ve výšce ochozu.
+\fill[noc] (-2,137) -- (89,137) -- (94,134) -- (89,120) -- (0,115) -- cycle;
+\fill[modr] (0,135) -- (87,135) -- (87,128) -- (0,123) -- cycle;
+\draw[lip,line width=1.5pt] (0,137.5) -- (89,137.5);
+\foreach \x in {2,13,...,89}{\fill[inkoust] (\x,122) rectangle ++(2,22);}
+\draw[inkoust,line width=1.9pt] (0,143) -- (91,143);
+\fill[inkoust] (0,128) -- (48,125) -- (76,121) -- (41,119) -- (19,115) -- (0,116) -- cycle;
+\foreach \x/\y/\s in {92/242/.68,106/252/1.05,117/245/.51,155/271/.65,168/267/.4,
+  143/195/.38,28/237/.45,93/207/.35}{
+ \begin{scope}[shift={(\x,\y)},scale=\s]
+ \fill[noc] (-7,3) .. controls (-3,3) and (-1,1.8) .. (0,.4)
+ .. controls (1,3.8) and (4,5.1) .. (8,5.5)
+ .. controls (4,4) and (2,3) .. (0,-.8)
+ .. controls (-1.6,1) and (-3,1.7) .. cycle;
+ \end{scope}}
+% Sklad u vrat a rumpál nad vodou.
+\fill[modr] (159,130) -- (159,185) -- (182,204) -- (210,204) -- (210,127) -- cycle;
+\fill[inkoust] (180,130) rectangle (210,184);
+\fill[skridla] (153,184) -- (181,207) -- (213,207) -- (213,181) -- cycle;
+\fill[med] (153,184) -- (181,207) -- (188,207) -- (165,183) -- cycle;
+\fill[smalt] (164,155) rectangle (176,176);
+\draw[inkoust,line width=1.5pt] (170,155) -- (170,176) (164,165.5) -- (176,165.5);
+\fill[noc] (179,131) rectangle (212,179);
+\foreach \i in {136,141,...,176}{\draw[modr,line width=2.2pt] (182,\i) -- ++(26,0);}
+\draw[noc,line width=2.7pt] (189,207) -- (189,222) -- (214,222);
+\draw[noc,line width=1pt] (189,221) -- (204,207);
+\draw[noc,line width=2pt] (152,122) -- (152,156) -- (173,141);
+\draw[noc,line width=1pt] (148,156) -- (148,139);
+\fill[noc] (147.2,139) rectangle (149.6,141);
+\draw[noc,line width=2pt] (148,156) -- (157,156);
+\fill[inkoust] (141,126) -- (210,133) -- (210,111) -- (160,110) -- cycle;
+% Tříbarevné odrazy a bílé hrany vln.
+\foreach \x/\y/\w in {0/117/37,22/114/56,48/107/46,4/104/39,6/96/24,58/98/46,
+  88/111/32,113/93/28,26/83/55,75/79/31,115/88/23,81/126/31,134/106/18,173/118/34}{
+ \fill[modr] (\x,\y) -- ++(\w,.85) -- ++(-.29*\w,-2) -- ++(-.53*\w,-.2) -- cycle;}
+\foreach \x/\y/\w in {0/116/16,27/110/27,59/116/18,70/104/10,93/122/14,99/107/19,
+  7/92/51,28/87/18,137/104/19,151/121/18,109/114/12,115/97/12,49/96/21,73/84/18,
+  11/100/9,32/104/12,145/95/12,156/102/18,87/114/13}{
+  \draw[vlny,line width=1pt] (\x,\y) -- ++(\w,0);
+  \draw[lip,line width=.55pt] (\x+4,\y-1.6) -- ++(.34*\w,0);}
+% Boční schodiště. Bílá čára pokračuje na stupních i sloupcích.
+\fill[inkoust] (90,43) rectangle (216,57);
+\foreach \i in {0,...,12}{
+ \begin{scope}[shift={(74+\i*11,51+\i*7)}]
+ \fill[noc] (0,-5) rectangle (149,0);
+ \fill[modr] (0,0) rectangle (149,7);
+ \fill[studen] (0,0) rectangle (37,7);
+ \fill[sul] (0,7) -- (11,10.5) -- (165,10.5) -- (165,7) -- cycle;
+ \fill[inkoust] (37,7) -- (48,10.5) -- (152,10.5) -- (152,7) -- cycle;
+ \draw[modr,line width=.45pt] (7,2) -- (32,2);
+ \end{scope}}
+\foreach \i in {0,3,6,9,12}{
+  \begin{scope}[shift={(74+\i*11,51+\i*7)}]
+  \fill[inkoust] (1,7) rectangle (6.2,36);
+  \fill[skridla] (1,7) rectangle (2.1,36);
+  \fill[noc] (-.15,7) rectangle (7.5,9.3);
+  \fill[lip] (1.7,11) circle (.5);
+  \end{scope}}
+\draw[noc,line width=5mm] (74,86) -- (214,175.1);
+\draw[med,line width=1.05mm] (73.5,88.3) -- (214,177.7);
+\draw[inkoust,line width=1.4mm] (76,71.5) -- (214,159.3);
+% Sůl po předchozím přílivu na začátku stoupání.
+\fill[lip] (75,87.5) -- (80.2,87.5) -- (80.2,90.4) -- (77.2,89.6) -- (75,90.1) -- cycle;
+\fill[lip] (108,88) -- (113.2,88) -- (113.2,90.7) -- (111,90.3) -- (108,91.1) -- cycle;
+\fill[lip] (140.9,87.7) -- (146.5,87.7) -- (146.5,90.5) -- (143.2,90.1) -- (141,90.8) -- cycle;
+\draw[lip,line width=1.25pt] (132,89.5) -- (190,89.5);
+\draw[lip,line width=.6pt] (148,88) -- (177,88);
+% Vlna postupující přes spodní schody.
+\fill[more] (-1,78) .. controls (43,73) and (72,89) .. (106,80)
+ .. controls (117,76) and (137,85) .. (163,81)
+ .. controls (183,78) and (192,83) .. (212,82) -- (212,0) -- (-1,0) -- cycle;
+\fill[priliv] (-2,73) .. controls (27,71) and (76,86) .. (99,79)
+ -- (82,77) -- (126,75) -- (145,79) -- (183,77) -- (213,81)
+ -- (214,-2) -- (-3,-2) -- cycle;
+\fill[modr] (0,74) -- (69,77) -- (36,70) -- (107,71)
+ -- (158,64) -- (136,70) -- (209,74) -- (213,-1) -- (0,-1) -- cycle;
+\foreach \x/\y/\w in {12/73/22,41/75/8,60/80/9,102/74/16,133/79/31,162/72/18,177/80/18,36/68/9,
+  96/67/26,12/62/59,80/59/9,157/64/12,171/60/45,0/41/27,178/26/38}{
+ \fill[more] (\x,\y) -- ++(\w,1) -- ++(-.27*\w,-1.7) -- cycle;}
+\draw[lip,line width=1.1pt] (101,80.8) .. controls (119,76) and (134,85) .. (162,81.7);
+\foreach \x/\y/\r in {93/84/1.3,96/87/.46,105/83/.65,118/79/1.45,121/80/.82,126/83/1.1,
+  147/85/.45,150/87/.6,167/83/.5,184/82/1.1,187/83/.74}{
+ \fill[lip] (\x,\y) circle (\r);}
+% Vodočet a uvázané lano v popředí.
+\fill[noc] (-2,0) rectangle (211,19);
+\fill[inkoust] (0,21) -- (46,34) -- (69,32) -- (120,22) -- (178,33) -- (210,35) -- (210,0) -- (0,0) -- cycle;
+\draw[noc,line width=1.8mm] (16,83) .. controls (45,39) and (68,5) .. (116,13)
+  .. controls (155,19) and (171,38) .. (214,72);
+\draw[studen,line width=.32mm] (16,84) .. controls (45,40) and (68,6) .. (116,14)
+  .. controls (155,20) and (171,39) .. (214,73);
+\fill[noc] (9,0) rectangle (24,112);
+\fill[inkoust] (24,0) rectangle (28,112);
+\fill[med] (9,65) rectangle (13,112);
+\fill[noc] (7,110.5) rectangle (29,115);
+\foreach \y in {68,71,...,107}{\draw[lip,line width=1.15pt] (15,\y) -- ++(2.6,0);}
+\foreach \y in {68,80,92,104}{\draw[lip,line width=1.5pt] (15,\y) -- ++(6.7,0);}
+\foreach \y in {51,55,59}{\draw[plech,line width=2.9mm] (9,\y) -- ++(19,2);}
+\fill[noc] (190,-1) -- (189,56) -- (209,59) -- (209,1) -- cycle;
+\fill[inkoust] (187,53) rectangle (213,59);
+\draw[studen,line width=1mm] (187,59) -- (213,59);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,77 @@
+\listnavodu{listy}{10\enspace / \enspace ATLASOVA PRÁCE}{Části a celostránkové obrázky}
+Příkaz \verb|\part| vložte před první kapitolu nové části. V~\balik{Atlas.pdf}{Atlasově práci} tvoří první část návrh přístavu, druhou měření předstihu. Obě části mají vlastní stránku a~řádek v~obsahu. Číslování kapitol pokračuje přes předěl.
+\begin{kod}
+\part{Přístav před přílivem}
+\include{ukazka/uvod}
+\include{ukazka/navrh}
+\end{kod}
+Kresbu a~otázku na každém předělu určuje \soubor{ukazka/casti.tex}. Pro jednoduchý předěl stačí samotný příkaz \verb|\part| a~název části.
+
+\cast{Ilustrace až k okraji stránky}
+\begin{minipage}[c]{.22\linewidth}
+\includegraphics[height=42mm]{ukazka/obrazky/priliv.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.76\linewidth}
+\raggedright
+Připravte kresbu v~poměru stran A4 (210\,:\,297). Příkaz ji roztáhne na přesnou šířku i~výšku listu. Při jiném poměru se kresba zdeformuje.
+
+Dole nechte klidné místo pro bílý rámeček s~popiskem. Zde zabírá 81\,\% šířky textu plus vnitřní odsazení.
+\end{minipage}
+\begin{kod}
+\ctufitmodernfullbleedcaptionwidth{.81\textwidth}
+\fullbleedfigure{ukazka/obrazky/priliv.pdf}{Třetí úder}
+  [Z dolních schodů už vyčnívá jen madlo.\label{obr:priliv}]
+\end{kod}
+
+\cast{Velký graf se zachováním proporcí}
+\begin{minipage}[c]{.22\linewidth}
+\includegraphics[height=42mm]{ukazka/obrazky/profily.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.76\linewidth}
+\raggedright
+Pro mapy a~grafy určete horní meze obou rozměrů. Graf se vejde do šířky řádku a~nejvýše do 86\,\% výšky sazby. Zůstane prostor pro popisek pod ním.
+
+U~delšího popisku snižte druhou mez například na \verb|.78\textheight|. Zkontrolujte čitelnost čísel při tisku.
+\end{minipage}
+\begin{kod}
+\fullpagefigure[\linewidth][.86\textheight]
+  {ukazka/obrazky/profily.pdf}{Předstih na čtyřech cestách}
+  [Svislice vyznačuje práh 16 metrů.\label{obr:profily}]
+\end{kod}
+\vfill
+\tip{Kam patří značka}{Oba příkazy z~\soubor{ukazka/obrazy.tex} sázejí samostatnou stránku. Krátký název pro seznam je ve složených závorkách za souborem. Do posledních hranatých závorek patří celý popisek i~příkaz \texttt{\textbackslash label} se značkou.}
+
+\listnavodu{dlouhe}{11\enspace / \enspace ATLASOVA PRÁCE}{Vícestránkové tabulky}
+Pro tabulku delší než stránka použijte \soubor{longtable}. Doplněk už načítá i~balíček \soubor{booktabs} pro vodorovné linky. Vložte tabulku přímo mezi odstavce. Obal \soubor{table} nebo \soubor{\resizebox} by zabránil stránkovému zlomu.
+
+\cast{Jedno číslo, opakované záhlaví}
+\begin{kod}
+\begin{longtable}{@{}lrr@{}}
+\caption[Časy cest]{Čas od první stopy v sekundách.}
+\label{tab:casy}\\
+\toprule Trasa & A (s) & B (s)\\ \midrule
+\endfirsthead
+\multicolumn{3}{l}{Tabulka \thetable\ (pokračování)}\\
+\toprule Trasa & A (s) & B (s)\\ \midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{Pokračování na další straně}\\
+\endfoot
+\bottomrule
+\endlastfoot
+Molo a lávka & 6,40 & 6,40\\*
+Molo a rampa & 8,80 & 8,80\\
+% Další řádky přidávejte sem.
+\end{longtable}
+\end{kod}
+\cast{Kde se tabulka může zlomit}
+Příkaz \verb|\endfirsthead| uzavírá první záhlaví s~popiskem. Do \verb|\endhead| napište záhlaví dalších stran. Do \verb|\endfoot| patří upozornění na pokračování a~do \verb|\endlastfoot| poslední linka. Jediný příkaz \verb|\caption| zajistí jedinou položku v~seznamu tabulek.
+
+Řádek ukončete \verb|\\|. Zápis \verb|\\*| jej sváže s~následujícím řádkem. Hvězdičku použijte uvnitř malé skupiny. Příliš dlouhá skupina se na stránku nevejde.
+
+\cast{Dvě hotové tabulky k vyzkoušení}
+V~příloze B má každý z~24 záběrů vlastní popis. Soubor \soubor{ukazka/zabery.tex} ukazuje, jak rozdělit šířku mezi tři sloupce a~započítat mezery mezi nimi.
+
+V~příloze C najdete 52 číselných řádků. Soubor \soubor{ukazka/rychlosti.tex} načítá pro každou rychlost čtyři trasy z~\soubor{ukazka/casy.tex}. Všechny čtyři zůstávají na téže straně.
+\vfill
+\tip{Vyzkoušejte změnu okrajů}{V~\balik{Atlas-galerie.zip}{galerii pro Overleaf} otevřete \soubor{main.tex} a~v~řádku \mbox{\ttfamily\textbackslash def\textbackslash varianta\{1\}} změňte 1 na 2. Po překladu porovnejte, kde začíná druhá strana obou tabulek. Počkejte, až se ustálí šířky sloupců i~čísla stran.}
