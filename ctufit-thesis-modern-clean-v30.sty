@@ -1,0 +1,1893 @@
+%% ctufit-thesis-modern-clean-v30.sty
+%% Clean modern visual overlay for the official ctufit-thesis class.
+%%
+%% Main options:
+%%   print / screen / draft
+%%   moderncover / officialcover
+%%   cleantoc / standardtoc
+%%   linechapters / originalchaptersblue / originalchaptersgray / modernchapters
+%%   rightchapters / centerchapters / leftchapters
+%%   chapterrule / nochapterrule
+%%   compact / airy
+%%   marginstandard / marginwidefigures / margintight / marginnotes
+%%   sidenotes / nosidenotes
+%%   fontdefault / fontlibertinus / fontfira / fontbarlowtitles
+%%   tocsection / tocsubsection / tocsubsubsection
+%%   mutedbullets / accentbullets
+%%   codebw / codecolor
+%%   codechips / plaincodechips
+%%   fancycodeblocks / plaincodeblocks
+%%   figure helpers: widefigure / fullpagefigure / fullbleedfigure / landscapefigure / screenshotfigure
+%%
+%% Typical usage:
+%%   \usepackage[
+%%     screen,
+%%     moderncover,
+%%     cleantoc,
+%%     linechapters,
+%%     leftchapters,
+%%     marginnotes,
+%%     sidenotes,
+%%     codecolor
+%%   ]{ctufit-thesis-modern-clean-v30}
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ctufit-thesis-modern-clean-v30}[2026/05/02 v30.0 clean modern visual overlay for ctufit-thesis]
+
+% ------------------------------------------------------------
+% Options
+% ------------------------------------------------------------
+
+\def\ctufitModernTocDepthOption{}
+
+\newif\ifctufitModernScreen
+\newif\ifctufitModernDraft
+\newif\ifctufitModernCover
+\newif\ifctufitModernCleanToc
+\newif\ifctufitModernChapterCentered
+\newif\ifctufitModernChapterLeft
+\newif\ifctufitModernChapterLine
+\newif\ifctufitModernOriginalChapters
+\newif\ifctufitModernOriginalChaptersBlue
+\newif\ifctufitModernChapterRule
+\newif\ifctufitModernCodeColor
+\newif\ifctufitModernCodeChips
+\newif\ifctufitModernFancyCodeBlocks
+\newif\ifctufitModernCompact
+\newif\ifctufitModernAiry
+\newif\ifctufitModernMarginWideFigures
+\newif\ifctufitModernMarginTight
+\newif\ifctufitModernMarginNotes
+\newif\ifctufitModernSideNotes
+\newif\ifctufitModernFontLibertinus
+\newif\ifctufitModernFontFira
+\newif\ifctufitModernFontBarlowTitles
+\newif\ifctufitModernMutedBullets
+
+\ctufitModernScreenfalse
+\ctufitModernDraftfalse
+\ctufitModernCoverfalse
+\ctufitModernCleanToctrue
+\ctufitModernChapterCenteredfalse
+\ctufitModernChapterLeftfalse
+\ctufitModernChapterLinefalse
+\ctufitModernOriginalChaptersfalse
+\ctufitModernOriginalChaptersBluefalse
+\ctufitModernChapterRuletrue
+\ctufitModernCodeColorfalse
+\ctufitModernCodeChipstrue
+\ctufitModernFancyCodeBlockstrue
+\ctufitModernCompactfalse
+\ctufitModernAiryfalse
+\ctufitModernMarginWideFiguresfalse
+\ctufitModernMarginTightfalse
+\ctufitModernMarginNotesfalse
+\ctufitModernSideNotesfalse
+\ctufitModernFontLibertinusfalse
+\ctufitModernFontFirafalse
+\ctufitModernFontBarlowTitlesfalse
+\ctufitModernMutedBulletstrue
+
+\DeclareOption{print}{\ctufitModernScreenfalse}
+\DeclareOption{screen}{\ctufitModernScreentrue}
+\DeclareOption{draft}{\ctufitModernDrafttrue\ctufitModernScreentrue}
+
+\DeclareOption{moderncover}{\ctufitModernCovertrue}
+\DeclareOption{officialcover}{\ctufitModernCoverfalse}
+
+\DeclareOption{cleantoc}{\ctufitModernCleanToctrue}
+\DeclareOption{standardtoc}{\ctufitModernCleanTocfalse}
+
+\DeclareOption{rightchapters}{%
+  \ctufitModernChapterCenteredfalse
+  \ctufitModernChapterLeftfalse
+}
+\DeclareOption{centerchapters}{%
+  \ctufitModernChapterCenteredtrue
+  \ctufitModernChapterLeftfalse
+}
+\DeclareOption{leftchapters}{%
+  \ctufitModernChapterCenteredfalse
+  \ctufitModernChapterLefttrue
+}
+
+\DeclareOption{linechapters}{%
+  \ctufitModernChapterLinetrue
+  \ctufitModernChapterRulefalse
+}
+
+
+\DeclareOption{modernchapters}{%
+  \ctufitModernOriginalChaptersfalse
+}
+\DeclareOption{originalchaptersblue}{%
+  \ctufitModernOriginalChapterstrue
+  \ctufitModernOriginalChaptersBluetrue
+}
+\DeclareOption{originalchaptersgray}{%
+  \ctufitModernOriginalChapterstrue
+  \ctufitModernOriginalChaptersBluefalse
+}
+
+\DeclareOption{chapterrule}{\ctufitModernChapterRuletrue}
+\DeclareOption{nochapterrule}{\ctufitModernChapterRulefalse}
+
+\DeclareOption{compact}{%
+  \ctufitModernCompacttrue
+  \ctufitModernAiryfalse
+}
+\DeclareOption{airy}{%
+  \ctufitModernAirytrue
+  \ctufitModernCompactfalse
+}
+
+\DeclareOption{marginstandard}{%
+  \ctufitModernMarginWideFiguresfalse
+  \ctufitModernMarginTightfalse
+  \ctufitModernMarginNotesfalse
+}
+\DeclareOption{marginwidefigures}{%
+  \ctufitModernMarginWideFigurestrue
+  \ctufitModernMarginTightfalse
+  \ctufitModernMarginNotesfalse
+}
+\DeclareOption{margintight}{%
+  \ctufitModernMarginWideFiguresfalse
+  \ctufitModernMarginTighttrue
+  \ctufitModernMarginNotesfalse
+}
+\DeclareOption{marginnotes}{%
+  \ctufitModernMarginNotestrue
+  \ctufitModernMarginWideFiguresfalse
+  \ctufitModernMarginTightfalse
+}
+\DeclareOption{sidenotes}{%
+  \ctufitModernSideNotestrue
+}
+\DeclareOption{nosidenotes}{%
+  \ctufitModernSideNotesfalse
+}
+
+
+\DeclareOption{fontdefault}{%
+  \ctufitModernFontLibertinusfalse
+  \ctufitModernFontFirafalse
+  \ctufitModernFontBarlowTitlesfalse
+}
+\DeclareOption{fontlibertinus}{%
+  \ctufitModernFontLibertinustrue
+}
+\DeclareOption{fontfira}{%
+  \ctufitModernFontFiratrue
+}
+\DeclareOption{fontbarlowtitles}{%
+  \ctufitModernFontBarlowTitlestrue
+}
+\DeclareOption{tocsection}{%
+  \def\ctufitModernTocDepthOption{1}%
+}
+\DeclareOption{tocsubsection}{%
+  \def\ctufitModernTocDepthOption{2}%
+}
+\DeclareOption{tocsubsubsection}{%
+  \def\ctufitModernTocDepthOption{3}%
+}
+\DeclareOption{mutedbullets}{%
+  \ctufitModernMutedBulletstrue
+}
+\DeclareOption{accentbullets}{%
+  \ctufitModernMutedBulletsfalse
+}
+
+
+\DeclareOption{codechips}{%
+  \ctufitModernCodeChipstrue
+}
+\DeclareOption{plaincodechips}{%
+  \ctufitModernCodeChipsfalse
+}
+
+
+\DeclareOption{fancycodeblocks}{%
+  \ctufitModernFancyCodeBlockstrue
+}
+\DeclareOption{plaincodeblocks}{%
+  \ctufitModernFancyCodeBlocksfalse
+}
+
+\DeclareOption{codebw}{\ctufitModernCodeColorfalse}
+\DeclareOption{codecolor}{\ctufitModernCodeColortrue}
+
+\ExecuteOptions{print,modernchapters,rightchapters,chapterrule,marginstandard,nosidenotes,fontdefault,mutedbullets,codechips,fancycodeblocks,codebw,cleantoc}
+\ProcessOptions\relax
+
+% ------------------------------------------------------------
+% Required packages
+% ------------------------------------------------------------
+
+\RequirePackage{iftex}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{geometry}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{enumitem}
+\RequirePackage{xparse}
+\RequirePackage{microtype}
+\RequirePackage{etoolbox}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{longtable}
+\IfFileExists{upquote.sty}{\RequirePackage{upquote}}{}
+\RequirePackage{marginnote}
+\RequirePackage{pdflscape}
+\RequirePackage{eso-pic}
+\RequirePackage{silence}
+
+
+% ------------------------------------------------------------
+% Optional font profiles
+% ------------------------------------------------------------
+% These profiles are inspired by the older FITthesisXE direction, but remain
+% optional. They work best under XeLaTeX/LuaLaTeX. Under pdfLaTeX they fall
+% back safely and warn instead of stopping the compilation.
+
+\newcommand{\ctufitModernHeadingFont}{}
+\newcommand{\ctufitModernTitleFont}{\ctufitModernHeadingFont}
+
+\ifPDFTeX
+  % pdfTeX font safety baseline:
+  % provides sane T1 Computer/Latin Modern sans and mono shapes even when
+  % optional font profiles are only partially available.
+  \RequirePackage[T1]{fontenc}%
+  \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}%
+  \ifctufitModernFontLibertinus
+    \PackageWarning{ctufit-thesis-modern-clean-v30}
+      {fontlibertinus works best with XeLaTeX/LuaLaTeX. Using pdfLaTeX fallback if available}%
+    \IfFileExists{tgtermes.sty}{\RequirePackage{tgtermes}}{}%
+    \IfFileExists{newtxmath.sty}{\RequirePackage{newtxmath}}{}%
+  \fi
+  \ifctufitModernFontFira
+    \PackageWarning{ctufit-thesis-modern-clean-v30}
+      {fontfira requested under pdfLaTeX. System font selection is available only with XeLaTeX/LuaLaTeX}%
+  \fi
+  \ifctufitModernFontBarlowTitles
+    \PackageWarning{ctufit-thesis-modern-clean-v30}
+      {fontbarlowtitles requested under pdfLaTeX. System font selection is available only with XeLaTeX/LuaLaTeX}%
+  \fi
+\else
+  \RequirePackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+
+  \ifctufitModernFontLibertinus
+    \IfFontExistsTF{Libertinus Serif}{\setmainfont{Libertinus Serif}}{%
+      \IfFontExistsTF{Linux Libertine O}{\setmainfont{Linux Libertine O}}{%
+        \PackageWarning{ctufit-thesis-modern-clean-v30}{No Libertinus/Linux Libertine font found. Keeping current main font}%
+      }%
+    }%
+    \IfFontExistsTF{Libertinus Sans}{\setsansfont{Libertinus Sans}}{\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}}%
+    \IfFontExistsTF{Libertinus Mono}{\setmonofont{Libertinus Mono}}{\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}}{}}%
+  \fi
+
+  \ifctufitModernFontFira
+    \IfFontExistsTF{Fira Sans}{%
+      \setsansfont{Fira Sans}%
+      \newfontfamily\ctufitModernFiraHeadingFont{Fira Sans}[Ligatures=TeX,Scale=MatchLowercase]%
+      \renewcommand{\ctufitModernHeadingFont}{\ctufitModernFiraHeadingFont}%
+      \renewcommand{\ctufitModernTitleFont}{\ctufitModernFiraHeadingFont}%
+    }{%
+      \IfFontExistsTF{TeX Gyre Heros}{%
+        \setsansfont{TeX Gyre Heros}%
+        \newfontfamily\ctufitModernFallbackHeadingFont{TeX Gyre Heros}[Ligatures=TeX,Scale=MatchLowercase]%
+        \renewcommand{\ctufitModernHeadingFont}{\ctufitModernFallbackHeadingFont}%
+        \renewcommand{\ctufitModernTitleFont}{\ctufitModernFallbackHeadingFont}%
+        \PackageWarning{ctufit-thesis-modern-clean-v30}{Fira Sans not found. Falling back to TeX Gyre Heros}%
+      }{\PackageWarning{ctufit-thesis-modern-clean-v30}{Fira Sans not found. Keeping current heading font}}%
+    }%
+    \IfFontExistsTF{Fira Mono}{\setmonofont{Fira Mono}[Scale=MatchLowercase]}{\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}[Scale=MatchLowercase]}{}}%
+  \fi
+
+  \ifctufitModernFontBarlowTitles
+    \IfFontExistsTF{Barlow Condensed}{%
+      \newfontfamily\ctufitModernBarlowTitleFont{Barlow Condensed}[Ligatures=TeX,Scale=MatchLowercase]%
+      \renewcommand{\ctufitModernHeadingFont}{\ctufitModernBarlowTitleFont}%
+      \renewcommand{\ctufitModernTitleFont}{\ctufitModernBarlowTitleFont}%
+    }{%
+      \IfFontExistsTF{Barlow Semi Condensed}{%
+        \newfontfamily\ctufitModernBarlowTitleFont{Barlow Semi Condensed}[Ligatures=TeX,Scale=MatchLowercase]%
+        \renewcommand{\ctufitModernHeadingFont}{\ctufitModernBarlowTitleFont}%
+        \renewcommand{\ctufitModernTitleFont}{\ctufitModernBarlowTitleFont}%
+      }{%
+        \IfFontExistsTF{Fira Sans Condensed}{%
+          \newfontfamily\ctufitModernBarlowTitleFont{Fira Sans Condensed}[Ligatures=TeX,Scale=MatchLowercase]%
+          \renewcommand{\ctufitModernHeadingFont}{\ctufitModernBarlowTitleFont}%
+          \renewcommand{\ctufitModernTitleFont}{\ctufitModernBarlowTitleFont}%
+          \PackageWarning{ctufit-thesis-modern-clean-v30}{Barlow not found. Falling back to Fira Sans Condensed}%
+        }{\PackageWarning{ctufit-thesis-modern-clean-v30}{Barlow/Fira Sans Condensed not found. Keeping current title font}}%
+      }%
+    }%
+  \fi
+\fi
+
+\makeatletter
+
+% ------------------------------------------------------------
+% Log hygiene
+% ------------------------------------------------------------
+
+\WarningFilter{microtype}{Unable to apply patch `item'}
+\WarningFilter{latex}{Command \showhyphens has changed}
+
+% ------------------------------------------------------------
+% Safe fallbacks
+% ------------------------------------------------------------
+
+\providecommand{\@ctufitsecdepth}{3}
+\providecommand{\@ctufitlang}{E}
+
+\providecommand{\thectufittitle}{Thesis Title}
+\providecommand{\thectufitauthorfull}{Author Name}
+\providecommand{\thectufitauthorsurnames}{Surname}
+\providecommand{\thectufitauthorgivennames}{Name}
+\providecommand{\thectufitsupervisor}{Supervisor Name}
+\providecommand{\thectufitdepartment}{Department}
+\providecommand{\thectufitprogram}{Study programme}
+\providecommand{\thectufitspecialisation}{Specialisation}
+\providecommand{\thectufityear}{\the\year}
+\providecommand{\thectufitthesistype}{Thesis}
+\providecommand{\thectufituniversity}{Czech Technical University in Prague}
+\providecommand{\thectufitfaculty}{Faculty of Information Technology}
+\providecommand{\thectufitprogramlabelcapital}{Study programme}
+\providecommand{\thectufitspecialisationlabelcapital}{Specialisation}
+\providecommand{\thectufitsupervisorlabelcapital}{Supervisor}
+\providecommand{\thectufitcitationlabel}{Citation of this thesis}
+\providecommand{\thectufitallrightsreservedlabel}{All rights reserved.}
+\providecommand{\thectufitcopyrighttext}{This thesis is protected by copyright.}
+\providecommand{\thectufitdeclarationlabel}{Declaration}
+\providecommand{\thectufitdeclarationplace}{}
+\providecommand{\thectufitdeclarationdate}{}
+\providecommand{\thectufitlistinglabel}{Code listing}
+\providecommand{\thectufitlollabel}{List of code listings}
+\providecommand{\thectufitalgorithmlabel}{Algorithm}
+\providecommand{\thectufitloalabel}{List of algorithms}
+
+% ------------------------------------------------------------
+% Colours
+% ------------------------------------------------------------
+
+\definecolor{ctufitModernBlack}{RGB}{18,21,24}
+\definecolor{ctufitModernGray}{RGB}{92,96,101}
+\definecolor{ctufitModernMidGray}{RGB}{145,150,156}
+\definecolor{ctufitModernLightGray}{RGB}{225,228,232}
+\definecolor{ctufitModernVeryLightGray}{RGB}{247,248,249}
+\definecolor{ctufitModernBlue}{RGB}{0,82,147}
+\definecolor{ctufitModernCodeString}{RGB}{110,74,0}
+\definecolor{ctufitModernCodeComment}{RGB}{96,104,112}
+
+% Inline code / keyword chip colours.
+% The name codebg is intentionally provided because many theses define
+% \codehl using this colour name directly.
+\definecolor{codebg}{RGB}{242,244,246}
+\definecolor{keywordbg}{RGB}{232,238,244}
+\definecolor{keywordfg}{RGB}{34,45,57}
+\definecolor{terminalbg}{RGB}{246,246,244}
+
+% Fancy code block colours.
+\definecolor{ctufitModernFancyCodeBg}{RGB}{246,247,249}
+\definecolor{ctufitModernFancyCodeFrame}{RGB}{226,229,232}
+\definecolor{ctufitModernFancyCodeKeyword}{RGB}{0,82,147}
+\definecolor{ctufitModernFancyCodeType}{RGB}{112,50,128}
+\definecolor{ctufitModernFancyCodeEntity}{RGB}{130,75,20}
+\definecolor{ctufitModernFancyCodeComment}{RGB}{92,99,105}
+\definecolor{ctufitModernFancyCodeString}{RGB}{120,80,20}
+\definecolor{ctufitModernFancyCodeNumber}{RGB}{120,126,134}
+
+\ifctufitModernCodeColor
+  \definecolor{ctufitModernFancyCodeBg}{RGB}{244,247,251}
+  \definecolor{ctufitModernFancyCodeFrame}{RGB}{219,226,234}
+  \definecolor{ctufitModernFancyCodeKeyword}{RGB}{0,82,147}
+  \definecolor{ctufitModernFancyCodeType}{RGB}{125,48,150}
+  \definecolor{ctufitModernFancyCodeEntity}{RGB}{154,85,20}
+  \definecolor{ctufitModernFancyCodeComment}{RGB}{90,100,110}
+  \definecolor{ctufitModernFancyCodeString}{RGB}{112,74,0}
+  \definecolor{ctufitModernFancyCodeNumber}{RGB}{110,118,128}
+\fi
+
+
+\ifctufitModernCodeColor
+  \definecolor{codebg}{RGB}{236,241,247}
+  \definecolor{keywordbg}{RGB}{225,235,245}
+  \definecolor{keywordfg}{RGB}{0,82,147}
+  \definecolor{terminalbg}{RGB}{247,249,252}
+\fi
+
+
+\colorlet{heading}{ctufitModernBlack}
+\colorlet{headgray}{ctufitModernGray}
+\colorlet{decoration}{ctufitModernBlack}
+\colorlet{enumgray}{ctufitModernBlack}
+\colorlet{headbackgroundgray}{ctufitModernLightGray}
+\colorlet{backgroundgray}{ctufitModernVeryLightGray}
+
+
+% Original official chapter style colours.
+% originalchaptersblue = closer to the official CLS colour version
+% originalchaptersgray = same structure, but restrained black/gray palette
+\definecolor{ctufitModernOriginalLightBlue}{RGB}{199,219,241}
+
+\ifctufitModernOriginalChaptersBlue
+  \colorlet{ctufitModernOriginalChapterTitle}{ctufitModernBlue}
+  \colorlet{ctufitModernOriginalChapterDots}{ctufitModernOriginalLightBlue}
+\else
+  \colorlet{ctufitModernOriginalChapterTitle}{ctufitModernBlack}
+  \colorlet{ctufitModernOriginalChapterDots}{ctufitModernLightGray}
+\fi
+
+
+% Bullet colour profile.
+\ifctufitModernMutedBullets
+  \colorlet{ctufitModernBullet}{ctufitModernGray}
+\else
+  \colorlet{ctufitModernBullet}{ctufitModernBlue}
+\fi
+
+
+% ------------------------------------------------------------
+% Multilingual labels
+% ------------------------------------------------------------
+
+\newcommand{\ctufitModernLangText}[3]{%
+  \if\@ctufitlang C%
+    #1%
+  \else\if\@ctufitlang S%
+    #3%
+  \else%
+    #2%
+  \fi\fi%
+}
+
+\newcommand{\ctufitModernLabelNote}{\ctufitModernLangText{Poznámka}{Note}{Poznámka}}
+\newcommand{\ctufitModernLabelWarning}{\ctufitModernLangText{Upozornění}{Warning}{Upozornenie}}
+\newcommand{\ctufitModernLabelExample}{\ctufitModernLangText{Příklad}{Example}{Príklad}}
+\newcommand{\ctufitModernLabelExperiment}{\ctufitModernLangText{Experiment}{Experiment}{Experiment}}
+\newcommand{\ctufitModernLabelResult}{\ctufitModernLangText{Výsledek}{Result}{Výsledok}}
+\newcommand{\ctufitModernLabelMetric}{\ctufitModernLangText{Metrika}{Metric}{Metrika}}
+\newcommand{\ctufitModernLabelValue}{\ctufitModernLangText{Hodnota}{Value}{Hodnota}}
+\newcommand{\ctufitModernLabelInterpretation}{\ctufitModernLangText{Interpretace}{Interpretation}{Interpretácia}}
+\newcommand{\ctufitModernLabelAbbreviations}{\ctufitModernLangText{Seznam zkratek}{List of abbreviations}{Zoznam skratiek}}
+
+\newcommand{\ctufitModernFigureName}{\figurename}
+\newcommand{\ctufitModernTableName}{\tablename}
+\newcommand{\ctufitModernListingName}{\@ifundefined{lstlistingname}{Listing}{\lstlistingname}}
+\newcommand{\ctufitModernAlgorithmName}{\@ifundefined{ALG@name}{Algorithm}{\ALG@name}}
+
+% ------------------------------------------------------------
+% Body text refinement
+% ------------------------------------------------------------
+
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\linespread{1.035}
+
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+
+\microtypesetup{protrusion=true,expansion=true}
+\emergencystretch=2em
+\hfuzz=2pt
+\raggedbottom
+
+% Draft diagnostics.
+\ifctufitModernDraft
+  \overfullrule=5pt
+  \AtBeginDocument{%
+    \AddToShipoutPictureBG{%
+      \AtPageCenter{%
+        \rotatebox{45}{%
+          {\fontsize{56}{56}\selectfont\sffamily\bfseries\color{ctufitModernLightGray}DRAFT}%
+        }%
+      }%
+    }%
+  }%
+\fi
+
+% ------------------------------------------------------------
+% Page layout / margins
+% ------------------------------------------------------------
+% The official template uses rather generous margins. These layout presets
+% keep the thesis printable and readable, but allow a visibly wider text
+% block for large figures and tables.
+%
+% marginstandard    = do not override the official geometry
+% marginwidefigures = noticeably wider text block, still conservative
+% margintight       = stronger reduction of margins; check printed binding
+% marginnotes       = wider outer margin for sidenotes and margin figures
+
+\ifctufitModernMarginWideFigures
+  \if@twoside
+    \geometry{inner=36mm,outer=24mm,top=31mm,bottom=32mm,headsep=8mm,footskip=13mm}%
+  \else
+    \geometry{left=30mm,right=30mm,top=31mm,bottom=32mm,headsep=8mm,footskip=13mm}%
+  \fi
+\fi
+
+\ifctufitModernMarginTight
+  \if@twoside
+    \geometry{inner=34mm,outer=22mm,top=29mm,bottom=30mm,headsep=7mm,footskip=12mm}%
+  \else
+    \geometry{left=27mm,right=27mm,top=29mm,bottom=30mm,headsep=7mm,footskip=12mm}%
+  \fi
+\fi
+
+\ifctufitModernMarginNotes
+  \if@twoside
+    \geometry{inner=32mm,outer=47mm,top=31mm,bottom=32mm,headsep=8mm,footskip=13mm,marginparwidth=32mm,marginparsep=6mm}%
+  \else
+    \geometry{left=30mm,right=47mm,top=31mm,bottom=32mm,headsep=8mm,footskip=13mm,marginparwidth=31mm,marginparsep=6mm}%
+  \fi
+\fi
+
+% ------------------------------------------------------------
+% Float spacing and captions
+% ------------------------------------------------------------
+
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\floatsep}{12pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{0pt}
+
+\captionsetup{
+  format=hang,
+  labelformat=simple,
+  labelsep=period,
+  font=small,
+  labelfont=bf,
+  justification=raggedright,
+  singlelinecheck=false,
+  margin=1.5em,
+  skip=6pt,
+  hypcap=false
+}
+
+% ------------------------------------------------------------
+% Tables
+% ------------------------------------------------------------
+
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{6pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}p{0.55\textwidth}}
+\newcolumntype{C}{>{\centering\arraybackslash}p{0.30\textwidth}}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p{0.30\textwidth}}
+\setlength{\heavyrulewidth}{0.08em}
+\setlength{\lightrulewidth}{0.045em}
+\setlength{\cmidrulewidth}{0.045em}
+
+% ------------------------------------------------------------
+% Chapter opener tuning
+% ------------------------------------------------------------
+
+\newlength{\ctufitModernChapterBeforeSkip}
+\newlength{\ctufitModernChapterAfterSkip}
+\newlength{\ctufitModernChapterMarkGap}
+\newlength{\ctufitModernChapterSquareSize}
+\newlength{\ctufitModernChapterNumberHeight}
+\newlength{\ctufitModernChapterNumberDrop}
+\newlength{\ctufitModernChapterLabelRaise}
+
+\setlength{\ctufitModernChapterBeforeSkip}{30mm}
+\setlength{\ctufitModernChapterAfterSkip}{14mm}
+\setlength{\ctufitModernChapterMarkGap}{14mm}
+\setlength{\ctufitModernChapterSquareSize}{17mm}
+\setlength{\ctufitModernChapterNumberHeight}{17.8mm}
+\setlength{\ctufitModernChapterNumberDrop}{0mm}
+\setlength{\ctufitModernChapterLabelRaise}{0mm}
+
+\newlength{\ctufitModernLineChapterNumberHeight}
+\newlength{\ctufitModernLineChapterLabelRaise}
+\newlength{\ctufitModernLineChapterRuleGap}
+\newlength{\ctufitModernLineChapterTitleGap}
+
+\setlength{\ctufitModernLineChapterNumberHeight}{12.8mm}
+\setlength{\ctufitModernLineChapterLabelRaise}{0mm}
+\setlength{\ctufitModernLineChapterRuleGap}{2.0mm}
+\setlength{\ctufitModernLineChapterTitleGap}{7.0mm}
+
+\ifctufitModernCompact
+  \setlength{\ctufitModernChapterBeforeSkip}{24mm}
+  \setlength{\ctufitModernChapterAfterSkip}{10mm}
+  \setlength{\ctufitModernChapterMarkGap}{10mm}
+  \setlength{\ctufitModernChapterSquareSize}{15.5mm}
+  \setlength{\ctufitModernChapterNumberHeight}{16.2mm}
+  \setlength{\ctufitModernLineChapterNumberHeight}{11.8mm}
+  \setlength{\ctufitModernLineChapterRuleGap}{1.7mm}
+  \setlength{\ctufitModernLineChapterTitleGap}{5.5mm}
+\fi
+
+\ifctufitModernAiry
+  \setlength{\ctufitModernChapterBeforeSkip}{38mm}
+  \setlength{\ctufitModernChapterAfterSkip}{18mm}
+  \setlength{\ctufitModernChapterMarkGap}{17mm}
+  \setlength{\ctufitModernChapterSquareSize}{18mm}
+  \setlength{\ctufitModernChapterNumberHeight}{18.9mm}
+  \setlength{\ctufitModernLineChapterNumberHeight}{14.0mm}
+  \setlength{\ctufitModernLineChapterRuleGap}{2.4mm}
+  \setlength{\ctufitModernLineChapterTitleGap}{8.5mm}
+\fi
+
+\newcommand{\ctufitModernChapterLabelFont}{%
+  \rmfamily\fontsize{15}{15}\selectfont\mdseries
+}
+\newcommand{\ctufitModernChapterSquare}{%
+  \rule{\ctufitModernChapterSquareSize}{\ctufitModernChapterSquareSize}%
+}
+
+\NewDocumentCommand{\ctufitModernChapterMark}{m m}{%
+  \ifctufitModernChapterLine
+    \noindent
+    \makebox[\textwidth][r]{%
+      \raisebox{\ctufitModernLineChapterLabelRaise}{%
+        {\ctufitModernChapterLabelFont\color{ctufitModernBlack}\MakeUppercase{#1}}%
+      }%
+      \hspace{0.45em}%
+      \resizebox{!}{\ctufitModernLineChapterNumberHeight}{%
+        {\rmfamily\mdseries\color{ctufitModernBlack}#2}%
+      }%
+    }%
+    \par\nobreak
+    \vspace{\ctufitModernLineChapterRuleGap}%
+    \noindent{\color{ctufitModernBlack}\rule{\textwidth}{0.45pt}}%
+    \par
+  \else
+    \noindent
+    \makebox[\textwidth][r]{%
+      \raisebox{\ctufitModernChapterLabelRaise}{%
+        {\ctufitModernChapterLabelFont\color{ctufitModernBlack}\MakeUppercase{#1}}%
+      }%
+      \hspace{0.62em}%
+      \raisebox{-\ctufitModernChapterNumberDrop}{%
+        \resizebox{!}{\ctufitModernChapterNumberHeight}{%
+          {\rmfamily\mdseries\color{ctufitModernBlack}#2}%
+        }%
+      }%
+      \hspace{0.58em}%
+      \ctufitModernChapterSquare%
+    }%
+    \par
+  \fi
+}
+
+\newcommand{\ctufitModernChapterTitleStyle}{%
+  \ifctufitModernChapterCentered
+    \centering
+  \else
+    \ifctufitModernChapterLeft
+      \raggedright
+    \else
+      \raggedleft
+    \fi
+  \fi
+  \ctufitModernTitleFont\huge\bfseries\color{ctufitModernBlack}%
+}
+
+\newcommand{\ctufitModernChapterTitleRule}{%
+  \par\nobreak
+  \ifctufitModernChapterLine
+    \vspace{\ctufitModernChapterAfterSkip}%
+  \else
+    \ifctufitModernChapterRule
+      \vspace{0.85em}%
+      \noindent
+      \ifctufitModernChapterCentered
+        \hfill{\color{ctufitModernBlack}\rule{36mm}{0.45pt}}\hfill\null
+      \else
+        \ifctufitModernChapterLeft
+          {\color{ctufitModernBlack}\rule{36mm}{0.45pt}}\hfill\null
+        \else
+          \hfill{\color{ctufitModernBlack}\rule{36mm}{0.45pt}}%
+        \fi
+      \fi
+      \par\nobreak
+    \fi
+    \vspace{\ctufitModernChapterAfterSkip}%
+  \fi
+}
+
+\newcommand{\ctufitModernFrontMatterRule}{%
+  \par\nobreak
+  \vspace{0.55em}%
+  {\color{ctufitModernBlack}\rule{32mm}{0.45pt}}%
+  \par\nobreak
+}
+
+% ------------------------------------------------------------
+% Modern cover
+% ------------------------------------------------------------
+
+\newcommand{\ctufitModernLogoPath}{images/logoCVUT.pdf}
+\NewDocumentCommand{\ctufitmodernlogopath}{m}{%
+  \renewcommand{\ctufitModernLogoPath}{#1}%
+}
+
+\ifctufitModernCover
+  \renewcommand{\maketitle}{%
+    \begin{titlepage}%
+    \newgeometry{left=32mm,right=32mm,top=28mm,bottom=30mm}%
+    \thispagestyle{empty}%
+    \begingroup
+    \setlength{\parindent}{0pt}%
+    \IfFileExists{\ctufitModernLogoPath}{%
+      \includegraphics[width=28mm]{\ctufitModernLogoPath}\par
+    }{%
+      {\sffamily\bfseries\color{ctufitModernBlack}CTU FIT}\par
+    }%
+    \vspace{10mm}
+    {\small\sffamily\bfseries\color{ctufitModernBlack}\thectufitfaculty\par}
+    {\small\sffamily\color{ctufitModernGray}\thectufituniversity\par}
+    \vspace{30mm}
+    {\sffamily\small\bfseries\color{ctufitModernGray}\thectufitthesistype\par}
+    \vspace{5mm}
+    {\ctufitModernTitleFont\Huge\bfseries\color{ctufitModernBlack}\raggedright\thectufittitle\par}
+    \vspace{8mm}
+    {\color{ctufitModernBlack}\rule{34mm}{0.7pt}\par}
+    \vspace{8mm}
+    {\Large\color{ctufitModernBlack}\thectufitauthorfull\par}
+    \vfill
+    \begin{minipage}[t]{0.47\textwidth}
+      {\footnotesize\sffamily\bfseries\color{ctufitModernGray}\thectufitprogramlabelcapital\par}
+      {\normalsize\thectufitprogram\par}
+      \vspace{3.2mm}
+      {\footnotesize\sffamily\bfseries\color{ctufitModernGray}\thectufitspecialisationlabelcapital\par}
+      {\normalsize\thectufitspecialisation\par}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.47\textwidth}
+      {\footnotesize\sffamily\bfseries\color{ctufitModernGray}\thectufitsupervisorlabelcapital\par}
+      {\normalsize\thectufitsupervisor\par}
+      \vspace{3.2mm}
+      {\footnotesize\sffamily\bfseries\color{ctufitModernGray}\thectufitdepartment\par}
+      {\normalsize\thectufityear\par}
+    \end{minipage}
+    \endgroup
+    \end{titlepage}%
+    \restoregeometry
+  }%
+\fi
+
+% ------------------------------------------------------------
+% Matter headings
+% ------------------------------------------------------------
+
+\providecommand{\frontmatterinit}{}
+\renewcommand{\frontmatterinit}{%
+  \@openrightfalse
+  \titleformat{name=\chapter}[block]
+    {\normalfont\ctufitModernTitleFont\huge\bfseries\color{ctufitModernBlack}}
+    {}{0pt}{}[\ctufitModernFrontMatterRule]
+  \titleformat{name=\chapter,numberless}[block]
+    {\normalfont\ctufitModernTitleFont\huge\bfseries\color{ctufitModernBlack}}
+    {}{0pt}{}[\ctufitModernFrontMatterRule]
+  \titlespacing*{\chapter}{0pt}{18mm}{12mm}
+  \titleformat{\section}
+    {\normalfont\ctufitModernHeadingFont\large\bfseries\color{ctufitModernBlack}}
+    {}{0pt}{}
+  \titlespacing*{\section}{0pt}{2.0ex plus .4ex minus .2ex}{0.8ex}
+}
+
+\providecommand{\mainmatterinit}{}
+\renewcommand{\mainmatterinit}{%
+  \@openrighttrue
+
+  \ifctufitModernOriginalChapters
+    % Original official ctufit-thesis chapter opener.
+    % Keeps the older CLS structure: dotted rule + "Kapitola N" label,
+    % title below. Colours are controlled by originalchaptersblue/gray.
+    \titleformat{name=\chapter}[display]
+      {\LARGE\bfseries\raggedleft}
+      {%
+        \textcolor{ctufitModernOriginalChapterDots}{%
+          {\titlerule*[1pc]{\rule{0.25em}{0.25em}}}%
+        }%
+        \hspace{0.5ex}%
+        \color{ctufitModernBlack}\chaptername~\thechapter%
+      }
+      {-0.3cm}
+      {\color{ctufitModernOriginalChapterTitle}\Huge\vskip 0.5cm}
+      [\vskip 1cm]
+    \titlespacing*{\chapter}{0pt}{50pt}{40pt}
+
+    \titleformat{name=\chapter,numberless}[display]
+      {\LARGE\bfseries\raggedleft}
+      {%
+        \textcolor{ctufitModernOriginalChapterDots}{%
+          {\titlerule*[1pc]{\rule{0.25em}{0.25em}}}%
+        }%
+      }
+      {-0.3cm}
+      {\color{ctufitModernOriginalChapterTitle}\Huge\vskip 0.5cm}
+      [\vskip 1cm]
+    \titlespacing*{name=\chapter,numberless}{0pt}{50pt}{40pt}
+  \else
+    \titleformat{name=\chapter}[display]
+      {\normalfont}
+      {\ctufitModernChapterMark{\chaptername}{\thechapter}}
+      {\ifctufitModernChapterLine\ctufitModernLineChapterTitleGap\else\ctufitModernChapterMarkGap\fi}
+      {\ctufitModernChapterTitleStyle}
+      [\ctufitModernChapterTitleRule]
+    \titlespacing*{\chapter}{0pt}{\ctufitModernChapterBeforeSkip}{0pt}
+
+    \titleformat{name=\chapter,numberless}[display]
+      {\normalfont}
+      {}
+      {0pt}
+      {\ctufitModernChapterTitleStyle}
+      [\ctufitModernChapterTitleRule]
+  \fi
+
+  \titleformat{\section}
+    {\Needspace{4\baselineskip}\normalfont\ctufitModernHeadingFont\large\bfseries\color{ctufitModernBlack}}
+    {\normalfont\sffamily\bfseries\color{ctufitModernBlack}\thesection}
+    {0.75em}
+    {}
+  \titlespacing*{\section}{0pt}{2.3ex plus .5ex minus .2ex}{0.75ex plus .1ex}
+
+  \titleformat{\subsection}
+    {\Needspace{3\baselineskip}\normalfont\ctufitModernHeadingFont\normalsize\bfseries\color{ctufitModernBlack}}
+    {\normalfont\sffamily\bfseries\color{ctufitModernBlack}\thesubsection}
+    {0.75em}
+    {}
+  \titlespacing*{\subsection}{0pt}{1.8ex plus .35ex minus .2ex}{0.55ex plus .1ex}
+
+  \titleformat{\subsubsection}
+    {\Needspace{3\baselineskip}\normalfont\ctufitModernHeadingFont\normalsize\itshape\color{ctufitModernBlack}}
+    {\normalfont\sffamily\bfseries\color{ctufitModernBlack}\thesubsubsection}
+    {0.75em}
+    {}
+  \titlespacing*{\subsubsection}{0pt}{1.5ex plus .25ex minus .15ex}{0.35ex plus .1ex}
+
+  \ifnum\@ctufitsecdepth=4
+    \titleformat{\paragraph}[runin]
+      {\normalfont\ctufitModernHeadingFont\normalsize\bfseries\color{ctufitModernBlack}}
+      {\normalfont\sffamily\bfseries\color{ctufitModernBlack}\theparagraph}
+      {0.75em}
+      {}
+      [.]
+    \titlespacing*{\paragraph}{0pt}{1.4ex plus .2ex minus .2ex}{0.8em}
+  \fi
+}
+
+
+\providecommand{\appendixinit}{}
+\renewcommand{\appendixinit}{%
+  \ifctufitModernOriginalChapters
+    \titleformat{name=\chapter}[display]
+      {\LARGE\bfseries\raggedleft}
+      {%
+        \textcolor{ctufitModernOriginalChapterDots}{%
+          {\titlerule*[1pc]{\rule{0.25em}{0.25em}}}%
+        }%
+        \hspace{0.5ex}%
+        \color{ctufitModernBlack}\appendixname~\thechapter%
+      }
+      {-0.3cm}
+      {\color{ctufitModernOriginalChapterTitle}\Huge\vskip 0.5cm}
+      [\vskip 1cm]
+    \titlespacing*{\chapter}{0pt}{50pt}{40pt}
+  \else
+    \titleformat{name=\chapter}[display]
+      {\normalfont}
+      {\ctufitModernChapterMark{\appendixname}{\thechapter}}
+      {\ifctufitModernChapterLine\ctufitModernLineChapterTitleGap\else\ctufitModernChapterMarkGap\fi}
+      {\ctufitModernChapterTitleStyle}
+      [\ctufitModernChapterTitleRule]
+    \titlespacing*{\chapter}{0pt}{\ctufitModernChapterBeforeSkip}{0pt}
+  \fi
+}
+
+
+% ------------------------------------------------------------
+% Lists
+% ------------------------------------------------------------
+
+\setlist{itemsep=0.18em,topsep=0.35em,parsep=0pt,partopsep=0pt}
+\setlist[itemize,1]{label={\textcolor{ctufitModernBullet}{\textbullet}},leftmargin=1.6em}
+\setlist[itemize,2]{label={\textcolor{ctufitModernBullet}{--}},leftmargin=1.8em}
+\setlist[itemize,3]{label={\textcolor{ctufitModernBullet}{\textperiodcentered}},leftmargin=1.8em}
+\setlist[enumerate]{leftmargin=1.8em,labelsep=0.6em}
+\setlist[description]{font=\bfseries\color{ctufitModernBlack},leftmargin=1.8em,style=nextline}
+
+% Override original class labels too; otherwise some contexts keep blue blocks.
+\renewcommand\labelitemi{\textcolor{ctufitModernBullet}{\textbullet}}
+\renewcommand\labelitemii{\textcolor{ctufitModernBullet}{--}}
+\renewcommand\labelitemiii{\textcolor{ctufitModernBullet}{\textperiodcentered}}
+\renewcommand\labelitemiv{\textcolor{ctufitModernBullet}{\textperiodcentered}}
+
+\renewenvironment{quote}
+  {\list{}{\leftmargin=2.2em\rightmargin=2.2em}%
+   \item\relax\small\itshape\color{ctufitModernGray}}
+  {\endlist}
+
+% ------------------------------------------------------------
+% Conditional lists
+% ------------------------------------------------------------
+% They print a list only when the document actually contains that content.
+% If printed, each list starts on a new page.
+%
+% IMPORTANT:
+% LaTeX detects whether figures, tables, listings or algorithms exist
+% through information written to the .aux file. This means the usual
+% repeated compilation is required. If you add the first figure/table/code
+% listing, the corresponding list may appear only after the next LaTeX run.
+% If you remove the last figure/table/code listing, the corresponding list
+% may disappear only after one additional LaTeX run.
+
+\newcommand{\ctufitModernMarkFigureUsed}{\gdef\ctufitModernHasFigure{}}
+\newcommand{\ctufitModernMarkTableUsed}{\gdef\ctufitModernHasTable{}}
+\newcommand{\ctufitModernMarkListingUsed}{\gdef\ctufitModernHasListing{}}
+\newcommand{\ctufitModernMarkAlgorithmUsed}{\gdef\ctufitModernHasAlgorithm{}}
+
+\AtEndEnvironment{figure}{\ctufitModernMarkFigureUsed}
+\AtEndEnvironment{table}{\ctufitModernMarkTableUsed}
+
+\AtBeginDocument{%
+  \@ifpackageloaded{listings}{%
+    \AtEndEnvironment{lstlisting}{\ctufitModernMarkListingUsed}%
+  }{}%
+  \@ifpackageloaded{minted}{%
+    \AtEndEnvironment{listing}{\ctufitModernMarkListingUsed}%
+  }{}%
+  \@ifpackageloaded{algorithm}{%
+    \AtEndEnvironment{algorithm}{\ctufitModernMarkAlgorithmUsed}%
+  }{}%
+}
+
+\AtEndDocument{%
+  \ifdefined\ctufitModernHasFigure \label{ctufitmodern:figure-used}\fi
+  \ifdefined\ctufitModernHasTable \label{ctufitmodern:table-used}\fi
+  \ifdefined\ctufitModernHasListing \label{ctufitmodern:listing-used}\fi
+  \ifdefined\ctufitModernHasAlgorithm \label{ctufitmodern:algorithm-used}\fi
+}
+
+\NewDocumentCommand{\ctufitmodernlistoffigures}{}{%
+  \@ifundefined{r@ctufitmodern:figure-used}{}{\clearpage\listoffigures}%
+}
+\NewDocumentCommand{\ctufitmodernlistoftables}{}{%
+  \@ifundefined{r@ctufitmodern:table-used}{}{\clearpage\listoftables}%
+}
+\NewDocumentCommand{\ctufitmodernlistoflistings}{}{%
+  \@ifundefined{r@ctufitmodern:listing-used}{}{\clearpage\@ifundefined{thectufitlistingscommand}{}{\thectufitlistingscommand{}}}%
+}
+\NewDocumentCommand{\ctufitmodernlistofalgorithms}{}{%
+  \@ifundefined{r@ctufitmodern:algorithm-used}{}{\clearpage\@ifundefined{thectufitlistofalgorithmscommand}{}{\thectufitlistofalgorithmscommand{}}}%
+}
+\NewDocumentCommand{\ctufitmodernprintlists}{}{%
+  \ctufitmodernlistoffigures
+  \ctufitmodernlistoftables
+  \ctufitmodernlistoflistings
+  \ctufitmodernlistofalgorithms
+}
+
+% ------------------------------------------------------------
+% Chapter abstract / notes / examples
+% ------------------------------------------------------------
+
+% The official ctufit-thesis class already defines chapterabstract.
+% Renew it when it exists; define it only as a fallback.
+\@ifundefined{chapterabstract}{%
+  \NewDocumentEnvironment{chapterabstract}{}%
+    {\par\vspace{-0.2em}\begin{quote}\small\itshape\color{ctufitModernGray}}%
+    {\end{quote}\vspace{0.8em}\par\@afterindentfalse\@afterheading}%
+}{%
+  \RenewDocumentEnvironment{chapterabstract}{}%
+    {\par\vspace{-0.2em}\begin{quote}\small\itshape\color{ctufitModernGray}}%
+    {\end{quote}\vspace{0.8em}\par\@afterindentfalse\@afterheading}%
+}
+
+\NewDocumentEnvironment{ctunote}{O{\ctufitModernLabelNote}}{%
+  \par\vspace{0.9em}%
+  \noindent
+  \begin{minipage}{\textwidth}
+    \noindent
+    \begin{tabular}{@{}p{0.018\textwidth}@{\hspace{0.9em}}p{0.925\textwidth}@{}}
+      {\color{ctufitModernBlack}\vrule width 0.7pt} &
+      \begin{minipage}[t]{\linewidth}
+        {\sffamily\bfseries\color{ctufitModernBlack}#1}\par
+        \vspace{0.25em}
+        \small
+}{%
+      \end{minipage}
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{0.9em}%
+}
+
+\NewDocumentEnvironment{ctuwarning}{O{\ctufitModernLabelWarning}}{%
+  \par\vspace{0.9em}%
+  \noindent
+  \begin{minipage}{\textwidth}
+    \noindent
+    \begin{tabular}{@{}p{0.018\textwidth}@{\hspace{0.9em}}p{0.925\textwidth}@{}}
+      {\color{ctufitModernBlack}\vrule width 1.2pt} &
+      \begin{minipage}[t]{\linewidth}
+        {\sffamily\bfseries\color{ctufitModernBlack}#1}\par
+        \vspace{0.25em}
+        \small
+}{%
+      \end{minipage}
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{0.9em}%
+}
+
+\NewDocumentEnvironment{ctuexample}{O{\ctufitModernLabelExample}}{%
+  \par\vspace{0.9em}%
+  \noindent{\color{ctufitModernLightGray}\rule{\textwidth}{0.4pt}}\par
+  \vspace{0.45em}%
+  \noindent{\sffamily\bfseries\color{ctufitModernBlack}#1}\par
+  \vspace{0.25em}%
+  \begingroup
+  \small
+  \setlength{\leftskip}{1.2em}%
+  \setlength{\rightskip}{1.2em}%
+  \noindent\ignorespaces
+}{%
+  \par
+  \endgroup
+  \vspace{0.45em}%
+  \noindent{\color{ctufitModernLightGray}\rule{\textwidth}{0.4pt}}%
+  \par\vspace{0.9em}%
+}
+
+% ------------------------------------------------------------
+% Abbreviations / experiments
+% ------------------------------------------------------------
+
+\NewDocumentEnvironment{abbreviationlist}{O{0.22\textwidth}}{%
+  \par\vspace{0.4em}%
+  \renewcommand{\arraystretch}{1.18}%
+  \begin{tabular}{@{}>{\sffamily\bfseries\raggedleft\arraybackslash}p{#1}@{\hspace{1.2em}}p{\dimexpr\textwidth-#1-1.2em\relax}@{}}%
+}{%
+  \end{tabular}%
+  \par\vspace{0.4em}%
+}
+\NewDocumentCommand{\abbr}{m m}{#1 & #2\\}
+\NewDocumentCommand{\ctufitmodernabbreviationschapter}{}{\chapter{\ctufitModernLabelAbbreviations}}
+
+\NewDocumentEnvironment{ctuexperiment}{O{\ctufitModernLabelExperiment}}{%
+  \par\vspace{1.0em}%
+  \noindent{\color{ctufitModernBlack}\rule{\textwidth}{0.55pt}}\par
+  \vspace{0.45em}%
+  \noindent{\sffamily\bfseries\color{ctufitModernBlack}#1}\par
+  \vspace{0.35em}%
+  \begingroup
+  \small
+  \setlength{\parindent}{0pt}%
+  \ignorespaces
+}{%
+  \par
+  \endgroup
+  \vspace{0.45em}%
+  \noindent{\color{ctufitModernLightGray}\rule{\textwidth}{0.45pt}}%
+  \par\vspace{1.0em}%
+}
+\NewDocumentCommand{\experimentitem}{m m}{%
+  \noindent{\sffamily\bfseries\color{ctufitModernBlack}#1}\quad #2\par
+}
+
+\NewDocumentEnvironment{metricstable}{O{\textwidth}}{%
+  \par\vspace{0.6em}%
+  \small
+  \begin{tabular}{@{}p{0.22\textwidth}p{0.16\textwidth}p{0.54\textwidth}@{}}%
+    \toprule
+    \ctufitModernLabelMetric & \ctufitModernLabelValue & \ctufitModernLabelInterpretation\\
+    \midrule
+}{%
+    \bottomrule
+  \end{tabular}%
+  \par\vspace{0.6em}%
+}
+\NewDocumentCommand{\metric}{m m m}{#1 & #2 & #3\\}
+
+\NewDocumentEnvironment{cturesult}{O{\ctufitModernLabelResult}}{%
+  \par\vspace{0.9em}%
+  \noindent
+  \begin{minipage}{\textwidth}
+    \noindent
+    \begin{tabular}{@{}p{0.018\textwidth}@{\hspace{0.9em}}p{0.925\textwidth}@{}}
+      {\color{ctufitModernBlack}\vrule width 0.9pt} &
+      \begin{minipage}[t]{\linewidth}
+        {\sffamily\bfseries\color{ctufitModernBlack}#1}\par
+        \vspace{0.25em}
+        \small
+}{%
+      \end{minipage}
+    \end{tabular}
+  \end{minipage}
+  \par\vspace{0.9em}%
+}
+
+% ------------------------------------------------------------
+% Footnotes
+% ------------------------------------------------------------
+
+\renewcommand{\footnoterule}{%
+  \kern -3pt
+  {\color{ctufitModernLightGray}\hrule width 32mm height 0.35pt}
+  \kern 4pt
+}
+\renewcommand{\thefootnote}{\arabic{footnote}}
+
+
+% ------------------------------------------------------------
+% Inline code, paths and keyword chips
+% ------------------------------------------------------------
+% Inspired by programming-heavy theses: short identifiers, file names,
+% class names and important technical terms are often easier to scan when
+% they are visually distinct from prose.
+%
+% \codehl{PlayerController}      inline code chip
+% \pathhl{src/world/chunk.cpp}   file/path chip
+% \keywordhl{voxel engine}       highlighted key term
+% \keywordchip{Unity}            chip for keyword lists
+%
+% With option codechips the macros use a soft background.
+% With option plaincodechips they degrade to quieter text-only formatting.
+
+\DeclareRobustCommand{\ctufitModernDetok}[1]{\detokenize{#1}}
+
+\DeclareRobustCommand{\codehl}[1]{%
+  \allowbreak
+  \ifctufitModernCodeChips
+    \begingroup
+      \setlength{\fboxsep}{1pt}%
+      \colorbox{codebg}{%
+        \hspace*{2pt}\vphantom{Ay}\texttt{\ctufitModernDetok{#1}}\hspace*{2pt}%
+      }%
+    \endgroup
+  \else
+    \texttt{\ctufitModernDetok{#1}}%
+  \fi
+  \nobreak\hskip0pt\relax
+}
+
+\DeclareRobustCommand{\pathhl}[1]{%
+  \allowbreak
+  \ifctufitModernCodeChips
+    \begingroup
+      \setlength{\fboxsep}{1pt}%
+      \colorbox{codebg}{%
+        \hspace*{2pt}\vphantom{Ay}\texttt{\ctufitModernDetok{#1}}\hspace*{2pt}%
+      }%
+    \endgroup
+  \else
+    \texttt{\ctufitModernDetok{#1}}%
+  \fi
+  \nobreak\hskip0pt\relax
+}
+
+\DeclareRobustCommand{\keywordhl}[1]{%
+  \allowbreak
+  \ifctufitModernCodeChips
+    \begingroup
+      \setlength{\fboxsep}{1.2pt}%
+      \colorbox{keywordbg}{%
+        \hspace*{2pt}\vphantom{Ay}{\sffamily\bfseries\footnotesize\textcolor{keywordfg}{#1}}\hspace*{2pt}%
+      }%
+    \endgroup
+  \else
+    {\sffamily\bfseries #1}%
+  \fi
+  \nobreak\hskip0pt\relax
+}
+
+\DeclareRobustCommand{\keyterm}[1]{\keywordhl{#1}}
+\DeclareRobustCommand{\keywordchip}[1]{\keywordhl{#1}\hspace{0.25em}}
+
+\NewDocumentEnvironment{keywordchips}{}{%
+  \par\vspace{0.45em}%
+  \noindent\begingroup
+  \setlength{\parindent}{0pt}%
+  \small
+}{%
+  \par\endgroup
+  \vspace{0.45em}%
+}
+
+% Compact terminal/code-output block. Requires listings for syntax handling,
+% but is defined gracefully: without listings it falls back to a verbatim-like
+% error message via the existing ctucode infrastructure.
+\AtBeginDocument{%
+  \@ifpackageloaded{listings}{%
+    \lstdefinestyle{ctufitModernTerminal}{%
+      basicstyle=\small\ttfamily,
+      backgroundcolor=\color{terminalbg},
+      frame=single,
+      framerule=0.35pt,
+      rulecolor=\color{ctufitModernLightGray},
+      xleftmargin=1em,
+      xrightmargin=1em,
+      framesep=0.65em,
+      breaklines=true,
+      showstringspaces=false,
+      columns=fullflexible
+    }%
+    \lstnewenvironment{ctuterminal}[1][]{%
+      \ctufitModernMarkListingUsed
+      \lstset{style=ctufitModernTerminal,#1}%
+    }{}%
+  }{%
+    \NewDocumentEnvironment{ctuterminal}{O{}}{%
+      \PackageError{ctufit-thesis-modern-clean-v30}
+        {Environment ctuterminal requires package listings}
+        {Add \string\usepackage{listings} before \string\begin{document}.}%
+    }{}%
+  }%
+}
+
+
+
+% ------------------------------------------------------------
+% Fancy programming code blocks
+% ------------------------------------------------------------
+% This provides a thesis-friendly code environment inspired by programming
+% theses with stronger code typography: soft background, line numbers,
+% syntax colours, and a source-file marker.
+%
+% Usage:
+%   \begin{codeblock}{Caption}{lst:label}
+%   ...
+%   \end{codeblock}
+%
+% Optional listings settings can be passed as the first optional argument:
+%   \begin{codeblock}[language=Java,emph={MyClass,myMethod}]{Caption}{lst:label}
+%   ...
+%   \end{codeblock}
+%
+% The canonical environment is \ctucodeblock. If \codeblock is not already
+% defined by the thesis, it is aliased to \ctucodeblock for compatibility
+% with existing student templates.
+
+\newcommand{\ctufitModernCodeFileLabel}{\ctufitModernLangText{Soubor}{File}{Súbor}}
+
+\NewDocumentCommand{\codefile}{m}{%
+  \par\vspace{-0.25em}%
+  \noindent{%
+    \small\sffamily\bfseries
+    \textcolor{ctufitModernFancyCodeKeyword}{\rule{0.55em}{0.55em}}%
+    \hspace{0.55em}%
+    \ctufitModernCodeFileLabel\space
+    \texttt{\detokenize{#1}}%
+  }%
+  \par\vspace{0.65em}%
+}
+
+\AtBeginDocument{%
+  \@ifpackageloaded{listings}{%
+    \lstdefinelanguage{ModernCpp}{%
+      language=C++,
+      morekeywords={override,final,nullptr,constexpr,noexcept,concept,requires,co_await,co_return,co_yield},
+      morekeywords=[2]{bool,char,int,long,float,double,void,size_t,uint32_t,uint64_t,std,string,vector,map,unordered_map,unique_ptr,shared_ptr,optional},
+      sensitive=true,
+      morecomment=[l]{//},
+      morecomment=[s]{/*}{*/},
+      morestring=[b]",
+      morestring=[b]'
+    }%
+
+    \lstdefinestyle{ctufitModernFancyCode}{%
+      language=ModernCpp,
+      basicstyle=\footnotesize\ttfamily,
+      numbers=left,
+      numberstyle=\scriptsize\sffamily\color{ctufitModernFancyCodeNumber},
+      numbersep=0.8em,
+      stepnumber=1,
+      backgroundcolor=\color{ctufitModernFancyCodeBg},
+      frame=single,
+      framerule=0pt,
+      rulecolor=\color{ctufitModernFancyCodeFrame},
+      framesep=0.65em,
+      xleftmargin=2.9em,
+      xrightmargin=0.8em,
+      framexleftmargin=2.35em,
+      captionpos=t,
+      abovecaptionskip=0.35em,
+      belowcaptionskip=0.35em,
+      breaklines=true,
+      breakatwhitespace=false,
+      showstringspaces=false,
+      keepspaces=true,
+      columns=fullflexible,
+      tabsize=4,
+      keywordstyle=\bfseries\color{ctufitModernFancyCodeKeyword},
+      keywordstyle=[2]\color{ctufitModernFancyCodeType},
+      commentstyle=\itshape\color{ctufitModernFancyCodeComment},
+      stringstyle=\color{ctufitModernFancyCodeString},
+      emphstyle=\color{ctufitModernFancyCodeEntity},
+      emphstyle=[2]\bfseries\color{ctufitModernFancyCodeEntity}
+    }%
+
+    \lstdefinestyle{ctufitModernPlainCodeBlock}{%
+      style=ctufitModernListing,
+      numbers=left,
+      numberstyle=\scriptsize\sffamily\color{ctufitModernGray},
+      numbersep=0.8em,
+      captionpos=t,
+      xleftmargin=2.9em,
+      framexleftmargin=2.35em
+    }%
+
+    \lstnewenvironment{ctucodeblock}[3][]{%
+      \ctufitModernMarkListingUsed
+      \ifctufitModernFancyCodeBlocks
+        \lstset{style=ctufitModernFancyCode,caption={##2},label={##3},##1}%
+      \else
+        \lstset{style=ctufitModernPlainCodeBlock,caption={##2},label={##3},##1}%
+      \fi
+    }{}%
+
+    \ifcsname codeblock\endcsname
+      \PackageWarning{ctufit-thesis-modern-clean-v30}
+        {Environment codeblock is already defined. Keeping the existing definition; use ctucodeblock for the modern version}%
+    \else
+      \let\codeblock\ctucodeblock
+      \let\endcodeblock\endctucodeblock
+    \fi
+  }{%
+    \PackageWarning{ctufit-thesis-modern-clean-v30}
+      {Fancy code blocks require listings. Add \string\usepackage{listings} before \string\begin{document}}%
+  }%
+}
+
+
+% ------------------------------------------------------------
+% Listings / minted
+% ------------------------------------------------------------
+
+\AtBeginDocument{%
+  \@ifpackageloaded{listings}{%
+    \ifctufitModernCodeColor
+      \lstdefinestyle{ctufitModernListing}{%
+        basicstyle=\small\ttfamily,
+        keywordstyle=\bfseries\color{ctufitModernBlue},
+        commentstyle=\itshape\color{ctufitModernCodeComment},
+        stringstyle=\color{ctufitModernCodeString},
+        backgroundcolor=\color{ctufitModernVeryLightGray},
+        frame=single,
+        framerule=0.35pt,
+        rulecolor=\color{ctufitModernLightGray},
+        xleftmargin=1em,
+        xrightmargin=1em,
+        framesep=0.65em,
+        breaklines=true,
+        showstringspaces=false,
+        tabsize=2
+      }%
+    \else
+      \lstdefinestyle{ctufitModernListing}{%
+        basicstyle=\small\ttfamily,
+        keywordstyle=\bfseries\color{ctufitModernBlack},
+        commentstyle=\itshape\color{ctufitModernGray},
+        stringstyle=\color{ctufitModernBlack},
+        backgroundcolor=\color{ctufitModernVeryLightGray},
+        frame=single,
+        framerule=0.35pt,
+        rulecolor=\color{ctufitModernLightGray},
+        xleftmargin=1em,
+        xrightmargin=1em,
+        framesep=0.65em,
+        breaklines=true,
+        showstringspaces=false,
+        tabsize=2
+      }%
+    \fi
+    \lstset{style=ctufitModernListing}%
+    \lstnewenvironment{ctucode}[1][]{%
+      \ctufitModernMarkListingUsed
+      \lstset{style=ctufitModernListing,#1}%
+    }{}%
+  }{%
+    \NewDocumentEnvironment{ctucode}{O{}}{%
+      \PackageError{ctufit-thesis-modern-clean-v30}
+        {Environment ctucode requires package listings}
+        {Add \string\usepackage{listings} before \string\begin{document}.}%
+    }{}%
+  }%
+  \@ifpackageloaded{minted}{%
+    \ifctufitModernCodeColor
+      \usemintedstyle{friendly}%
+    \else
+      \usemintedstyle{bw}%
+    \fi
+    \setminted{fontsize=\small,breaklines=true,frame=single,framesep=2mm,bgcolor=ctufitModernVeryLightGray}%
+    \setmintedinline{bgcolor={}}%
+  }{}%
+  \@ifpackageloaded{biblatex}{%
+    \AtBeginBibliography{\small}%
+    \setlength{\bibitemsep}{0.45em}%
+    \setlength{\bibhang}{1.4em}%
+  }{}%
+}
+
+
+% ------------------------------------------------------------
+% Table of contents depth presets
+% ------------------------------------------------------------
+% Options:
+%   tocsection       -> show chapters and sections in ToC
+%   tocsubsection    -> show chapters, sections and subsections in ToC
+%   tocsubsubsection -> show also subsubsections in ToC
+\AtBeginDocument{%
+  \ifx\ctufitModernTocDepthOption\empty
+    % no explicit ToC-depth profile selected
+  \else
+    \setcounter{tocdepth}{\ctufitModernTocDepthOption}%
+    \ifcsname resumeTOCentries\endcsname
+      \renewcommand{\resumeTOCentries}{%
+        \addtocontents{toc}{\protect\setcounter{tocdepth}{\ctufitModernTocDepthOption}}%
+      }%
+    \fi
+  \fi
+}
+
+% ------------------------------------------------------------
+% Clean table of contents
+% ------------------------------------------------------------
+
+\ifctufitModernCleanToc
+  \@ifundefined{l@chapter}{}{%
+    \renewcommand*{\l@chapter}[2]{%
+      \ifnum \c@tocdepth >\m@ne
+        \addpenalty{-\@highpenalty}%
+        \vskip 0.85em \@plus\p@
+        \setlength\@tempdima{1.5em}%
+        \begingroup
+          \parindent \z@
+          \rightskip \@pnumwidth
+          \parfillskip -\@pnumwidth
+          \leavevmode
+          \bfseries
+          \advance\leftskip\@tempdima
+          \hskip -\leftskip
+          \textcolor{ctufitModernBlack}{#1}\nobreak
+          \leaders\hbox{$\m@th \mkern \@dotsep mu\hbox{.}\mkern \@dotsep mu$}\hfill
+          \nobreak\hb@xt@\@pnumwidth{\hss\textcolor{ctufitModernBlack}{#2}}%
+          \par
+          \penalty\@highpenalty
+        \endgroup
+      \fi
+    }%
+  }%
+\fi
+
+% ------------------------------------------------------------
+% Headers and footers
+% ------------------------------------------------------------
+
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\headrule}{%
+  \hbox to\headwidth{\color{ctufitModernLightGray}\leaders\hrule height \headrulewidth\hfill}%
+}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{24pt}
+
+\if@twoside
+  \fancyhead[LE,RO]{\small\sffamily\color{ctufitModernGray}\thepage}
+  \fancyhead[RE]{\small\sffamily\color{ctufitModernGray}\nouppercase{\leftmark}}
+  \fancyhead[LO]{\small\sffamily\color{ctufitModernGray}\nouppercase{\rightmark}}
+\else
+  \fancyhead[L]{\small\sffamily\color{ctufitModernGray}\nouppercase{\leftmark}}
+  \fancyhead[R]{\small\sffamily\color{ctufitModernGray}\thepage}
+\fi
+
+\ifctufitModernDraft
+  \fancyfoot[C]{\scriptsize\sffamily\color{ctufitModernGray}DRAFT -- \today}
+\fi
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \if@twoside
+    \fancyfoot[LE,RO]{\small\sffamily\color{ctufitModernGray}\thepage}%
+  \else
+    \fancyfoot[C]{\small\sffamily\color{ctufitModernGray}\thepage}%
+  \fi
+  \ifctufitModernDraft
+    \fancyfoot[C]{\scriptsize\sffamily\color{ctufitModernGray}DRAFT -- \today}%
+  \fi
+}
+
+% ------------------------------------------------------------
+% Hyperlinks
+% ------------------------------------------------------------
+
+\AtBeginDocument{%
+  \@ifpackageloaded{hyperref}{%
+    \ifctufitModernScreen
+      \hypersetup{linkcolor=ctufitModernBlack,citecolor=ctufitModernBlack,urlcolor=ctufitModernBlue,filecolor=ctufitModernBlack}%
+    \else
+      \hypersetup{linkcolor=ctufitModernBlack,citecolor=ctufitModernBlack,urlcolor=ctufitModernBlack,filecolor=ctufitModernBlack}%
+    \fi
+  }{}%
+}
+
+% ------------------------------------------------------------
+% Wide visual helpers
+% ------------------------------------------------------------
+
+\newlength{\ctufitwidevisualwidth}
+\setlength{\ctufitwidevisualwidth}{\dimexpr\textwidth+10mm\relax}
+
+\NewDocumentEnvironment{widevisual}{}{%
+  \begin{center}
+  \begin{minipage}{\ctufitwidevisualwidth}
+  \centering
+}{%
+  \end{minipage}
+  \end{center}
+}
+
+% ------------------------------------------------------------
+% Margin notes and margin figures
+% ------------------------------------------------------------
+% Use together:
+%   marginnotes,sidenotes
+%
+% Without marginnotes, the commands degrade safely.
+
+\newcommand{\ctufitModernMarginWarning}{%
+  \PackageWarning{ctufit-thesis-modern-clean-v30}
+    {Margin note command used without marginnotes layout. Falling back to inline/footnote output}%
+}
+
+\NewDocumentCommand{\sidenote}{m}{%
+  \ifctufitModernSideNotes
+    \ifctufitModernMarginNotes
+      \marginnote{\raggedright\footnotesize\color{ctufitModernGray}#1}%
+    \else
+      \ctufitModernMarginWarning
+      \footnote{#1}%
+    \fi
+  \else
+    \footnote{#1}%
+  \fi
+}
+
+\NewDocumentCommand{\marginnoteplain}{m}{%
+  \ifctufitModernSideNotes
+    \ifctufitModernMarginNotes
+      \marginnote{\raggedright\footnotesize\color{ctufitModernGray}#1}%
+    \else
+      \ctufitModernMarginWarning
+      {\footnotesize\color{ctufitModernGray}#1}%
+    \fi
+  \else
+    {\footnotesize\color{ctufitModernGray}#1}%
+  \fi
+}
+
+\NewDocumentCommand{\marginfigure}{O{\marginparwidth} m m o}{%
+  \ifctufitModernSideNotes
+    \ifctufitModernMarginNotes
+      \ctufitModernMarkFigureUsed
+      \marginnote{%
+        \begin{minipage}{\marginparwidth}
+          \centering
+          \includegraphics[width=#1]{#2}%
+          \par\vspace{0.35em}%
+          {\raggedright\footnotesize\color{ctufitModernGray}%
+            \IfValueTF{#4}{#4}{#3}\par}%
+        \end{minipage}%
+      }%
+    \else
+      \ctufitModernMarginWarning
+      \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.55\textwidth]{#2}%
+        \caption[#3]{\IfValueTF{#4}{#4}{#3}}%
+      \end{figure}%
+    \fi
+  \else
+    \begin{figure}[htbp]
+      \centering
+      \includegraphics[width=0.55\textwidth]{#2}%
+      \caption[#3]{\IfValueTF{#4}{#4}{#3}}%
+    \end{figure}%
+  \fi
+}
+
+
+% ------------------------------------------------------------
+% Figure helpers for image-heavy theses
+% ------------------------------------------------------------
+% All helpers have a short caption argument for the List of Figures.
+% They are defined with renew-if-present logic to avoid duplicate-definition
+% errors when an older helper was already loaded.
+
+\@ifundefined{widefigure}{%
+  \NewDocumentCommand{\widefigure}{O{\ctufitwidevisualwidth} O{0.70\textheight} m m o}{%
+    \begin{figure}[htbp]
+      \centering
+      \makebox[\textwidth][c]{\includegraphics[width=#1,height=#2,keepaspectratio]{#3}}%
+      \caption[#4]{\IfValueTF{#5}{#5}{#4}}%
+    \end{figure}%
+  }%
+}{%
+  \RenewDocumentCommand{\widefigure}{O{\ctufitwidevisualwidth} O{0.70\textheight} m m o}{%
+    \begin{figure}[htbp]
+      \centering
+      \makebox[\textwidth][c]{\includegraphics[width=#1,height=#2,keepaspectratio]{#3}}%
+      \caption[#4]{\IfValueTF{#5}{#5}{#4}}%
+    \end{figure}%
+  }%
+}
+
+\@ifundefined{fullpagefigure}{%
+  \NewDocumentCommand{\fullpagefigure}{O{\textwidth} O{0.86\textheight} m m o}{%
+    \clearpage
+    \thispagestyle{empty}%
+    \begingroup
+    \setlength{\parindent}{0pt}%
+    \vspace*{\fill}%
+    \begin{center}
+      \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+      \par\vspace{0.75em}%
+      \begin{minipage}{0.92\textwidth}
+        \captionof{figure}[#4]{\IfValueTF{#5}{#5}{#4}}%
+      \end{minipage}%
+    \end{center}%
+    \vspace*{\fill}%
+    \endgroup
+    \clearpage
+  }%
+}{%
+  \RenewDocumentCommand{\fullpagefigure}{O{\textwidth} O{0.86\textheight} m m o}{%
+    \clearpage
+    \thispagestyle{empty}%
+    \begingroup
+    \setlength{\parindent}{0pt}%
+    \vspace*{\fill}%
+    \begin{center}
+      \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+      \par\vspace{0.75em}%
+      \begin{minipage}{0.92\textwidth}
+        \captionof{figure}[#4]{\IfValueTF{#5}{#5}{#4}}%
+      \end{minipage}%
+    \end{center}%
+    \vspace*{\fill}%
+    \endgroup
+    \clearpage
+  }%
+}
+
+\@ifundefined{fullbleedfigure}{%
+  
+% Full-bleed caption tuning.
+% The caption is intentionally narrower than the page. In margin-note layouts
+% the main text block can be optically off-centre, so an overly wide white
+% caption slab can visually stick out on one side.
+\newlength{\ctufitModernFullBleedCaptionWidth}
+\newlength{\ctufitModernFullBleedCaptionPadding}
+\setlength{\ctufitModernFullBleedCaptionWidth}{0.66\paperwidth}
+\setlength{\ctufitModernFullBleedCaptionPadding}{2.2mm}
+
+\NewDocumentCommand{\ctufitmodernfullbleedcaptionwidth}{m}{%
+  \setlength{\ctufitModernFullBleedCaptionWidth}{#1}%
+}
+\NewDocumentCommand{\ctufitmodernfullbleedcaptionpadding}{m}{%
+  \setlength{\ctufitModernFullBleedCaptionPadding}{#1}%
+}
+
+
+% Full-bleed image note:
+% This places the graphic from the physical lower-left page corner and scales
+% it to \paperwidth x \paperheight. This intentionally fills the page. For
+% non-A4 aspect ratios prepare/crop the image beforehand to avoid stretching.
+
+\NewDocumentCommand{\fullbleedfigure}{m m o}{%
+    \clearpage
+    \thispagestyle{empty}%
+    \ctufitModernMarkFigureUsed
+    \AddToShipoutPictureBG*{%
+      \AtPageLowerLeft{%
+        \includegraphics[width=\paperwidth,height=\paperheight]{#1}%
+      }%
+    }%
+    \null\vfill
+    \begingroup
+    \setlength{\parindent}{0pt}%
+    \vfill
+    \begin{center}
+      \begingroup
+    \setlength{\fboxsep}{\ctufitModernFullBleedCaptionPadding}%
+    \colorbox{white}{%
+      \begin{minipage}{\ctufitModernFullBleedCaptionWidth}
+        \captionof{figure}[#2]{\IfValueTF{#3}{#3}{#2}}%
+      \end{minipage}%
+    }%
+    \endgroup
+    \end{center}%
+    \vspace*{8mm}%
+    \endgroup
+    \clearpage
+  }%
+}{%
+  \RenewDocumentCommand{\fullbleedfigure}{m m o}{%
+    \clearpage
+    \thispagestyle{empty}%
+    \ctufitModernMarkFigureUsed
+    \AddToShipoutPictureBG*{%
+      \AtPageCenter{%
+        \makebox[0pt][c]{%
+          \includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{#1}%
+        }%
+      }%
+    }%
+    \null\vfill
+    \begingroup
+    \setlength{\parindent}{0pt}%
+    \vfill
+    \begin{center}
+      \colorbox{white}{%
+        \begin{minipage}{0.82\paperwidth}
+          \captionof{figure}[#2]{\IfValueTF{#3}{#3}{#2}}%
+        \end{minipage}%
+      }%
+    \end{center}%
+    \vspace*{8mm}%
+    \endgroup
+    \clearpage
+  }%
+}
+
+\@ifundefined{landscapefigure}{%
+  \NewDocumentCommand{\landscapefigure}{O{0.92\linewidth} O{0.78\textheight} m m o}{%
+    \clearpage
+    \begin{landscape}
+      \thispagestyle{empty}%
+      \vspace*{\fill}
+      \begin{center}
+        \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+        \par\vspace{0.75em}%
+        \begin{minipage}{0.88\linewidth}
+          \captionof{figure}[#4]{\IfValueTF{#5}{#5}{#4}}%
+        \end{minipage}%
+      \end{center}
+      \vspace*{\fill}
+    \end{landscape}
+    \clearpage
+  }%
+}{%
+  \RenewDocumentCommand{\landscapefigure}{O{0.92\linewidth} O{0.78\textheight} m m o}{%
+    \clearpage
+    \begin{landscape}
+      \thispagestyle{empty}%
+      \vspace*{\fill}
+      \begin{center}
+        \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+        \par\vspace{0.75em}%
+        \begin{minipage}{0.88\linewidth}
+          \captionof{figure}[#4]{\IfValueTF{#5}{#5}{#4}}%
+        \end{minipage}%
+      \end{center}
+      \vspace*{\fill}
+    \end{landscape}
+    \clearpage
+  }%
+}
+
+\@ifundefined{screenshotfigure}{%
+  \NewDocumentCommand{\screenshotfigure}{O{0.92\textwidth} m m o}{%
+    \begin{figure}[htbp]
+      \centering
+      \begingroup
+        \setlength{\fboxsep}{0pt}%
+        \setlength{\fboxrule}{0.35pt}%
+        \color{ctufitModernLightGray}%
+        \fbox{\includegraphics[width=#1]{#2}}%
+      \endgroup
+      \caption[#3]{\IfValueTF{#4}{#4}{#3}}%
+    \end{figure}%
+  }%
+}{%
+  \RenewDocumentCommand{\screenshotfigure}{O{0.92\textwidth} m m o}{%
+    \begin{figure}[htbp]
+      \centering
+      \begingroup
+        \setlength{\fboxsep}{0pt}%
+        \setlength{\fboxrule}{0.35pt}%
+        \color{ctufitModernLightGray}%
+        \fbox{\includegraphics[width=#1]{#2}}%
+      \endgroup
+      \caption[#3]{\IfValueTF{#4}{#4}{#3}}%
+    \end{figure}%
+  }%
+}
+
+% ------------------------------------------------------------
+% Chapter opening visuals
+% ------------------------------------------------------------
+
+\NewDocumentCommand{\chapteropeningimage}{O{\textwidth} O{0.32\textheight} m m o}{%
+  \ctufitModernMarkFigureUsed
+  \par\nobreak
+  \begin{center}
+    \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+    \par\vspace{0.45em}%
+    \captionof{figure}[#4]{\IfValueTF{#5}{#5}{#4}}%
+  \end{center}
+  \vspace{1.0em}%
+}
+
+\NewDocumentCommand{\chapteropeningfigure}{O{\textwidth} O{0.32\textheight} m m o}{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+    \caption[#4]{\IfValueTF{#5}{#5}{#4}}%
+  \end{figure}
+}
+
+\NewDocumentCommand{\chaptermotto}{m o}{%
+  \begin{flushright}
+    \begin{minipage}{0.62\textwidth}
+      \raggedright
+      \small\itshape\color{ctufitModernGray}#1%
+      \IfValueT{#2}{%
+        \par\vspace{0.4em}%
+        {\normalfont\sffamily\footnotesize\color{ctufitModernMidGray}#2}%
+      }%
+    \end{minipage}
+  \end{flushright}
+  \vspace{1.2em}
+}
+
+\NewDocumentCommand{\chapteropener}{O{\textwidth} O{0.32\textheight} m m m o}{%
+  \ctufitModernMarkFigureUsed
+  \par\nobreak
+  \begin{center}
+    \includegraphics[width=#1,height=#2,keepaspectratio]{#3}%
+    \par\vspace{0.45em}%
+    \captionof{figure}[#4]{#4}%
+  \end{center}
+  \vspace{0.35em}
+  \begin{flushright}
+    \begin{minipage}{0.62\textwidth}
+      \raggedright
+      \small\itshape\color{ctufitModernGray}#5%
+      \IfValueT{#6}{%
+        \par\vspace{0.4em}%
+        {\normalfont\sffamily\footnotesize\color{ctufitModernMidGray}#6}%
+      }%
+    \end{minipage}
+  \end{flushright}
+  \vspace{1.0em}
+}
+
+\makeatother
