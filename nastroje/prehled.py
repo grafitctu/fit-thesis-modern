@@ -5,7 +5,7 @@ import pymupdf as fitz
 from galerie import VARIANTY, GAL, ROOT, ODKAZ, POZNAMKA, ZIP
 from vydani import otisky_vydani
 
-VERZE = "v33.3.0"
+VERZE = "v33.3.1"
 RELEASE = f"{ODKAZ}/releases/download/{VERZE}"
 PROJECT = f"{RELEASE}/Atlas-galerie.zip"
 V = {v.id: v for v in VARIANTY}
@@ -264,7 +264,7 @@ class Katalog:
                 desc = ("Okraje fakultní třídy jsou vlevo 39,5 mm a vpravo 40 mm. Širší okraj zmenší i popisky uvnitř kresby."
                         if i == 2 else "Okraje po 27 mm uvolní pro mapu dalších 25,5 mm. Před tiskem ověřte, že zůstalo dost místa pro vazbu.")
                 self.text(x+24, 612, desc, CW-48, 16, 23)
-                self.label(x+24, 721, "Obrázek 2.2   /   PDF  " + str(k+1), 13, "bold", SUB)
+                self.label(x+24, 721, "Obrázek 2.2   /   PDF  " + str(k+1), 13, "bold", "000000")
             if kind == "notes":
                 k, cut = notes(d)
                 self.draw(i, k, R(x+9, 237, x+CW-9, 466), cut)

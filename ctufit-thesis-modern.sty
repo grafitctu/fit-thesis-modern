@@ -1,5 +1,5 @@
 %% ctufit-thesis-modern.sty
-%% v33.0 -- FIT BP/DP revision of the v32 project (2026-05-02).
+%% v33.3.1 -- FIT BP/DP figures (2026-12-15).
 %% The faculty class stays separate and unmodified. Use XeLaTeX or LuaLaTeX.
 %% Clean modern visual overlay for the official ctufit-thesis class.
 %%
@@ -34,7 +34,7 @@
 %%   ]{ctufit-thesis-modern}
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ctufit-thesis-modern}[2026/12/15 v33.0 clean modern visual overlay for ctufit-thesis]
+\ProvidesPackage{ctufit-thesis-modern}[2026/12/15 v33.3.1 clean modern visual overlay for ctufit-thesis]
 
 % ------------------------------------------------------------
 % Options
@@ -599,6 +599,8 @@
   skip=6pt,
   hypcap=false
 }
+% Keep the figure label and number black, including \captionof{figure}.
+\captionsetup*[figure]{labelfont+={color=black}}
 
 % ------------------------------------------------------------
 % Tables

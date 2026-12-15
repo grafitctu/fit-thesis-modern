@@ -16,7 +16,7 @@ Při přechodu z verze 33.2 nebo starší porovnejte na kopii svůj `main.tex` s
 
 ## Sazba
 
-Oficiální třída `ctufit-thesis.cls` pochází z [FIT 1.8.1](https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX/-/tree/9323c94d57f054bd23875d4f825c8573a763eeb1). Její původní dokumentaci, licenci a historii najdete v souborech `fit/README.md`, `fit/LICENSE` a `fit/changelog.md`. Samostatný doplněk `ctufit-thesis-modern.sty` v33.0 upravuje vzhled BP a DP. Při aktualizaci třídy vždy kontrolujte i změny hlavního vzoru a log.
+Oficiální třída `ctufit-thesis.cls` pochází z [FIT 1.8.1](https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX/-/tree/9323c94d57f054bd23875d4f825c8573a763eeb1). Její původní dokumentaci, licenci a historii najdete v souborech `fit/README.md`, `fit/LICENSE` a `fit/changelog.md`. Samostatný doplněk `ctufit-thesis-modern.sty` v33.3.1 upravuje vzhled BP a DP. Při aktualizaci třídy vždy kontrolujte i změny hlavního vzoru a log.
 
 - Do KOS připravte jednostranné PDF s volbou `oneside`. Pro vazbu použijte `twoside` a změňte `pdfpagelayout=OneColumn` na `pdfpagelayout=TwoPageRight`.
 - Volby `print` a `screen` ovlivňují barvy odkazů. V hlavním souboru je použito `hidelinks`. Pro barevné URL zvolte `screen` a změňte `hidelinks` na `colorlinks=true`.

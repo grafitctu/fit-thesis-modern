@@ -2,6 +2,10 @@
 
 Číslo vydání GRAFIT je nezávislé na verzi fakultní třídy. Gitové značky v30 a v32 zachycují původní soubory stylů z vývojových projektů. Datum importu do Gitu se liší od data v hlavičce původního souboru.
 
+## [v33.3.1](https://github.com/grafitctu/fit-thesis-modern/releases/tag/v33.3.1) · 15. 12. 2026
+
+Označení „Obrázek“ a jeho číslo se sázejí černě i v barevném okolí. Stejnou barvu používá ukázka v návodu a galerie. Pro tuto úpravu ve stávajícím projektu s verzí 33.3.0 stačí aktualizovat `ctufit-thesis-modern.sty`.
+
 ## [v33.3.0](https://github.com/grafitctu/fit-thesis-modern/releases/tag/v33.3.0) · 15. 12. 2026
 
 [Kontrola podle předpisů FIT a ČVUT](PREDPISY.md) rozlišuje požadavky na obsah, doporučení k sazbě a postup u starších zadání. Čistý projekt vkládá celé zadání i podepsané prohlášení z KOS. Prohlášení FIT o použitých zdrojích a licenci se doplňuje samostatně. Na chybějící PDF upozorňují náhradní stránky. Přibyl příklad závěrečného zhodnocení.
