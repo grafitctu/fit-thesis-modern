@@ -1,5 +1,5 @@
 \thispagestyle{empty}\hypertarget{prehled}{}\pdfbookmark[0]{Obsah návodu}{toc}
-{\sffamily\bfseries\color{priliv}GRAFIT\quad / \quad FIT ČVUT\hfill VYDÁNÍ 33.2.0}\par
+{\sffamily\bfseries\color{priliv}GRAFIT\quad / \quad FIT ČVUT\hfill VYDÁNÍ 33.3.0}\par
 {\color{priliv}\rule{\linewidth}{1pt}}\par
 \vspace{7mm}
 {\sffamily\bfseries\fontsize{35}{39}\selectfont LaTeX pro bakalářské\\a diplomové práce\par}
@@ -12,19 +12,19 @@
 \begin{minipage}[t]{.49\linewidth}
 \stit{ZAČÍT S VLASTNÍ PRACÍ}
 \balik{Sablona.zip}{Stáhnout čistou šablonu ZIP}\\
-{\raggedright\small Obsahuje hlavní soubor, krátký vzor kapitoly a místo pro vlastní zadání.\par}
+{\raggedright\small Obsahuje vzor kapitoly, úvodní listy a~přehled předpisů.\par}
 \end{minipage}\hfill
 \begin{minipage}[t]{.47\linewidth}
 \stit{PROHLÉDNOUT PŘÍKLAD}
 \balik{Atlas.pdf}{Otevřít ukázkovou BP}\enspace / \enspace\balik{Atlas.zip}{ZIP}\\
-{\raggedright\small Ukazuje členění na části, velké ilustrace, grafy i vícestránkové tabulky.\par}
+{\raggedright\small Zkrácená ukázka sazby vytvořená pomocí AI. Chybí v ní osobní dokumenty.\par}
 \end{minipage}
 \vfill
 {\color{more}\rule{\linewidth}{.6pt}}\par\vspace{3mm}
 {\sffamily
 \begin{minipage}[t]{.49\linewidth}
 \obsahRadek{02}{start}{První překlad}
-\obsahRadek{03}{udaje}{Titulní údaje a zadání}
+\obsahRadek{03}{udaje}{Titulní údaje a úvodní listy}
 \obsahRadek{04}{struktura}{Kapitoly a vzhled}
 \obsahRadek{05}{obrazky}{Obrázky a popisky}
 \obsahRadek{06}{tabulky}{Tabulky a rovnice}
@@ -35,6 +35,7 @@
 \obsahRadek{09}{kontrola}{Kontrola před odevzdáním}
 \obsahRadek{10}{listy}{Části a velké obrázky}
 \obsahRadek{11}{dlouhe}{Vícestránkové tabulky}
+\obsahRadek{12}{predpisy}{Požadavky FIT a ČVUT}
 \end{minipage}}
 \vfill
 {\sffamily\small\color{kamen}Doplněk GRAFIT k fakultní třídě FIT 1.8.1\hfill XeLaTeX\enspace / \enspace Biber}
@@ -67,35 +68,31 @@ Bez nástroje \soubor{latexmk} spusťte postupně \soubor{xelatex main}, \soubor
 \vfill
 \tip{Další pomoc}{Overleaf popisuje \odkaz{https://docs.overleaf.com/managing-projects-and-files/uploading-a-project}{nahrání projektu} a~\odkaz{https://docs.overleaf.com/troubleshooting-and-support/tex-live}{volbu TeX Live}. V~celém repozitáři se ukázková práce překládá přes \soubor{atlas.tex}.}
 
-\listnavodu{udaje}{03\enspace / \enspace ZAČÁTEK PRÁCE}{Titulní údaje a zadání}
-V~čistém projektu vyhledejte značku \soubor{DOPLNIT}. Projděte hlavní soubor i~složku \soubor{text/}. Abstrakt a~klíčová slova vyplňte česky a~anglicky.
+\listnavodu{udaje}{03\enspace / \enspace ZAČÁTEK PRÁCE}{Titulní údaje a úvodní listy}
+V~čistém projektu projděte značky \soubor{DOPLNIT} v~\soubor{main.tex} i~ve složce \soubor{text/}. Abstrakty a~klíčová slova vyplňte podle \hyperlink{predpisy}{limitů na straně~12}.
 
 \cast{Typ práce a jméno}
-Bakalářská práce používá volbu \soubor{bachelor}. Pro diplomovou práci změňte tuto jedinou volbu na \soubor{master}. Tituly patří k~plnému jménu. Oddělené části jména slouží mimo jiné v~bibliografickém záznamu práce.
+Pro diplomovou práci změňte \soubor{bachelor} na \soubor{master}. Tituly patří k~plnému jménu. Oddělené části jména slouží pro bibliografický záznam práce.
 \begin{kod}
 \documentclass[czech,bachelor,oneside]{ctufit-thesis}
-% Následující údaje upravte v původním bloku metadat.
+% Upravte původní blok údajů v main.tex.
 \ctufittitle{Foreshadowing v level designu}
 \ctufitauthorfull{Atlas I. Náznak}
 \ctufitauthorsurnames{Náznak}
 \ctufitauthorgivennames{Atlas I.}
 \end{kod}
-Doplňte vedoucího, katedru, program, specializaci a~rok obhajoby. Po překladu zkontrolujte název a~autora také ve vlastnostech PDF.
+Doplňte vedoucího, katedru, program a~specializaci. V~definici \verb|\rokVytvoreni| nahraďte \verb|\the\year| pevným rokem vytvoření. Liší-li se rok obhajoby, upravte pro tiráž \verb|\ctufityear| zvlášť.
 
-\cast{Skutečné zadání}
-Z~ProjectsFIT stáhněte zadání v~PDF. Uložte je do hlavní složky jako \soubor{zadani.pdf} a~nahraďte cestu v~již existujícím příkazu. Volba \soubor{pages} níže zahrne všechny stránky.
-\begin{kod}
-\ctufitincludeassignment[pages={1-}]{zadani.pdf}
-\end{kod}
+\cast{Dvě PDF vedle souboru main.tex}
+\krok{1}{zadani.pdf}{Stáhněte podle \odkaz{https://courses.fit.cvut.cz/SZZ/prace/index.html}{pokynů FIT} schválené zadání z~ProjectsFIT a~ověřte shodu s~KOS. Přiložte i~případné změnové listy. Máte-li samostatný soubor \soubor{zmena-zadani.pdf}, odkomentujte jeho vložení v~hlavním souboru.}
+\krok{2}{prohlaseni-kos.pdf}{V~KOS vyplňte a~podepište prohlášení o~samostatnosti a~použití AI. Stáhněte ho jako PDF. Vložte je do projektu pod uvedeným názvem. Při starším zadání si ověřte postup podle \hyperlink{predpisy}{strany~12}.}
 
-\cast{Prohlášení a použití AI}
-Doplňte aktuální znění podle \odkaz{https://courses.fit.cvut.cz/SZZ/prace/licence.html}{pokynů FIT k licencím}. V~prostředí \soubor{declarationpage} vyberte právě jednu odpovídající variantu prohlášení o~AI. Odstraňte u~ní úvodní znak \%, doplňte požadované údaje a~smažte obě kurzívní nápovědy.
+Oba soubory se načtou automaticky včetně všech stran. Zkontrolujte, že z~výsledku zmizely oba pracovní listy a~na jejich místě jsou správné dokumenty.
 
+\cast{Samostatné prohlášení FIT}
+Do prostředí \soubor{declarationpage} místo kurzívní nápovědy vložte úplné znění o~zdrojích a~licenci podle \odkaz{https://courses.fit.cvut.cz/SZZ/prace/licence.html}{pokynů FIT}. V~hlavičce upravte místo a~datum. Licenční variantu vybírejte podle skutečného režimu své práce.
 \vfill
-\cast{Kontrola po vyplnění}
-Ověřte, že se na titulním listu neláme jméno vedoucího uprostřed titulu. Porovnejte český i~anglický abstrakt se zadáním. V~každém stručně uveďte cíl, postup a~hlavní výsledek práce.
-\vfill
-\tip{Pozor při kopírování}{Modelové zadání z~práce Atlase I. Náznaka slouží k~výuce. Pro vlastní úvodní strany použijte čistou šablonu a~\odkaz{https://courses.fit.cvut.cz/SZZ/prace/index.html}{aktuální pokyny FIT}.}
+\tip{Přechod ze starší šablony}{Na kopii porovnejte svůj hlavní soubor s~novým \soubor{main.tex}. Přidejte \soubor{uvod-fit.tex} a~přeneste také nastavení roku a~vložení dokumentů. Samotná aktualizace stylu tyto kroky neprovede.}
 
 \listnavodu{struktura}{04\enspace / \enspace TYPOGRAFIE}{Kapitoly a vzhled}
 První ukázkovou kapitolu najdete v~\soubor{text/text.tex}. Delší práci je vhodné rozdělit po kapitolách. Každá se pak dá upravovat samostatně.

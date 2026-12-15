@@ -2,6 +2,8 @@
 % Překlad v Overleafu pomocí XeLaTeXu a Biberu. Návod je v souboru START.md.
 % Před odevzdáním vyhledejte DOPLNIT a odstraňte ukázky v adresáři text.
 % Pro DP změňte bachelor na master. Pro oboustranný tisk použijte twoside.
+% Čeština je potřebná i pro český abstrakt při volbě slovak.
+\PassOptionsToPackage{czech}{babel}
 \documentclass[czech,bachelor,oneside]{ctufit-thesis}
 
 % Vzhled je soustředěný na tomto místě. Oficiální třída FIT je původní.
@@ -25,21 +27,46 @@
 \ctufitdepartment{Název katedry}
 \ctufitprogram{Informatika}
 \ctufitspecialisation{Název specializace}
-\ctufityear{2027}
+% DOPLNIT rok vytvoření na titulní list. Před odevzdáním jej zadejte číslem.
+\newcommand{\rokVytvoreni}{\the\year}
+% Pokud je rok obhajoby odlišný, zadejte jej pro tiráž zde.
+\ctufityear{\rokVytvoreni}
 \ctufitdeclarationplace{Praze}
-\ctufitdeclarationdate{\today}
+\ctufitdeclarationdate{\textit{DOPLNIT datum}}
+\input{uvod-fit}
 
 % DOPLNIT oba abstrakty a seznamy klíčových slov.
-\ctufitabstractCZE{Uveďte cíl práce, zvolený postup, nejdůležitější výsledek a jeho význam.}
-\ctufitkeywordsCZE{první termín, druhý termín}
-\ctufitabstractENG{State the objective, method, main result and its significance.}
-\ctufitkeywordsENG{first term, second term}
+% Každý abstrakt 150–4000 znaků. Klíčová slova CZ 20–1000 a EN 30–1000 znaků.
+\ctufitabstractCZE{Vlastními slovy popište problém, cíl a postup práce. Uveďte nejdůležitější konkrétní výsledek, způsob jeho ověření a význam pro praxi nebo další výzkum. Před odevzdáním nahraďte celý tento pokyn svým abstraktem.}
+\ctufitkeywordsCZE{oblast práce, použitá metoda, hlavní výsledek}
+\ctufitabstractENG{Describe the problem, your objective and the method you used. Summarise the main result, explain how you evaluated it and state why it matters. Replace these instructions with your own abstract before submission.}
+\ctufitkeywordsENG{research area, method used, main result}
 
 \begin{document}
 \frontmatter\frontmatterinit
 \thispagestyle{empty}\maketitle
-% DOPLNIT skutečné zadání z ProjectsFIT. Nahraďte ukázkové PDF.
-\ctufitincludeassignment[pages={1-}]{example-assignment-include.pdf}
+% DOPLNIT úplné schválené zadání podle pokynů FIT, případně i změnové listy.
+\IfFileExists{zadani.pdf}{%
+  \ctufitincludeassignment[pages=-]{zadani.pdf}%
+}{%
+  \chybejiciList{zadani.pdf}{Zadání práce}{%
+    Stáhněte schválené zadání z~ProjectsFIT. Ověřte jeho shodu s~evidencí
+    v~KOS a~přiložte i~případné změnové listy.}%
+}
+% Je-li změnový list zvlášť, odkomentujte následující příkaz.
+% \includepdf[pages=-]{zmena-zadani.pdf}
+
+% DOPLNIT podle MP ČVUT 6/2023 V05, čl. 5, 11 a 13. U staršího zadání
+% ověřte postup na FIT. Pokyny k přechodnému období jsou v PREDPISY.md.
+\IfFileExists{prohlaseni-kos.pdf}{%
+  \includepdf[pages=-]{prohlaseni-kos.pdf}%
+}{%
+  \chybejiciList{prohlaseni-kos.pdf}{Prohlášení z KOS}{%
+    Prohlášení o~samostatnosti a~použití AI vyplňte a~podepište v~KOS.
+    Odtud stáhněte podepsaný dokument. Zvlášť doplňte také prohlášení
+    FIT o~zdrojích a~licenci. U~staršího zadání ověřte postup podle
+    článku~13 pokynu ČVUT č.~6/2023.}%
+}
 \imprintpage
 \stopTOCentries
 
@@ -49,13 +76,11 @@
 % \end{acknowledgmentpage}
 
 \begin{declarationpage}
-  % DOPLNIT schválenou variantu podle https://courses.fit.cvut.cz/SZZ/prace/licence.html
-  \textit{Sem vložte příslušné fakultní prohlášení.}
-  \vskip 2em
-  % DOPLNIT odkomentováním právě jedné odpovídající varianty a dle pokynů FIT.
-  % \printdeclarationAIused
-  % \printdeclarationAInotused
-  \textit{Doplňte odpovídající prohlášení o užití nástrojů AI.}
+  % DOPLNIT úplnou schválenou variantu podle skutečného režimu práce.
+  % https://courses.fit.cvut.cz/SZZ/prace/licence.html
+  \textit{DOPLNIT celé prohlášení FIT o~použitých zdrojích a~licenci.
+    Vyberte odpovídající znění podle pokynů fakulty. V~hlavičce souboru
+    upravte rovněž místo a~datum.}
 \end{declarationpage}
 
 \printtwopageabstract

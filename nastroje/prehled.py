@@ -5,7 +5,7 @@ import pymupdf as fitz
 from galerie import VARIANTY, GAL, ROOT, ODKAZ, POZNAMKA, ZIP
 from vydani import otisky_vydani
 
-VERZE = "v33.2.0"
+VERZE = "v33.3.0"
 RELEASE = f"{ODKAZ}/releases/download/{VERZE}"
 PROJECT = f"{RELEASE}/Atlas-galerie.zip"
 V = {v.id: v for v in VARIANTY}
@@ -205,7 +205,7 @@ class Katalog:
             self.label(x+10, 689, "›", 22, "bold", TEAL)
             self.label(x+25, 688, s, 14, "bold", INK, limit=81)
             self.link(R(x, 661, x+112, 703), j+5)
-        self.text(M, 739, "Všechny náhledy pocházejí z překladu stejné fiktivní bakalářské práce pomocí XeLaTeXu. Pro vlastní práci přeneste vybrané volby do čisté šablony. Ponechte v ní své údaje a zkontrolujte zalomení v celém dokumentu.", W-2*M-25, 15, 20)
+        self.text(M, 739, "Všechny náhledy pocházejí z překladu stejné fiktivní bakalářské práce pomocí XeLaTeXu. Pro vlastní práci přeneste vybrané volby do čisté šablony. Doplňte skutečné zadání, prohlášení z KOS i prohlášení FIT.", W-2*M-25, 15, 20)
 
     def pair(self, first, title, sub):
         self.start(title, sub, "NASTAVENÍ")
@@ -301,7 +301,7 @@ class Katalog:
         self.text(890, 242, "Ve třídě změňte volbu oneside na twoside. Prohlížeči PDF pak doporučte zobrazení po dvojicích s první stranou vpravo.", 238, 15.5, 22)
         for i, line in enumerate(["twoside", "marginwidefigures", "pdfpagelayout=TwoPageRight"]):
             self.label(890, 401+24*i, line, 14, "mono", TEAL)
-        self.text(890, 505, "Kapitoly začínají vpravo. Vyrovnávací strany jsou proto záměrně prázdné. Pro elektronickou verzi ponechte jednostranné rozvržení.", 236, 15.5, 22, maxlines=7)
+        self.text(890, 505, "Kapitoly začínají vpravo. Vyrovnávací strany jsou proto záměrně prázdné. Pro KOS ponechte jednostranné rozvržení.", 236, 15.5, 22, maxlines=7)
         self.nav(890, 695, "Otevřít oboustranné PDF", source(V[8]))
         self.label(445, 754, "vnější 24 mm      /      vnitřní 36 mm      +      vnitřní 36 mm      /      vnější 24 mm", 14, "bold", TEAL, "center")
 
@@ -452,7 +452,7 @@ Jak vypadá stejná kapitola s jinými nadpisy? Kolik místa získá mapa? Všec
 2. Na začátku `main.tex` změňte číslo v `\def\varianta{1}`. Například `\def\varianta{7}` zapne poznámky na okraji. Zadejte jedinou číslici od 1 do 8 a spusťte překlad.
 3. Pro vlastní práci otevřete [čistou šablonu](%CLEAN%). Pod vybranou variantou rozbalte nastavení a **nahraďte** jím stávající blok `\usepackage[...]{ctufit-thesis-modern}`. U variant 6 až 8 si přečtěte i kroky pod blokem.
 
-Při výběru pomůže [srovnání po jednotlivých prvcích](#detaily). Pro odevzdání si ponechte vlastní údaje, skutečné zadání a oficiální titulní list. Před exportem vždy zkontrolujte stránky, na kterých se změnilo zalomení.
+Při výběru pomůže [srovnání po jednotlivých prvcích](#detaily). Při odevzdání dodržte [pokyny k úvodním listům a přílohám](../PREDPISY.md). Pro KOS použijte `oneside`, pro vazbu můžete použít `twoside`. Vlastní dokument přeložte s titulním listem FIT a ověřte zalomení stran.
 
 """.replace("%ZIP%", PROJECT).replace("%CLEAN%", RELEASE + "/Sablona.zip")]
     for pair, title in enumerate(("Šedé a modré nadpisy", "Linka přes celou šířku",

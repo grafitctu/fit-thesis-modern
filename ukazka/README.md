@@ -2,6 +2,8 @@
 
 Toto je fiktivní, pomocí AI vytvořená bakalářská práce pro výuku sazby. Autor Atlas I. Náznak, přístav a vstupní data jsou vymyšlené. Vedoucí je zástupný údaj. Výpočet je spustitelný. Příklad neobsahuje skutečnou uživatelskou studii ani předepsané formální náležitosti pro odevzdání.
 
+Ve vlastní práci postupujte podle [přehledu požadavků FIT a ČVUT](../PREDPISY.md). Prohlášení z KOS a prohlášení FIT řeší čistý projekt. Tato zkrácená ukázka je záměrně vynechává.
+
 V samostatném ZIPu přeložte `main.tex`, v celém repozitáři `atlas.tex`. Použijte XeLaTeX a Biber. Všechny podklady už jsou součástí balíčku. Python nepotřebujete pro překlad PDF.
 
 ## Kde začít

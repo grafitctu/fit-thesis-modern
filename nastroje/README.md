@@ -27,6 +27,15 @@ python nastroje/prehled.py
 2. `prehled.py` hledá ve vysázené práci začátek kapitoly, mapu, výpis programu, předěly částí, celostránkové ilustrace i pokračování tabulek. Z výsledných PDF sestaví `pdf/Galerie.pdf`, přehled v `galerie/README.md` a obrázky v `galerie/nahledy/`. Používá písma dostupná přes `kpsewhich`. Pokud jsou přítomny oba původní ZIPy, tři původní PDF a ZIP galerie, obnoví i součty všech sedmi příloh.
 3. Po změně textu zkontrolujte výřezy jednotlivých stran v katalogu. Po změně voleb aktualizujte popisy v `VARIANTY`. Generované soubory v adresáři `galerie/` upravujte přes zdrojové skripty.
 
+## Ověření úvodních listů
+
+Pro testování použijte v samostatné rozbalené kopii `Sablona.zip` pouze fiktivní podklady. Publikovaná šablona vždy obsahuje nápovědy.
+
+1. Přeložte projekt bez osobních PDF. Zkontrolujte dva listy s textem „PRACOVNÍ VERZE“ a samostatnou nápovědu k prohlášení FIT.
+2. Vložte dvoustránková PDF `zadani.pdf` a `prohlaseni-kos.pdf` s odlišným, vyhledatelným textem na každé straně. Odkomentujte vložení zkušebního `zmena-zadani.pdf`. Po překladu ověřte pořadí všech pěti stran a zmizení obou náhradních listů.
+3. Nastavte různé roky vytvoření a obhajoby. Zkontrolujte rok na titulním listu i v tiráži. Vyzkoušejte BP i DP, jednostranné i oboustranné rozvržení. Při volbě `slovak` zkontrolujte české titulní údaje, při `english` anglické. Zkontrolujte oba abstrakty.
+4. Vydání sestavte jen z explicitního seznamu v `vydani.py`. Žádné skutečné ani testovací PDF zadání, změn a prohlášení v něm nemá být. V souboru `PREDPISY.md` ověřte data účinnosti, přechodná ustanovení a odkazy na aktuální podklady. Číslované odkazy na vydání zkontrolujte také v `prirucka/predpisy.tex`.
+
 ## Před označením verze
 
 1. Zkontrolujte verzi doplňku a fakultní třídy, odkazy na stažení v `prirucka/sazba.tex` a příklady v `START.md`. Ověřte značku vydání v `nastroje/prehled.py` a odkazy u nezměněných podkladů. Upravte přehled změn v `HISTORIE.md`.

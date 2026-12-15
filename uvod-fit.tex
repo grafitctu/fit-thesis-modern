@@ -1,0 +1,32 @@
+% Pomocné příkazy GRAFIT pro úvodní listy BP a DP ve třídě FIT 1.8.1.
+% Všechny údaje i cesty k dokumentům student vyplňuje v main.tex.
+
+% Oficiální titul používá \today. Změna platí jen uvnitř titulního listu.
+\AddToHookNext{env/titlepage/begin}{\renewcommand*{\today}{\rokVytvoreni}}
+
+% U slovenské práce zůstane název ve slovenštině. Štítky na titulním
+% listu a jazyk prvního abstraktu mají odpovídat českému programu.
+\makeatletter
+\@ifclasswith{ctufit-thesis}{slovak}{%
+  \AddToHookNext{env/titlepage/begin}{\def\@ctufitlang{C}}%
+  \AddToHook{env/abstractpage/begin}{\def\@ctufitlang{C}}%
+}{}
+\makeatother
+
+% Aby šlo překládat i rozpracovaný projekt, chybějící PDF má jasně
+% označenou náhradní stranu. Po nahrání souboru nápověda sama zmizí.
+\newcommand{\chybejiciList}[3]{%
+  \clearpage\thispagestyle{empty}%
+  \typeout{GRAFIT: DOPLNIT #1}%
+  \vspace*{\fill}
+  \noindent{\sffamily\bfseries\color{heading}DOPLNIT\quad / \quad PRACOVNÍ VERZE}\par
+  \noindent{\color{decoration}\rule{\linewidth}{.7pt}}\par
+  \vspace{4mm}
+  \noindent{\LARGE\bfseries #2\par}
+  \vspace{5mm}
+  \noindent #3\par
+  \vspace{3mm}
+  \noindent Uložte PDF vedle souboru \texttt{main.tex} pod názvem
+  \texttt{#1} a~znovu přeložte práci. Před odevzdáním ověřte, že se
+  místo této stránky zobrazují všechny strany dokumentu.\par
+  \vfill\null\clearpage}

@@ -13,12 +13,12 @@ OUT = ROOT / "build"
 PDF = ROOT / "pdf"
 SPOLECNE = [
     "ctufit-thesis.cls", "ctufit-thesis-modern.sty", "fit/LICENSE",
-    "fit/README.md", "fit/changelog.md",
+    "fit/README.md", "fit/changelog.md", "PREDPISY.md",
     "images/logos/logo_CVUT.pdf", "images/logos/logo_CVUT_bw.pdf",
     "images/logos/logo_CVUT_en.pdf", "images/logos/logo_CVUT_en_bw.pdf",
 ]
 CISTE = [
-    "START.md", "example-assignment-include.pdf", "text/text.tex",
+    "START.md", "uvod-fit.tex", "text/text.tex",
     "text/medium.tex", "text/literatura.bib",
 ]
 ATLAS = [

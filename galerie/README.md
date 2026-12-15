@@ -1,16 +1,16 @@
 # Osm podob jedné práce
 
-**[Prolistovat galerii v PDF](../pdf/Galerie.pdf)** · **[Stáhnout projekt s přepínačem pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Atlas-galerie.zip)** · [Čistá šablona](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Sablona.zip)
+**[Prolistovat galerii v PDF](../pdf/Galerie.pdf)** · **[Stáhnout projekt s přepínačem pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.3.0/Atlas-galerie.zip)** · [Čistá šablona](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.3.0/Sablona.zip)
 
 Jak vypadá stejná kapitola s jinými nadpisy? Kolik místa získá mapa? Všechny ukázky vycházejí z fiktivní bakalářské práce *Foreshadowing v level designu* od Atlase I. Náznaka. Obrázky níže jsou výřezy ze skutečného překladu.
 
 ## Jak vyzkoušet všech osm variant
 
-1. Nahrajte [Atlas-galerie.zip](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Atlas-galerie.zip) do nového projektu v Overleafu. Nastavte XeLaTeX, TeX Live 2026 a hlavní dokument `main.tex`.
+1. Nahrajte [Atlas-galerie.zip](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.3.0/Atlas-galerie.zip) do nového projektu v Overleafu. Nastavte XeLaTeX, TeX Live 2026 a hlavní dokument `main.tex`.
 2. Na začátku `main.tex` změňte číslo v `\def\varianta{1}`. Například `\def\varianta{7}` zapne poznámky na okraji. Zadejte jedinou číslici od 1 do 8 a spusťte překlad.
-3. Pro vlastní práci otevřete [čistou šablonu](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.2.0/Sablona.zip). Pod vybranou variantou rozbalte nastavení a **nahraďte** jím stávající blok `\usepackage[...]{ctufit-thesis-modern}`. U variant 6 až 8 si přečtěte i kroky pod blokem.
+3. Pro vlastní práci otevřete [čistou šablonu](https://github.com/grafitctu/fit-thesis-modern/releases/download/v33.3.0/Sablona.zip). Pod vybranou variantou rozbalte nastavení a **nahraďte** jím stávající blok `\usepackage[...]{ctufit-thesis-modern}`. U variant 6 až 8 si přečtěte i kroky pod blokem.
 
-Při výběru pomůže [srovnání po jednotlivých prvcích](#detaily). Pro odevzdání si ponechte vlastní údaje, skutečné zadání a oficiální titulní list. Před exportem vždy zkontrolujte stránky, na kterých se změnilo zalomení.
+Při výběru pomůže [srovnání po jednotlivých prvcích](#detaily). Při odevzdání dodržte [pokyny k úvodním listům a přílohám](../PREDPISY.md). Pro KOS použijte `oneside`, pro vazbu můžete použít `twoside`. Vlastní dokument přeložte s titulním listem FIT a ověřte zalomení stran.
 
 
 ## Šedé a modré nadpisy

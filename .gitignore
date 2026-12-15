@@ -19,6 +19,9 @@
 *.zip
 __pycache__/
 *.pyc
+/zadani.pdf
+/zmena-zadani.pdf
+/prohlaseni-kos.pdf
 /main.pdf
 /atlas.pdf
 /navod.pdf

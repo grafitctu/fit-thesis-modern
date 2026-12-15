@@ -2,6 +2,14 @@
 
 Číslo vydání GRAFIT je nezávislé na verzi fakultní třídy. Gitové značky v30 a v32 zachycují původní soubory stylů z vývojových projektů. Datum importu do Gitu se liší od data v hlavičce původního souboru.
 
+## [v33.3.0](https://github.com/grafitctu/fit-thesis-modern/releases/tag/v33.3.0) · 15. 12. 2026
+
+[Kontrola podle předpisů FIT a ČVUT](PREDPISY.md) rozlišuje požadavky na obsah, doporučení k sazbě a postup u starších zadání. Čistý projekt vkládá celé zadání i podepsané prohlášení z KOS. Prohlášení FIT o použitých zdrojích a licenci se doplňuje samostatně. Na chybějící PDF upozorňují náhradní stránky. Přibyl příklad závěrečného zhodnocení.
+
+Rok vytvoření lze nastavit nezávisle na roce obhajoby. Slovenská práce dostává české titulní údaje. Fakultní třída 1.8.1 i doplněk v33.0 zůstávají beze změny. Pro aktualizaci staršího projektu postupujte podle [START.md](START.md).
+
+Návod, Atlasova ukázka i galerie zdůrazňují rozdíl mezi výukovým příkladem a odevzdávanou prací. Nefunkční webový odkaz na kapitolu Henryho Jenkinse nahrazuje bibliografický záznam knižního vydání podle [MIT OpenCourseWare](https://ocw.mit.edu/courses/cms-300-introduction-to-videogame-studies-fall-2011/pages/readings/).
+
 ## [v33.2.0](https://github.com/grafitctu/fit-thesis-modern/releases/tag/v33.2.0) · 15. 12. 2026
 
 [Atlasova práce](pdf/Atlas.pdf) má dvě ilustrované části. Příliv zaplní celou stránku A4, graf čtyř cest zachovává poměr stran i místo pro popisek. Zdrojové kresby v TikZu i hotová PDF jsou v obou projektech pro Overleaf.

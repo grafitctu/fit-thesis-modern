@@ -1,8 +1,8 @@
 # LaTeX pro bakalářské a diplomové práce na FIT ČVUT
 
-**[Stáhnout čistou šablonu pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Sablona.zip)** · **[Český návod v PDF](pdf/Navod.pdf)** · **[Galerie osmi variant](galerie/README.md)** · **[Všechna vydání](https://github.com/grafitctu/fit-thesis-modern/releases)**
+**[Stáhnout čistou šablonu pro Overleaf](https://github.com/grafitctu/fit-thesis-modern/releases/latest/download/Sablona.zip)** · **[Český návod v PDF](pdf/Navod.pdf)** · **[Galerie osmi variant](galerie/README.md)** · **[Požadavky FIT a ČVUT](PREDPISY.md)** · **[Všechna vydání](https://github.com/grafitctu/fit-thesis-modern/releases)**
 
-GRAFIT v33 upravuje nadpisy, obsah, sazbu kódu a práci s obrázky. Vzhled je soustředěný v [jednom doplňku](ctufit-thesis-modern.sty). Oficiální [třída FIT 1.8.1](https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX/-/tree/9323c94d57f054bd23875d4f825c8573a763eeb1) zůstává beze změny.
+Výukový doplněk GRAFIT v33 upravuje nadpisy, obsah, sazbu kódu a práci s obrázky. Vzhled je soustředěný v [jednom doplňku](ctufit-thesis-modern.sty). Oficiální [třída FIT 1.8.1](https://gitlab.fit.cvut.cz/theses-templates/FITthesis-LaTeX/-/tree/9323c94d57f054bd23875d4f825c8573a763eeb1) zůstává beze změny.
 
 | Co potřebuji | Prohlédnout | Stáhnout |
 | --- | --- | --- |
@@ -18,11 +18,17 @@ GRAFIT v33 upravuje nadpisy, obsah, sazbu kódu a práci s obrázky. Vzhled je s
 
 V galerijním ZIPu změňte v souboru `main.tex` číslo v `\def\varianta{1}` na číslici od 1 do 8. Třeba **3** zarovná nadpisy vlevo a **7** uvolní místo pro poznámky na okraji. V galerii najdete kompletní PDF každé varianty i postup pro přenesení vzhledu do vlastní práce.
 
+## Které dokumenty nahrát
+
+Vedle `main.tex` uložte **`zadani.pdf`** z ProjectsFIT a **`prohlaseni-kos.pdf`** podepsané v KOS. Projekt vloží všechny jejich stránky. Pro případný změnový list je připravený samostatný příkaz. Do `declarationpage` doplňte také [schválené prohlášení FIT o použitých zdrojích a licenci](https://courses.fit.cvut.cz/SZZ/prace/licence.html).
+
+**[Požadavky FIT a ČVUT, včetně starších zadání](PREDPISY.md)** · **[Postup při aktualizaci](START.md)**
+
 ## První překlad
 
 1. V Overleafu zvolte **New Project → Upload Project** a nahrajte **Sablona.zip**. Archiv je připravený přímo k importu. GitHub nabízí také archiv celého repozitáře, který navíc obsahuje příručku a vývojové soubory.
 2. Vyberte hlavní soubor `main.tex`, překladač **XeLaTeX** a **TeX Live 2026**. Spusťte překlad. Bibliografii zpracovává Biber.
-3. Projděte značky `DOPLNIT` a [návod k první úpravě](START.md). Pro diplomovou práci přepněte `bachelor` na `master`. Nahraďte ukázku zadáním z ProjectsFIT. Prohlášení o AI vyplňte podle skutečného použití nástrojů.
+3. Projděte značky `DOPLNIT` a [návod k první úpravě](START.md). Pro diplomovou práci přepněte `bachelor` na `master`. Zadejte rok vytvoření, ověřte vložené listy a odstraňte nápovědy. Vygenerované části označte přímo v práci.
 4. Zdrojové soubory vlastní práce ukládejte do svého projektu. Před odevzdáním si projděte [pokyny FIT](https://courses.fit.cvut.cz/SZZ/prace/index.html) a [požadavky na prohlášení](https://courses.fit.cvut.cz/SZZ/prace/licence.html).
 
 ## Atlas I. Náznak · Foreshadowing v level designu
@@ -50,7 +56,7 @@ Při třetím úderu zvonu zaplaví voda nádvoří. Může každá cesta k vrat
 
 Na stranách 10 a 11 [návodu](pdf/Navod.pdf) najdete krátké příklady. [Galerie](galerie/README.md#detaily) ukazuje podobu předělů, obou ilustrací a zalomení tabulek.
 
-Atlas je smyšlený autor. Text a ilustrace vznikly pro výuku pomocí AI. Vstupy jsou modelové, výsledky lze [přepočítat](ukazka/README.md) a žádné testování s lidmi neproběhlo. Pro formální části vlastní práce vycházejte z čisté šablony.
+Atlas je smyšlený autor. Text a ilustrace vznikly pro výuku pomocí AI. Vstupy jsou modelové, výsledky lze [přepočítat](ukazka/README.md) a žádné testování s lidmi neproběhlo. Tato zkrácená ukázka ilustruje sazbu. Pro vlastní práci použijte čistou šablonu a doplňte všechny povinné části.
 
 ## Vlastní překlad a verze
 

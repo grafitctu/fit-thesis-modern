@@ -36,7 +36,8 @@
 % Výuková značka pouze na titulní stránce této fiktivní práce.
 \AddToHookNext{shipout/foreground}{%
   \put(0,-95){\makebox[\paperwidth][c]{\sffamily\small\bfseries\color{priliv}%
-    FIKTIVNÍ UKÁZKA \enspace / \enspace VÝUKA SAZBY \enspace / \enspace GRAFIT}}}
+    FIKTIVNÍ UKÁZKA \enspace / \enspace VYTVOŘENO S AI \enspace / \enspace GRAFIT}}}
+\AddToHookNext{env/titlepage/begin}{\renewcommand*{\today}{\thectufityear}}
 \thispagestyle{empty}\maketitle
 \stopTOCentries
 \input{ukazka/zadani}
